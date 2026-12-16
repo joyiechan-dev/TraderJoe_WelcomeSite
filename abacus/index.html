@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bead buddies abacus</title>
+<meta name="claude:search" content="A daily abacus practice game for kids. Each day brings ten quick puzzles: show a number with the beads, read the number on the abacus, and add or take away by moving beads. A friendly bead character cheers, gives hints, and awards gold and silver stars, with a day streak and a free play mode. Looks like a wooden Japanese soroban with bright red, blue and orange beads on a sunny yellow background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffcc33,#24130b);--bg2:light-dark(#ffdc6e,#2f1a10);
+--ink:light-dark(#2b1608,#fff1dc);--soft:light-dark(#6b4a2e,#d8bfa2);
+--card:light-dark(#fffaf0,#3a2216);--line:light-dark(#2b1608,#120804);
+--inner:light-dark(#fff3d4,#1a0d07);--accent:#e63946;--blue:#1f6fe5;
+--gold:#f5a400;--silver:#9aa6b2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(circle at 6% 18%,var(--bg2) 0 90px,transparent 91px),radial-gradient(circle at 96% 8%,var(--bg2) 0 130px,transparent 131px),radial-gradient(circle at 88% 92%,var(--bg2) 0 110px,transparent 111px),radial-gradient(circle at 30% 104%,var(--bg2) 0 80px,transparent 81px);background-attachment:fixed}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.big{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+header{padding-top:18px;padding-bottom:6px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.brand{display:flex;align-items:center;gap:10px;flex:1 1 260px}
+.brand svg{width:52px;height:52px;flex:none}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800}
+.brand p{margin:0;color:var(--soft);font-weight:700}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:6px 14px;font-weight:800}
+.stat b{font:800 26px/1 "Baloo 2",sans-serif}
+.stat svg{width:26px;height:26px}
+.stat small{font-size:13px;color:var(--soft);line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer;border:3px solid var(--line);border-radius:16px;background:var(--card);min-height:48px;padding:6px 18px;font-weight:800;box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible,.rod:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+button[disabled]{opacity:.45;cursor:default}
+.icon{width:52px;padding:0;display:grid;place-items:center}
+.icon svg{width:24px;height:24px}
+nav{padding-top:10px}
+nav .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs,.levels{display:flex;gap:8px;flex-wrap:wrap}
+.levels{margin-left:auto}
+.chip{min-height:44px;padding:4px 14px;border-radius:999px;box-shadow:0 3px 0 var(--line)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{padding-top:18px;padding-bottom:24px}
+.play{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.play{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);align-items:start}}
+.side{display:grid;gap:16px}
+.buddy{display:flex;gap:14px;align-items:flex-end}
+.buddy>svg{width:clamp(96px,14vw,140px);height:auto;flex:none}
+.bubble{position:relative;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 16px;font-weight:700;flex:1;min-height:74px;display:flex;align-items:center}
+.bubble::before{content:"";position:absolute;left:-14px;bottom:20px;border:12px solid transparent;border-right-color:var(--line);border-left:0}
+.bubble::after{content:"";position:absolute;left:-9px;bottom:22px;border:10px solid transparent;border-right-color:var(--card);border-left:0}
+.card{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:20px 22px;box-shadow:0 6px 0 var(--line)}
+.qn{font-weight:800;color:var(--soft);font-size:15px;margin:0 0 4px}
+.big{font-size:clamp(44px,7vw,68px);font-weight:800}
+.sub{margin:6px 0 0;color:var(--soft);font-weight:700}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.dots i{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);background:var(--inner);display:block}
+.dots i.g{background:var(--gold)}.dots i.s{background:var(--silver)}.dots i.t{background:var(--blue)}
+.dots i.now{box-shadow:0 0 0 4px var(--accent)}
+.board{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:16px;box-shadow:0 6px 0 var(--line);display:grid;gap:14px;justify-items:center}
+.readout{font:800 clamp(48px,8vw,76px)/1 "Baloo 2",sans-serif;letter-spacing:.04em;min-height:1em}
+.readout[hidden]{display:none}
+#abacus{width:100%;max-height:58vh;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bead{transition:transform .2s cubic-bezier(.3,1.5,.5,1);cursor:pointer}
+.locked .bead{cursor:default;pointer-events:none}
+.glow{fill:var(--accent);opacity:0;transition:opacity .2s}
+.glow.on{opacity:.22}
+.place{font:800 15px Nunito,sans-serif;fill:var(--soft)}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.ctrls .go{background:var(--accent);color:#fff;font-size:20px;padding-inline:30px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.choices button{font:800 clamp(28px,5vw,40px)/1 "Baloo 2",sans-serif;min-height:72px}
+.choices button.no{background:#ffd3d6;color:#2b1608;animation:shake .35s}
+.choices button.yes{background:var(--gold);color:#2b1608}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px)}}
+.hop{animation:hop .5s}
+.week{padding-bottom:40px}
+.week .wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.week .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.week h2{font-size:28px;margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px}
+.day{display:grid;justify-items:center;gap:4px;font-weight:800;font-size:14px;color:var(--soft)}
+.day i{width:min(40px,100%);aspect-ratio:1;border-radius:50%;border:3px solid var(--line);background:var(--inner);display:block}
+.day i.full{background:var(--accent)}.day i.half{background:linear-gradient(0deg,var(--accent) 50%,var(--inner) 50%)}
+.day.today span{color:var(--ink)}
+.day.today i{box-shadow:0 0 0 4px var(--blue)}
+.how{margin:0;padding-left:20px}
+.how li{margin:4px 0}
+.overlay{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:9}
+.overlay[hidden]{display:none}
+.done{max-width:460px;width:100%;text-align:center;display:grid;gap:12px;justify-items:center}
+.done h2{font-size:clamp(34px,6vw,46px)}
+.done .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.done svg.buddyBig{width:130px;height:auto}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.confetti i{position:absolute;top:-30px;width:22px;height:12px;border-radius:8px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.eyesOpen{display:var(--eo,inline)}.eyesHappy{display:var(--eh,none)}.happy{--eo:none;--eh:inline}
+@media(prefers-reduced-motion:reduce){.bead,.glow,button{transition:none}.hop,.choices button.no{animation:none}.confetti{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#bo"/></svg>
+    <div><h1>Bead buddies</h1><p>Ten little abacus puzzles a day</p></div>
+  </div>
+  <div class="stats">
+    <div class="stat" title="Days in a row with all 10 puzzles done">
+      <svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#ff7a1a" stroke="#2b1608" stroke-width="1.6"/></svg>
+      <b id="streak">0</b><small>day<br>streak</small></div>
+    <div class="stat" title="Stars earned, all time">
+      <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#f5a400" stroke="#2b1608" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <b id="stars">0</b><small>stars</small></div>
+    <button class="icon" id="mute" aria-label="Sound on" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="cross" d="M17 9l5 6M22 9l-5 6" hidden/></svg>
+    </button>
+  </div>
+</div></header>
+
+<nav class="band"><div class="wrap">
+  <div class="tabs" role="group" aria-label="Mode">
+    <button class="chip" id="tabPractice" aria-pressed="true">Today's puzzles</button>
+    <button class="chip" id="tabFree" aria-pressed="false">Free play</button>
+  </div>
+  <div class="levels" role="group" aria-label="Level" id="levels"></div>
+</div></nav>
+
+<main class="band"><div class="wrap play">
+  <section class="side">
+    <div class="buddy">
+      <svg viewBox="0 0 120 120" id="buddy" aria-hidden="true"><use href="#bo"/></svg>
+      <div class="bubble" id="say" aria-live="polite">Hi! I'm Bo. Let's play with beads!</div>
+    </div>
+    <div class="card" id="qcard">
+      <p class="qn" id="qn">Puzzle 1 of 10</p>
+      <div class="big" id="prompt">Show 7</div>
+      <p class="sub" id="subp">Move the beads to make this number.</p>
+      <div class="dots" id="dots" aria-label="Today's progress"></div>
+    </div>
+  </section>
+  <section class="board">
+    <div class="readout" id="readout" aria-live="polite" hidden>0</div>
+    <svg id="abacus" role="group" aria-label="Abacus"></svg>
+    <div class="choices" id="choices" hidden></div>
+    <div class="ctrls" id="ctrls">
+      <button class="go" id="check">Check</button>
+      <button id="hint">Hint</button>
+      <button id="reset">Clear</button>
+    </div>
+  </section>
+</div></main>
+
+<section class="band week"><div class="wrap">
+  <div class="card">
+    <h2>This week</h2>
+    <div class="days" id="days"></div>
+  </div>
+  <div class="card">
+    <h2>How the beads count</h2>
+    <ol class="how">
+      <li>The top bead is worth <b>5</b> when it touches the middle bar.</li>
+      <li>Each bottom bead is worth <b>1</b> when it touches the bar.</li>
+      <li>The rod on the right is the ones. Each rod to the left is worth ten times more.</li>
+      <li>Gold star on the first try, silver on the second. Mistakes never cost anything.</li>
+    </ol>
+  </div>
+</div></section>
+
+<div class="overlay" id="over" hidden>
+  <div class="card done" role="dialog" aria-modal="true" aria-labelledby="doneT">
+    <svg viewBox="0 0 120 120" class="buddyBig happy" aria-hidden="true"><use href="#bo"/></svg>
+    <h2 id="doneT">All 10 done!</h2>
+    <p id="doneP" style="margin:0;font-weight:700"></p>
+    <div class="dots" id="doneDots"></div>
+    <div class="row">
+      <button class="chip" id="more">10 bonus puzzles</button>
+      <button class="chip" id="toFree">Free play</button>
+    </div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="boBody" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ff7b85"/><stop offset="1" stop-color="#c81f33"/></radialGradient>
+    <symbol id="bo" viewBox="0 0 120 120">
+      <ellipse cx="60" cy="112" rx="34" ry="6" fill="#000" opacity=".18"/>
+      <rect x="55" y="0" width="10" height="26" rx="4" fill="#b9b2a6" stroke="#2b1608" stroke-width="2.5"/>
+      <ellipse cx="42" cy="104" rx="11" ry="6" fill="#ff9f1c" stroke="#2b1608" stroke-width="2.5"/>
+      <ellipse cx="78" cy="104" rx="11" ry="6" fill="#ff9f1c" stroke="#2b1608" stroke-width="2.5"/>
+      <path d="M12 62c0-26 20-42 48-42s48 16 48 42-20 40-48 40-48-14-48-40z" fill="url(#boBody)" stroke="#2b1608" stroke-width="3"/>
+      <path d="M22 76c10 14 24 20 38 20s30-6 40-20c-4 16-20 26-40 26S26 92 22 76z" fill="#8f1322" opacity=".45"/>
+      <ellipse cx="40" cy="36" rx="16" ry="6" fill="#fff" opacity=".5" transform="rotate(-14 40 36)"/>
+      <g class="eyesOpen">
+        <ellipse cx="44" cy="58" rx="9" ry="11" fill="#fff" stroke="#2b1608" stroke-width="2.5"/>
+        <ellipse cx="76" cy="58" rx="9" ry="11" fill="#fff" stroke="#2b1608" stroke-width="2.5"/>
+        <circle cx="46" cy="60" r="5" fill="#2b1608"/><circle cx="78" cy="60" r="5" fill="#2b1608"/>
+        <circle cx="47.5" cy="58" r="1.8" fill="#fff"/><circle cx="79.5" cy="58" r="1.8" fill="#fff"/>
+      </g>
+      <g class="eyesHappy" fill="none" stroke="#2b1608" stroke-width="4" stroke-linecap="round">
+        <path d="M36 60q8-10 16 0M68 60q8-10 16 0"/>
+      </g>
+      <ellipse cx="32" cy="74" rx="7" ry="4" fill="#ffb3ba" opacity=".9"/>
+      <ellipse cx="88" cy="74" rx="7" ry="4" fill="#ffb3ba" opacity=".9"/>
+      <path d="M50 78q10 10 20 0" fill="#7a0f1c" stroke="#2b1608" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+{
+const LEVELS=[{n:'Up to 9',rods:2,max:9},{n:'Up to 99',rods:2,max:99},{n:'Up to 999',rods:3,max:999},{n:'Up to 9999',rods:4,max:9999}];
+const COLORS=['#e63946','#1f6fe5','#ff8c1a','#7b3fc4'];
+const PLACES=['Ones','Tens','Hundreds','Thousands'];
+const WORDS=['zero','one','two','three','four'];
+const KEY='bead-buddies-v1';
+const $=id=>document.getElementById(id);
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>ymd(new Date());
+const dayOff=n=>{const d=new Date();return ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))};
+
+const CHEERS=['Yes! You got it!','Bead-tastic!','Wow, super counting!','That\'s it! High five!','You\'re a bead boss!','Perfect!','Nailed it!','Clever you!'];
+const NUDGE=['So close! Have another look.','Almost! Count the beads again.','Not quite yet. You can do it!','Hmm, try one more time.'];
+
+let S={level:0,streak:0,last:'',stars:0,hist:{},day:{date:'',done:0,res:[]},muted:false};
+let mode='practice',rods=[],locked=false,q=null,tries=0,busy=false;
+
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(S,v)}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function ensureDay(){if(S.day.date!==today())S.day={date:today(),done:0,res:[]}}
+
+/* ---------- sound ---------- */
+let ac=null;
+function tone(f,d,type,vol,when){if(S.muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+(when||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sClick=()=>{tone(1500,.04,'triangle',.1);tone(620,.07,'sine',.12)};
+const sYay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.28,'sine',.14,i*.09));
+const sOops=()=>{tone(392,.16,'sine',.1);tone(311,.26,'sine',.1,.13)};
+
+/* ---------- abacus ---------- */
+const RW=112,FR=24,T=FR,BH=34,BW=88,BAR=104,BARH=14,E0=BAR+BARH+2,STEP=36,GAP=48,IB=E0+4*STEP+GAP+6;
+const HMOVE=BAR-2-BH-(T+4);
+function shade(hex,a){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=a<0?0:255,p=Math.abs(a);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return`rgb(${r},${g},${b})`}
+function bead(x,y,p){const c=COLORS[p];return`<rect x="${x-BW/2}" y="${y}" width="${BW}" height="${BH}" rx="${BH/2}" fill="url(#bg${p})" stroke="${shade(c,-.55)}" stroke-width="2"/><ellipse cx="${x-14}" cy="${y+9}" rx="22" ry="4.5" fill="#fff" opacity=".5"/>`}
+function build(n){
+  const W=FR*2+n*RW,H=IB+FR+34,svg=$('abacus');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let s='<defs>'+COLORS.map((c,i)=>`<linearGradient id="bg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c,.35)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,-.3)}"/></linearGradient>`).join('')+
+  `<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a65d2a"/><stop offset="1" stop-color="#6e3713"/></linearGradient></defs>`;
+  s+=`<ellipse cx="${W/2}" cy="${IB+FR+8}" rx="${W/2-10}" ry="8" fill="#000" opacity=".15"/>`;
+  s+=`<rect x="0" y="0" width="${W}" height="${IB+FR}" rx="20" fill="url(#wood)" stroke="#2b1608" stroke-width="3"/>`;
+  s+=`<rect x="4" y="4" width="${W-8}" height="6" rx="3" fill="#fff" opacity=".18"/>`;
+  s+=`<rect x="${FR}" y="${T}" width="${W-2*FR}" height="${IB-T}" rx="8" fill="var(--inner)" stroke="#2b1608" stroke-width="2.5"/>`;
+  for(let i=0;i<n;i++){
+    const x=FR+RW/2+i*RW,p=n-1-i;
+    s+=`<rect class="glow" id="glow${i}" x="${x-RW/2+5}" y="${T+3}" width="${RW-10}" height="${IB-T-6}" rx="12"/>`;
+    s+=`<rect x="${x-3.5}" y="${T}" width="7" height="${IB-T}" fill="#a39b8e"/><rect x="${x-3.5}" y="${T}" width="2.5" height="${IB-T}" fill="#e6e1d8"/>`;
+  }
+  s+=`<rect x="${FR-2}" y="${BAR}" width="${W-2*FR+4}" height="${BARH}" fill="url(#wood)" stroke="#2b1608" stroke-width="2.5"/>`;
+  s+=`<circle cx="${FR+RW/2+(n-1)*RW}" cy="${BAR+BARH/2}" r="3" fill="#fff3d4"/>`;
+  for(let i=0;i<n;i++){
+    const x=FR+RW/2+i*RW,p=n-1-i;
+    s+=`<g class="rod" data-r="${i}" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="9" aria-label="${PLACES[p]} rod">`;
+    s+=`<g class="bead" id="h${i}" data-r="${i}" data-t="h">${bead(x,T+4,p)}</g>`;
+    for(let k=0;k<4;k++)s+=`<g class="bead" id="e${i}_${k}" data-r="${i}" data-t="e" data-k="${k}">${bead(x,E0+k*STEP,p)}</g>`;
+    s+=`</g><text class="place" x="${x}" y="${IB+FR+26}" text-anchor="middle">${PLACES[p]}</text>`;
+  }
+  svg.innerHTML=s;
+  rods=Array.from({length:n},()=>({h:0,e:0}));
+  draw();
+}
+function draw(){
+  rods.forEach((r,i)=>{
+    $('h'+i).style.transform=`translateY(${r.h?HMOVE:0}px)`;
+    for(let k=0;k<4;k++)$(`e${i}_${k}`).style.transform=`translateY(${k<r.e?0:GAP}px)`;
+    document.querySelector(`.rod[data-r="${i}"]`).setAttribute('aria-valuenow',r.h*5+r.e);
+  });
+  $('readout').textContent=value();
+}
+const value=()=>rods.reduce((v,r)=>v*10+r.h*5+r.e,0);
+function setValue(n){const d=String(n).padStart(rods.length,'0').slice(-rods.length);rods=[...d].map(c=>({h:+c>=5?1:0,e:+c%5}));draw()}
+function setDigit(i,d){d=Math.max(0,Math.min(9,d));rods[i]={h:d>=5?1:0,e:d%5};draw()}
+function glow(list){rods.forEach((_,i)=>$('glow'+i).classList.toggle('on',list.includes(i)))}
+function digits(n){return[...String(n).padStart(rods.length,'0')].map(Number)}
+
+$('abacus').addEventListener('pointerdown',e=>{
+  if(locked)return;const b=e.target.closest('.bead');if(!b)return;e.preventDefault();
+  const i=+b.dataset.r,r=rods[i];
+  if(b.dataset.t==='h')r.h=r.h?0:1;else{const k=+b.dataset.k;r.e=k<r.e?k:k+1}
+  sClick();glow([]);draw();
+});
+$('abacus').addEventListener('keydown',e=>{
+  const rod=e.target.closest('.rod');if(!rod||locked)return;const i=+rod.dataset.r,d=rods[i].h*5+rods[i].e;
+  if(e.key==='ArrowUp'||e.key==='ArrowRight'){setDigit(i,d+1);sClick();e.preventDefault()}
+  else if(e.key==='ArrowDown'||e.key==='ArrowLeft'){setDigit(i,d-1);sClick();e.preventDefault()}
+  else if(/^[0-9]$/.test(e.key)){setDigit(i,+e.key);sClick()}
+  else if(e.key==='Enter'&&mode==='practice'&&q&&q.t!=='read')check();
+});
+function setLocked(v){locked=v;$('abacus').classList.toggle('locked',v);document.querySelectorAll('.rod').forEach(r=>r.setAttribute('tabindex',v?'-1':'0'))}
+
+/* ---------- buddy ---------- */
+function say(t,happy){$('say').textContent=t;const b=$('buddy');b.classList.toggle('happy',!!happy);if(happy){b.classList.remove('hop');void b.getBBox();b.classList.add('hop')}}
+
+/* ---------- puzzles ---------- */
+function makeQ(t){
+  const L=LEVELS[S.level],max=L.max,lo=max>9?Math.floor((max+1)/10):0;
+  if(t==='show'||t==='read')return{t,ans:rand(Math.max(lo,1),max)};
+  if(t==='add'){const a=rand(Math.max(0,lo-1),max-1),b=rand(1,Math.min(max-a,max>9?Math.floor(max*.6):9));return{t,a,b,ans:a+b}}
+  const a=rand(Math.max(2,lo),max),b=rand(1,a-1>0?a-1:1);return{t,a,b,ans:a-b};
+}
+function choices(n,max){
+  const set=new Set([n]),ds=String(n).split('');let g=0;
+  while(set.size<3&&g++<80){let c;const r=Math.random();
+    if(r<.3&&ds.length>1){const a=[...ds],i=rand(0,a.length-2);[a[i],a[i+1]]=[a[i+1],a[i]];c=+a.join('')}
+    else if(r<.75){const p=10**rand(0,ds.length-1);c=n+(Math.random()<.5?-1:1)*(Math.random()<.5?1:5)*p}
+    else c=n+rand(-2,2);
+    if(c>=0&&c<=max)set.add(c)}
+  while(set.size<3)set.add(rand(0,max));
+  return shuffle([...set]);
+}
+let queue=[];
+function nextQ(){
+  if(!queue.length)queue=shuffle(['show','show','show','read','read','read','add','add','sub','sub']);
+  q=makeQ(queue.pop());tries=0;busy=false;showQ();
+}
+function showQ(){
+  const set=Math.floor(S.day.done/10),idx=S.day.done%10;
+  $('qn').textContent=`Puzzle ${idx+1} of 10`+(set?` · bonus round ${set}`:'');
+  glow([]);$('choices').hidden=true;$('ctrls').hidden=false;$('readout').hidden=S.level!==0;
+  if(q.t==='show'){setLocked(false);setValue(0);$('prompt').textContent=`Show ${q.ans}`;$('subp').textContent='Move the beads to make this number.';$('reset').textContent='Clear';say(pick(['Can you build this number?','Push the beads to the bar!','Make it with beads!']))}
+  else if(q.t==='read'){setLocked(true);setValue(q.ans);$('readout').hidden=true;$('prompt').textContent='What number is this?';$('subp').textContent='Count each rod. Top bead is 5, bottom beads are 1.';$('ctrls').hidden=true;
+    const c=$('choices');c.hidden=false;c.innerHTML=choices(q.ans,LEVELS[S.level].max).map(v=>`<button data-v="${v}">${v}</button>`).join('');say('Which one matches the beads?')}
+  else{setLocked(false);setValue(q.a);const op=q.t==='add'?'+':'−';$('prompt').textContent=`${q.a} ${op} ${q.b}`;
+    $('subp').textContent=`The abacus shows ${q.a}. ${q.t==='add'?'Add':'Take away'} ${q.b}, then press Check.`;$('reset').textContent=`Back to ${q.a}`;say(q.t==='add'?'Let\'s add some beads!':'Time to take some beads away!')}
+  dots();
+}
+const pick=a=>a[rand(0,a.length-1)];
+function dots(){
+  const set=Math.floor(S.day.done/10),res=S.day.res.slice(set*10,set*10+10);
+  $('dots').innerHTML=Array.from({length:10},(_,i)=>`<i class="${res[i]||''}${mode==='practice'&&i===res.length?' now':''}"></i>`).join('');
+}
+function check(){
+  if(busy||!q)return;
+  if(value()===q.ans)return win();
+  tries++;sOops();
+  if(tries>=2)return reveal();
+  const want=digits(q.ans),have=digits(value()),bad=want.map((d,i)=>d!==have[i]?i:-1).filter(i=>i>=0);
+  glow(bad.slice(0,1));
+  say(pick(NUDGE)+` Check the ${PLACES[rods.length-1-bad[0]].toLowerCase()} rod.`);
+}
+function win(){
+  busy=true;const r=tries===0?'g':'s';S.day.res.push(r);S.day.done++;S.stars+=r==='g'?2:1;
+  const finished=S.day.done%10===0;
+  if(S.day.done===10){S.streak=S.last===dayOff(-1)?S.streak+1:(S.last===today()?S.streak:1);S.last=today()}
+  S.hist[today()]=S.day.done;save();stats();week();dots();
+  sYay();say(pick(CHEERS)+(r==='g'?' Gold star!':' Silver star!'),true);glow([]);
+  setTimeout(()=>finished?celebrate():nextQ(),1300);
+}
+function reveal(){
+  busy=true;S.day.res.push('t');S.day.done++;const finished=S.day.done%10===0;
+  if(S.day.done===10){S.streak=S.last===dayOff(-1)?S.streak+1:(S.last===today()?S.streak:1);S.last=today()}
+  S.hist[today()]=S.day.done;save();stats();week();dots();
+  if(q.t==='read'){document.querySelectorAll('#choices button').forEach(b=>{if(+b.dataset.v===q.ans)b.classList.add('yes');b.disabled=true})}
+  else{setValue(q.ans);glow(rods.map((_,i)=>i))}
+  say(`Here's how ${q.ans} looks. Tricky one! Let's keep going.`);
+  setTimeout(()=>finished?celebrate():nextQ(),2600);
+}
+function hint(){
+  if(!q)return;const d=digits(q.t==='show'?q.ans:q.ans),have=digits(value());
+  if(q.t==='show'){const i=d.findIndex((x,j)=>x!==have[j]);if(i<0)return say('Looks right to me! Press Check.');glow([i]);say(`${PLACES[rods.length-1-i]} rod needs ${d[i]}: ${how(d[i])}.`);return}
+  const bd=digits(q.b),parts=[];bd.forEach((x,i)=>{if(x)parts.push(`${x} on the ${PLACES[rods.length-1-i].toLowerCase()} rod`)});
+  const carry=q.t==='add'?digits(q.a).some((x,i)=>x+bd[i]>9):digits(q.a).some((x,i)=>x<bd[i]);
+  let t=`${q.t==='add'?'Add':'Take away'} ${parts.reverse().join(', then ')}. Start on the right.`;
+  if(carry)t+=q.t==='add'?' If a rod runs out of beads, take away 10 there and add 1 to the rod on its left.':' If a rod hasn\'t got enough, take 1 from the rod on its left and add 10 here.';
+  say(t);
+}
+function how(d){if(!d)return'leave every bead away from the bar';const e=d%5;return(d>=5?'top bead down':'')+(e?(d>=5?' and ':'')+`${WORDS[e]} bottom bead${e>1?'s':''} up`:'')}
+
+$('choices').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||busy||b.disabled)return;
+  if(+b.dataset.v===q.ans){b.classList.add('yes');win()}
+  else{b.classList.add('no');b.disabled=true;tries++;sOops();if(tries>=2)reveal();else say(pick(NUDGE)+' Start with the ones rod on the right.')}
+});
+$('check').onclick=()=>mode==='free'?null:check();
+$('hint').onclick=hint;
+$('reset').onclick=()=>{glow([]);if(mode==='practice'&&q&&q.a!==undefined&&q.t!=='show')setValue(q.a);else setValue(0);sClick()};
+
+/* ---------- screens ---------- */
+function celebrate(){
+  const set=Math.floor((S.day.done-1)/10),res=S.day.res.slice(set*10,set*10+10),g=res.filter(x=>x==='g').length,s=res.filter(x=>x==='s').length;
+  $('doneT').textContent=set?'Bonus round done!':'All 10 done!';
+  $('doneP').textContent=`${g} gold and ${s} silver stars. ${S.streak>1?`That's ${S.streak} days in a row!`:'See you tomorrow for more!'}`;
+  $('doneDots').innerHTML=res.map(x=>`<i class="${x}"></i>`).join('');
+  $('over').hidden=false;$('more').focus();confetti();
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.createElement('div');c.className='confetti';
+  c.innerHTML=Array.from({length:60},()=>`<i style="left:${rand(0,100)}%;background:${pick(COLORS.concat('#f5a400'))};animation-duration:${(rand(18,34)/10)}s;animation-delay:${rand(0,8)/10}s"></i>`).join('');
+  document.body.appendChild(c);setTimeout(()=>c.remove(),4500);
+}
+$('more').onclick=()=>{$('over').hidden=true;setMode('practice')};
+$('toFree').onclick=()=>{$('over').hidden=true;setMode('free')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('over').hidden){$('over').hidden=true;setMode('practice')}});
+
+function setMode(m){
+  mode=m;$('tabPractice').setAttribute('aria-pressed',m==='practice');$('tabFree').setAttribute('aria-pressed',m==='free');
+  build(LEVELS[S.level].rods);
+  if(m==='free'){q=null;busy=false;setLocked(false);glow([]);$('qcard').hidden=true;$('choices').hidden=true;$('ctrls').hidden=false;$('check').hidden=true;$('reset').textContent='Clear';$('readout').hidden=false;
+    say('Free play! Make any number you like. Try your age, or your house number!')}
+  else{$('qcard').hidden=false;$('check').hidden=false;queue=[];nextQ()}
+}
+function levels(){
+  $('levels').innerHTML=LEVELS.map((l,i)=>`<button class="chip" data-l="${i}" aria-pressed="${i===S.level}">${l.n}</button>`).join('');
+}
+$('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.level=+b.dataset.l;save();levels();setMode(mode)});
+$('tabPractice').onclick=()=>setMode('practice');
+$('tabFree').onclick=()=>setMode('free');
+$('mute').onclick=()=>{S.muted=!S.muted;save();muteUI()};
+function muteUI(){$('mute').setAttribute('aria-pressed',S.muted);$('mute').setAttribute('aria-label',S.muted?'Sound off':'Sound on');$('wave').toggleAttribute('hidden',S.muted);$('cross').toggleAttribute('hidden',!S.muted)}
+function stats(){const live=S.last===today()||S.last===dayOff(-1);$('streak').textContent=live?S.streak:0;$('stars').textContent=S.stars}
+function week(){
+  const L=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let h='';
+  for(let n=-6;n<=0;n++){const d=new Date();const dt=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),k=ymd(dt),v=S.hist[k]||0;
+    h+=`<div class="day${n===0?' today':''}"><i class="${v>=10?'full':v>0?'half':''}" title="${v} puzzles"></i><span>${n===0?'Today':L[dt.getDay()]}</span></div>`}
+  $('days').innerHTML=h;
+}
+
+function start(data){
+  load();ensureDay();
+  if(data&&data.mode)mode=data.mode;
+  levels();muteUI();stats();week();setMode(mode);
+  if(data&&data.q&&mode==='practice'){q=data.q;tries=data.tries||0;showQ();if(data.v!=null&&q.t!=='read')setValue(data.v)}
+}
+window.claude?.hot?.snapshot?.(()=>({mode,q,tries,v:rods.length?value():null}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
