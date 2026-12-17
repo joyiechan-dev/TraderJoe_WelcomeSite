@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mathlings</title>
-<meta name="claude:search" content="A cute monster-battle math game for kids. Kids pick a buddy critter, travel nine levels across Canadian places, and battle wild critters by solving math: Leaf adds, Water takes away, Spark solves mixed columns of numbers, Fire multiplies up to 2-digit by 2-digit, Ice divides up to 4-digit by 1-digit, plus invisible-abacus flash columns and decimals. Fast answers land critical hits and won battles befriend new critters. Bright, Pokémon-style creature-collecting RPG for abacus and mental math practice.">
+<meta name="claude:search" content="A cute monster-battle math game for kids. Kids pick a buddy critter, travel nine levels across Canadian places, and battle wild critters by solving math: Leaf adds, Water takes away, Spark solves mixed columns of numbers, Fire multiplies up to 2-digit by 2-digit, Ice divides up to 4-digit by 1-digit, with an invisible-abacus mode on every level where numbers flash and vanish at a speed that adapts to the child, plus decimals. Fast answers land critical hits and won battles befriend new critters. Bright, Pokémon-style creature-collecting RPG for abacus and mental math practice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +100,16 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .vert{display:inline-grid;justify-items:end;font-size:.78em;line-height:1.05;padding:0 6px 6px;border-bottom:4px solid var(--ink)}
 .flash{font-size:1.35em}
 .ghost{opacity:.72;filter:drop-shadow(0 0 10px #fff)}
-#againB{min-height:44px}
+#peekB{min-height:44px}
+.flashbox{position:relative;display:inline-grid;place-items:center;min-width:2.9em;min-height:1.75em}
+.flashbox .mind{position:absolute;height:1.75em;width:auto;opacity:.14;color:var(--ink)}
+.flashbox span{position:relative}
+.inv{width:100%;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+.inv[aria-pressed=true]{background:#13233a;color:#fff}
+:root[data-theme=dark] .inv[aria-pressed=true],.inv[aria-pressed=true]{outline:3px solid #9fe0ff}
+.invnote{margin:6px 0 0;font-size:15px;color:var(--soft)}
+#fsp{text-align:center;font-size:14px;color:var(--soft)}
+.gtag{background:#13233a;color:#fff;border-radius:999px;padding:0 8px;font-size:13px}
 .swap{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
 .swap button{flex:none;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;font-size:15px;text-align:left;line-height:1.15}
 .swap button svg{width:42px;height:42px}
@@ -187,7 +196,8 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
     <div id="msg" aria-live="polite"></div>
     <div id="tip" hidden></div>
     <div class="prob"><span id="pq">1 + 1 =</span><output id="pa" aria-live="polite">?</output></div>
-    <div style="text-align:center"><button id="againB" hidden>See the numbers again</button></div>
+    <div style="text-align:center"><button id="peekB" hidden>See the numbers again</button></div>
+    <div id="fsp" hidden></div>
     <div><div class="pow"><i id="pow"></i><em></em></div></div>
     <div class="powl"><span>Critical hit zone</span><span>Take your time</span></div>
     <div class="keys" id="keys"></div>
@@ -327,7 +337,7 @@ const REG=[
 ];
 
 /* ---------- state ---------- */
-const fresh=()=>({starter:null,team:[],seen:{},wins:[0,0,0,0,0,0,0,0,0],unlocked:1,listen:false,facts:{},day:{date:'',wins:0},streak:0,last:'',muted:false,battles:0,sel:0});
+const fresh=()=>({starter:null,team:[],seen:{},wins:[0,0,0,0,0,0,0,0,0],unlocked:1,listen:false,inv:false,fms:1000,ghosts:{},facts:{},day:{date:'',wins:0},streak:0,last:'',muted:false,battles:0,sel:0});
 let S=fresh(),B=null;
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(fresh(),v);while(S.wins.length<REG.length)S.wins.push(0)}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -468,8 +478,11 @@ function renderRegion(){
    ${lock?`<p style="margin-top:12px">Win ${TO_UNLOCK} battles on Level ${i} to open this level.</p>`:
    nx?`<div style="margin-top:14px;font-size:15px">${Math.min(w,TO_UNLOCK)} of ${TO_UNLOCK} wins to open Level ${i+2}</div><div class="prog"><i style="width:${Math.min(100,w/TO_UNLOCK*100)}%"></i></div>`:`<div style="margin-top:14px;font-size:15px">${w} wins here so far</div>`}
    ${r.gift&&!lock&&!owned(r.gift)?`<p>A ${EL[SP[r.gift].el].n} critter is waiting here to join you!</p>`:''}
+   <button class="inv" id="invB" aria-pressed="${i===7||S.inv}" ${i===7?'disabled':''}><span>Invisible mode</span><b>${i===7?'Always on here':S.inv?'On':'Off'}</b></button>
+   <p class="invnote">Numbers flash, then vanish, so you work them out on the abacus in your head. Double XP and ghost cards. Flash speed: ${(S.fms/1000).toFixed(2)} s per number.</p>
    <button class="go" id="goB" ${lock?'disabled':''}>Find a wild critter</button>`;
   $('goB').onclick=()=>startBattle(i);
+  $('invB').onclick=()=>{S.inv=!S.inv;save();sTap();renderRegion()};
 }
 $('map').addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)return;S.sel=+b.dataset.r;save();sTap();renderHome()});
 
@@ -479,13 +492,14 @@ function startBattle(r){
   if(R.gift&&addCritter(R.gift,avgLvl()))intro.push(`${SP[R.gift].n} joined your team! It uses ${EL[SP[R.gift].el].n} power: ${EL[SP[R.gift].el].op} problems.`);
   let sp=S.battles===0?(SP[S.starter].el==='leaf'?'puddle':'sprig'):pick(R.pool);
   const top=Math.max(...S.team.map(t=>t.lvl)),lvl=S.battles===0?1:Math.max(1,Math.min(R.lv[1],top+rand(-2,1)));
-  B={r,w:{sp,lvl,hp:maxW(lvl),max:maxW(lvl)},act:0,hp:S.team.map(t=>maxP(t.lvl)),turn:0,retry:[],p:null,inp:'',busy:false,start:Date.now()};
+  B={r,w:{sp,lvl,hp:maxW(lvl),max:maxW(lvl)},act:0,hp:S.team.map(t=>maxP(t.lvl)),turn:0,retry:[],p:null,inp:'',busy:false,start:Date.now(),inv:r===7||S.inv,run:0};
   if(R.gift){const gi=S.team.findIndex(t=>t.sp===R.gift);if(gi>=0)B.act=gi}
   save();$('home').hidden=true;$('battle').hidden=false;scrollTo(0,0);
   drawArena();renderBattle();
   const we=SP[sp].el,me=SP[S.team[B.act].sp].el;
   intro.push(`A wild ${SP[sp].n} appeared! It is a ${EL[we].n} critter.`);
   if(S.battles===0)intro.push(`${EL[me].n} is super strong against ${EL[we].n}. Solve the problem to attack!`);
+  if(B.inv)intro.push('Invisible battle: watch the numbers, then picture the beads. Double XP!');
   say(intro.join(' '));
   $('wildS').firstElementChild?.classList.add('popin');
   newProb();
@@ -509,7 +523,7 @@ function drawArena(){
 function hpCls(h,m){const r=h/m;return r<=.25?'low':r<=.5?'mid':''}
 function renderBattle(){
   const w=B.w,t=S.team[B.act];
-  $('wildS').innerHTML=art(w.sp,B.r===7?'ghost':'');$('mineS').innerHTML=art(t.sp);
+  $('wildS').innerHTML=art(w.sp,B.inv?'ghost':'');$('mineS').innerHTML=art(t.sp);
   infos();
   $('swap').innerHTML=S.team.map((m,i)=>{const e=eff(SP[m.sp].el,SP[w.sp].el),out=B.hp[i]<=0;
     return`<button data-i="${i}" aria-pressed="${i===B.act}" id="sw${i}" class="${e>1?'strong':''}" ${out?'disabled':''}>${art(m.sp,out?'sleep':'')}<span>${SP[m.sp].n}<br>${badge(SP[m.sp].el)}</span></button>`}).join('');
@@ -535,21 +549,26 @@ function runBar(p){
 function speak(t,cb){let done=false;const fin=()=>{if(!done){done=true;cb()}};
   try{const u=new SpeechSynthesisUtterance(t);u.rate=.95;u.lang='en-US';u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}
   setTimeout(fin,3000)}
+const MIND=`<svg class="mind" viewBox="0 0 200 120" aria-hidden="true"><rect x="4" y="4" width="192" height="112" rx="10" fill="none" stroke="currentColor" stroke-width="6"/><path d="M4 40H196" stroke="currentColor" stroke-width="6"/>${[30,65,100,135,170].map(x=>`<path d="M${x} 8V112" stroke="currentColor" stroke-width="3"/><ellipse cx="${x}" cy="22" rx="14" ry="8" fill="currentColor"/>${[56,70,84,98].map(y=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="6.5" fill="currentColor"/>`).join('')}`).join('')}</svg>`;
+const fbox=t=>`<span class="flashbox">${MIND}${t?`<span class="flash">${t}</span>`:''}</span>`;
+const sayNum=t=>t.replace('−','minus ').replace('×','times').replace('÷','divided by');
 function flash(p,done){
-  B.flashing=true;$('againB').hidden=true;const el=$('pq'),listen=S.listen&&'speechSynthesis'in window,ms=p.dec?1600:1100;let i=0;
+  B.flashing=true;$('peekB').hidden=true;
+  const el=$('pq'),listen=S.listen&&'speechSynthesis'in window,items=p.rows||[`${p.a} ${p.op} ${p.b}`],ms=Math.round(S.fms*(p.dec?1.4:1)*(p.rows?1:2.2));let i=0;
   const bar=$('pow');bar.style.transition='none';bar.style.width='100%';
   const step=()=>{if(!B||B.p!==p)return;
-    if(i>=p.rows.length){el.innerHTML='Total =';B.flashing=false;$('againB').hidden=false;return done()}
-    const r=p.rows[i++];
-    if(listen){el.innerHTML='<span class="flash">Listen</span>';speak(r.replace('−','minus '),()=>setTimeout(step,250))}
-    else{el.innerHTML=`<span class="flash">${r}</span>`;setTimeout(()=>{if(B&&B.p===p){el.innerHTML='&nbsp;';setTimeout(step,200)}},ms)}};
+    if(i>=items.length){el.innerHTML=p.rows?'Total =':'Answer =';B.flashing=false;$('peekB').hidden=false;return done()}
+    const r=items[i++];
+    if(listen){el.innerHTML=fbox('Listen');speak(sayNum(r),()=>setTimeout(step,250))}
+    else{el.innerHTML=fbox(r);setTimeout(()=>{if(B&&B.p===p){el.innerHTML=fbox('');setTimeout(step,Math.min(220,ms/3))}},ms)}};
   step();
 }
 function newProb(){
   const t=S.team[B.act];let p=choose(skill(SP[t.sp].el,B.r));
-  if(B.r===7&&!p.rows&&(p.op==='+'||p.op==='−'))p=Object.assign({},p,{rows:[String(p.a),(p.op==='−'?'−':p.op==='+'?'':p.op+' ')+p.b]});
-  B.p=p;B.inp='';B.busy=false;B.peeked=false;B.flashing=false;$('pa').textContent='?';$('againB').hidden=true;
-  if(B.r===7&&(p.op==='±'||p.op==='+'||p.op==='−'))flash(p,()=>runBar(p));
+  if(B.inv&&!p.rows&&(p.op==='+'||p.op==='−'))p=Object.assign({},p,{rows:[String(p.a),(p.op==='−'?'−':'')+p.b]});
+  B.p=p;B.inp='';B.busy=false;B.peeked=false;B.flashing=false;$('pa').textContent='?';$('peekB').hidden=true;
+  $('fsp').hidden=!B.inv;$('fsp').textContent=`Flash speed: ${(S.fms/1000).toFixed(2)} s per number`;
+  if(B.inv)flash(p,()=>runBar(p));
   else{show(p);runBar(p)}
 }
 function boom(spot,text){const a=$('arena'),r=$(spot).getBoundingClientRect(),ar=a.getBoundingClientRect(),d=document.createElement('div');
@@ -561,20 +580,23 @@ function answer(){
   const p=B.p,ms=performance.now()-B.t0,ok=Math.abs(parseFloat(B.inp)-p.ans)<1e-6,fast=ms<=p.fast&&!B.peeked,slow=ms>p.fast/.4;
   const fmt=v=>p.dec?v.toFixed(2):v;
   record(p,ok,ms);B.turn++;
+  let sp='';
+  if(B.inv&&!B.peeked){if(ok){if(++B.run>=3){B.run=0;S.fms=Math.max(250,Math.round(S.fms*.88));sp=' Flash speed up!'}}else{B.run=0;S.fms=Math.min(2500,Math.round(S.fms*1.15))}}
+  else if(!ok)B.run=0;
   const t=S.team[B.act],me=SP[t.sp],e=eff(me.el,SP[B.w.sp].el);
   $('pow').style.transition='none';
   if(ok){
     $('tip').hidden=true;
     const d=Math.max(1,Math.round((8+t.lvl*2)*e*(fast?1.5:1)));
-    B.w.hp=Math.max(0,B.w.hp-d);giveXP(t,fast?9:6);
+    B.w.hp=Math.max(0,B.w.hp-d);giveXP(t,(fast?9:6)*(B.inv?2:1));
     $('pa').textContent=fmt(p.ans);if(p.rows)show(p);anim($('mineS'),'lungeR');setTimeout(()=>{anim($('wildS'),'hit');boom('wildS',fast?`Critical! −${d}`:`−${d}`);sHit(fast);infos()},220);
-    say(`${me.n} used ${me.mv}! ${fast?'Lightning fast, critical hit! ':''}${e>1?'Super strong!':e<1?'Not very strong. Try an opposite element!':''}${slow?'':` Wild ${SP[B.w.sp].n} couldn't hit back!`}`);
+    say(`${me.n} used ${me.mv}! ${fast?'Lightning fast, critical hit! ':''}${e>1?'Super strong!':e<1?'Not very strong. Try an opposite element!':''}${slow?'':` Wild ${SP[B.w.sp].n} couldn't hit back!`}${sp}`);
     setTimeout(()=>{if(B.w.hp<=0)return win();if(slow)wildTurn('That took a while, so the wild critter attacks too.');else newProb()},1300);
   }else{
     B.retry.push({p,due:B.turn+2});
     $('pa').textContent=B.inp;
     if(p.rows)show(p);$('tip').hidden=false;$('tip').textContent=`The answer is ${fmt(p.ans)}. ${tip(p)}`;
-    say(`Oops, ${me.n}'s attack missed.`);sOuch();
+    say(`Oops, ${me.n}'s attack missed.${B.inv&&!B.peeked?' The numbers will flash a little slower.':''}`);sOuch();
     setTimeout(()=>wildTurn(''),1100);
   }
   save();
@@ -602,13 +624,14 @@ function swapTo(i){
 function win(){
   const news=[],w=B.w,r=B.r,t=S.team[B.act];
   $('wildS').firstElementChild.classList.add('sleep');sWin();
-  giveXP(t,20,news);S.team.forEach((m,i)=>{if(i!==B.act&&B.hp[i]>0)giveXP(m,6,news)});
+  giveXP(t,B.inv?40:20,news);S.team.forEach((m,i)=>{if(i!==B.act&&B.hp[i]>0)giveXP(m,6,news)});
   S.wins[r]++;S.battles++;S.day.wins++;
   if(S.day.wins===QUEST){S.streak=S.last===dayOff(-1)?S.streak+1:(S.last===today()?S.streak:1);S.last=today();news.push([null,`Daily quest done! ${S.streak} day streak.`])}
   if(S.wins[r]>=TO_UNLOCK&&S.unlocked===r+1&&REG[r+1]){S.unlocked++;S.sel=r+1;news.push([null,`Level ${r+2} unlocked: ${REG[r+1].n}!`])}
   const el=SP[w.sp].el;let friend=false;
   if(!owned(w.sp)){if(elOpen(el)){addCritter(w.sp,Math.max(1,w.lvl-1));friend=true}else news.push([w.sp,`${SP[w.sp].n} waved goodbye. You can befriend ${EL[el].n} critters once you reach Level ${el==='ice'?6:el==='fire'?5:4}.`])}
   else S.seen[w.sp]=1;
+  if(B.inv&&!S.ghosts[w.sp]){S.ghosts[w.sp]=1;news.push([w.sp,`Ghost card collected: ${SP[w.sp].n}! You have ${Object.keys(S.ghosts).length} of ${Object.keys(SP).length}.`])}
   save();
   const mins=Math.round((Date.now()-(window.__play0||Date.now()))/60000);
   setTimeout(()=>dialog(`<svg viewBox="0 0 120 120" style="width:120px" class="hop">${ART[friend?w.sp:t.sp]()}</svg>
@@ -616,16 +639,16 @@ function win(){
    ${friend?`<p style="margin:0">${SP[w.sp].about} It joined your team and uses ${badge(el)} power.</p>`:''}
    ${news.length?`<ul class="news">${news.map(([sp,txt])=>`<li>${sp?art(sp):''}<span>${txt}</span></li>`).join('')}</ul>`:''}
    ${mins>=20?'<p style="margin:0">You have played for a while. Great time for a stretch and a snack!</p>':''}
-   <div class="row"><button class="go" id="againB">Battle again</button><button id="mapB">Back to map</button></div>`,()=>{$('againB').onclick=()=>{closeDialog();startBattle(r)};$('mapB').onclick=()=>{closeDialog();goHome()}}),900);
+   <div class="row"><button class="go" id="moreB">Battle again</button><button id="mapB">Back to map</button></div>`,()=>{$('moreB').onclick=()=>{closeDialog();startBattle(r)};$('mapB').onclick=()=>{closeDialog();goHome()}}),900);
 }
 function lose(){
   S.battles++;save();
   dialog(`<svg viewBox="0 0 120 120" style="width:110px">${ART[S.team[0].sp]().replace('class="eyes"','class="eyes" style="display:none"').replace('class="shut"','class="shut" style="display:inline"')}</svg>
   <h2>Nap time!</h2><p style="margin:0">Your team is sleepy. They keep all the XP from your right answers, so they're stronger already.</p>
-  <div class="row"><button class="go" id="againB">Try again</button><button id="mapB">Back to map</button></div>`,()=>{$('againB').onclick=()=>{closeDialog();startBattle(B.r)};$('mapB').onclick=()=>{closeDialog();goHome()}});
+  <div class="row"><button class="go" id="moreB">Try again</button><button id="mapB">Back to map</button></div>`,()=>{$('moreB').onclick=()=>{closeDialog();startBattle(B.r)};$('mapB').onclick=()=>{closeDialog();goHome()}});
 }
 function goHome(){clearTimeout(powT);B=null;$('battle').hidden=true;$('home').hidden=false;$('tip').hidden=true;renderHome();scrollTo(0,0)}
-$('againB').onclick=()=>{if(!B||B.busy||B.flashing)return;B.peeked=true;flash(B.p,()=>{})};
+$('peekB').onclick=()=>{if(!B||B.busy||B.flashing)return;B.peeked=true;flash(B.p,()=>{})};
 $('runB').onclick=()=>{if(B&&!B.busy)goHome()};
 $('swap').addEventListener('click',e=>{const b=e.target.closest('button');if(b)swapTo(+b.dataset.i)});
 $('keys').innerHTML=['1','2','3','4','5','6','7','8','9','.','0','Del','Go'].map(k=>`<button data-k="${k}" class="${k==='Go'?'go':''}" aria-label="${k==='Del'?'Delete':k==='Go'?'Attack':k==='.'?'Decimal point':k}">${k==='Go'?'Attack':k}</button>`).join('');
@@ -645,11 +668,11 @@ function starterPick(){
 function startPick(){
   dialog(`${art(S.starter,'hop')}<h2>Where do you want to start?</h2>
   <div class="picks"><button data-o="1"><span class="nm">Level 1</span><span>Start at Maple Meadow and open each level by winning battles.</span></button>
-  <button data-o="all"><span class="nm">All levels</span><span>I already know my abacus math. Open all 9 levels now.</span></button></div>`,
-  ()=>$('overC').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(b.dataset.o==='all')S.unlocked=REG.length;save();closeDialog();renderHome()}));
+  <button data-o="all"><span class="nm">All levels</span><span>I already know my abacus math. Open all 9 levels and turn on invisible mode.</span></button></div>`,
+  ()=>$('overC').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(b.dataset.o==='all'){S.unlocked=REG.length;S.inv=true}save();closeDialog();renderHome()}));
 }
-$('cardsB').onclick=()=>dialog(`<h2>Critter cards</h2><p style="margin:0">${S.team.length} of ${Object.keys(SP).length} befriended</p>
- <div class="cards">${Object.keys(SP).map(s=>{const o=owned(s),seen=S.seen[s];return`<div class="${o?'':'no'}">${art(s)}<b class="f" style="font-size:18px">${o||seen?SP[s].n:'???'}</b>${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span></div>`}).join('')}</div>
+$('cardsB').onclick=()=>dialog(`<h2>Critter cards</h2><p style="margin:0">${S.team.length} of ${Object.keys(SP).length} befriended · ${Object.keys(S.ghosts).length} ghost cards from invisible battles</p>
+ <div class="cards">${Object.keys(SP).map(s=>{const o=owned(s),seen=S.seen[s];return`<div class="${o?'':'no'}">${art(s)}<b class="f" style="font-size:18px">${o||seen?SP[s].n:'???'}</b>${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span>${S.ghosts[s]?'<span class="gtag">Ghost card</span>':''}</div>`}).join('')}</div>
  <button id="closeB">Close</button>`,()=>$('closeB').onclick=closeDialog);
 $('grownB').onclick=()=>{
   const fs=Object.entries(S.facts),n=fs.reduce((s,[,f])=>s+f.n,0),ok=fs.reduce((s,[,f])=>s+f.ok,0);
@@ -659,11 +682,14 @@ $('grownB').onclick=()=>{
    <div><b>${n}</b> problems answered, <b>${n?Math.round(ok/n*100):0}%</b> right. ${S.battles} battles, ${S.wins.reduce((a,b)=>a+b,0)} wins.</div>
    <div>Facts to practise most (missed / tries):</div><div class="facts">${hard.length?hard.map(([k,f])=>`<span>${k.replace(/([+−×÷])/,' $1 ')}: ${f.n-f.ok}/${f.n}</span>`).join(''):'<span>None yet</span>'}</div>
    <div>The game repeats missed facts two turns later and picks weaker facts more often. Fast right answers count as critical hits; there is no time limit.</div>
-   <div>Each level opens after ${TO_UNLOCK} wins on the one before. Level 4 adds mixed columns, Level 5 multiplication up to 3×1, Level 6 division up to 4÷1, Level 7 2×2 and four-number columns, Level 8 invisible (flashed) columns, Level 9 decimals.</div></div>
-   <div class="row"><button id="listenB" aria-pressed="${S.listen}">${S.listen?'Level 8 reads numbers aloud':'Level 8 flashes numbers'}</button><button id="unlockB">Open all levels</button><button id="resetB">Erase progress</button><button class="go" id="closeB">Close</button></div>`,
+   <div>Invisible mode: <b>${(S.fms/1000).toFixed(2)} s</b> per flashed number. It speeds up 12% after 3 right in a row and slows down 15% after a miss. Using “See the numbers again” doesn't count.</div>
+   <div>Each level opens after ${TO_UNLOCK} wins on the one before. Level 4 adds mixed columns, Level 5 multiplication up to 3×1, Level 6 division up to 4÷1, Level 7 2×2 and four-number columns, Level 8 is always invisible, Level 9 decimals. Invisible mode can be turned on for any level.</div></div>
+   <div class="row"><button id="slowB">Flash slower</button><button id="fastB">Flash faster</button><button id="listenB" aria-pressed="${S.listen}">${S.listen?'Invisible: read aloud':'Invisible: flash on screen'}</button><button id="unlockB">Open all levels</button><button id="resetB">Erase progress</button><button class="go" id="closeB">Close</button></div>`,
   ()=>{$('closeB').onclick=closeDialog;
    $('unlockB').onclick=()=>{S.unlocked=REG.length;save();renderHome();$('unlockB').textContent='All levels open'};
-   $('listenB').onclick=()=>{S.listen=!S.listen;save();$('listenB').textContent=S.listen?'Level 8 reads numbers aloud':'Level 8 flashes numbers';$('listenB').setAttribute('aria-pressed',S.listen)};
+   $('listenB').onclick=()=>{S.listen=!S.listen;save();$('listenB').textContent=S.listen?'Invisible: read aloud':'Invisible: flash on screen';$('listenB').setAttribute('aria-pressed',S.listen)};
+   const sp=f=>{S.fms=Math.max(250,Math.min(2500,Math.round(S.fms*f)));save();renderHome();$('grownB').click()};
+   $('slowB').onclick=()=>sp(1.2);$('fastB').onclick=()=>sp(1/1.2);
    $('resetB').onclick=()=>{if(!armed){armed=true;$('resetB').textContent='Tap again to erase';return}
      const m=S.muted;S=fresh();S.muted=m;save();closeDialog();renderHome();starterPick()}});
 };
