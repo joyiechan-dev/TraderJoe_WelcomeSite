@@ -6,7 +6,7 @@
 
 ## 1. The game in one page
 
-**Mathlings** is a cute creature-battle game for kids aged 6–10 who are learning abacus and mental math. Kids travel across nine Canadian-themed levels with a team of critters. Every attack is a math problem: answer right and your critter attacks, answer fast and it lands a critical hit. Beaten critters become friends and join the team.
+**Mathlings** is a cute, gentle creature-collecting game for kids aged 6–10 who are learning abacus and mental math. Kids travel across nine Canadian-themed levels with a team of critters. **There is no fighting.** Every wild critter has a problem (it is lost, stuck, cold, scared or lonely), and your buddy helps it by solving math: answer right and your buddy uses a helping move, answer fast and it is a super help. When the critter's happy meter is full, it is happy again and wants to be friends.
 
 **The key feature is invisible mode.** Numbers flash one at a time and vanish, so the child must picture the abacus beads in their head, the same skill as the "Invisible" (mental abacus) worksheets. The flash speed adjusts to each child automatically.
 
@@ -14,14 +14,14 @@
 |---|---|
 | Players | Kids 6–10 learning abacus / mental arithmetic. A child in school grade 3 can already handle every level. |
 | Platform | Web page, tablet first, also phone and laptop. Works offline once loaded, with no account. |
-| Session | About 10 minutes a day: the daily quest is 5 battle wins (about 15–20 problems). |
+| Session | About 10 minutes a day: the daily quest is helping 5 critters (about 15–20 problems). |
 | Business model | None. No ads, no paywall, no in-game purchases, no chat. |
-| Tone | Bright, cute, encouraging. Mistakes never cost anything; losing a battle is "nap time". |
+| Tone | Bright, cute, encouraging. No fighting or hurting. Mistakes never cost anything; a tired team just takes a "nap time". |
 
 ### Design principles
-1. **Math is the attack.** Every action in battle is a problem. There is no way to win without doing math, and nothing in the game is bought.
+1. **Math is how you help.** Every helping move is a problem. There is no way to help without doing math, and nothing in the game is bought. Critters are never hit, hurt or beaten.
 2. **Invisible first.** Mental abacus is the end goal, so invisible mode is available on every level and rewards double XP.
-3. **No pressure, but speed is rewarded.** There is no hard time limit. Fast answers give critical hits; slow ones just let the wild critter hit back.
+3. **No pressure, but speed is rewarded.** There is no hard time limit. Fast answers are super helps; slow or wrong ones just make your buddy a little tired.
 4. **Mistakes teach.** A wrong answer shows the right answer with a short strategy, and that problem comes back two turns later.
 5. **Short daily habit.** A daily quest and streak, with a gentle break reminder after 20 minutes.
 6. **Original world.** All critters, places and art are original. Do not copy characters, names or visual designs from existing franchises.
@@ -31,24 +31,25 @@
 ## 2. How a child plays (core loops)
 
 ### Daily loop
-1. Open the game, see the map and today's quest (0/5 wins).
-2. Pick a level, set invisible mode on or off, tap **Find a wild critter**.
-3. Win battles, befriend critters, collect ghost cards, level up the team.
-4. After 5 wins: "Daily quest done!" and the day streak goes up.
+1. Open the game, see the map and today's quest (0/5 critters helped).
+2. Pick a level, set invisible mode on or off, tap **Help a wild critter** or **Go exploring**.
+3. Help critters, befriend them, collect ghost cards, level up the team.
+4. After helping 5: "Daily quest done!" and the day streak goes up.
 
-### Battle loop
+### Helping loop
 ```
-Wild critter appears
-  -> child picks which teammate fights (elements matter)
+A wild critter has a problem ("Wild Maplit is lost and can't find home!")
+  -> child picks which teammate helps (elements matter)
   -> problem appears (or flashes, in invisible mode)
-  -> child types the answer and taps Attack
-       right + fast  -> critical hit, wild critter can't hit back
-       right         -> normal hit, wild critter can't hit back
-       right + slow  -> normal hit, then the wild critter hits back
-       wrong         -> attack misses, hint shown, wild critter hits back
-  -> repeat until the wild critter's HP is 0 (win) or the whole team naps (lose)
-Win -> XP, possible new friend, possible ghost card, possible level unlock
+  -> child types the answer and taps Help!
+       right + fast  -> super help: big boost to the critter's happy meter
+       right         -> helping move: the happy meter fills
+       right + slow  -> the meter fills, but the critter got a bit more worried and your buddy gets a little tired
+       wrong         -> "Not quite!", hint shown, your buddy gets a little tired
+  -> repeat until the happy meter is full (helped!) or the whole team needs a nap
+Helped -> XP, the critter wants to be friends, possible ghost card, possible level unlock
 ```
+Problems a critter can have: lost its way home, stuck in a bramble patch, dropped its acorns or pebbles, its night-light or campfire went out, scared of the thunder, too hot or too cold, its snow fort melted, feeling lonely, lost its favourite toy, stuck up a tree.
 
 ---
 
@@ -60,17 +61,17 @@ Levels follow the abacus worksheets (2 Digit 3/4 Teams Invisible, 3×1, 2×2, 1-
 |---|---|---|---|
 | 1 | Maple Meadow | Adding and taking away up to 10 | + : sum ≤ 10. − : start ≤ 10. |
 | 2 | Sparkle Lake | Up to 20 | + : sums 11–20 (crosses ten). − : 11–20 minus 2–10. |
-| 3 | Misty Rainforest | Two-digit + and − | First 3 wins: no carrying or borrowing. Then any 2-digit, answers 0–99. |
+| 3 | Misty Rainforest | Two-digit + and − | First 3 critters helped: no carrying or borrowing. Then any 2-digit, answers 0–99. |
 | 4 | Thunder Bay | Columns of three 2-digit numbers mixing + and − ("3 Teams") | Each row 10–99. Running total never goes below 0. About 40% of rows are minus. |
-| 5 | Snowy Prairie | Times tables, then 3-digit × 1-digit | First 2 wins: ×2, ×5, ×10 and ×2–5. Then all tables to 10×10 and 101–999 × 2–9. |
-| 6 | Northern Lights | Division by a 1-digit number | First 2 wins: 2-digit ÷ 1-digit. Then 2÷1, 3÷1 and 4÷1 digits. Always divides evenly. Divisor 2–9. |
+| 5 | Snowy Prairie | Times tables, then 3-digit × 1-digit | First 2 critters helped: ×2, ×5, ×10 and ×2–5. Then all tables to 10×10 and 101–999 × 2–9. |
+| 6 | Northern Lights | Division by a 1-digit number | First 2 critters helped: 2-digit ÷ 1-digit. Then 2÷1, 3÷1 and 4÷1 digits. Always divides evenly. Divisor 2–9. |
 | 7 | Rocky Peaks | 2-digit × 2-digit, 3÷1 and 4÷1, four-number columns ("4 Teams") | 12–99 × 12–99; 101–999 × 2–9. |
 | 8 | Foggy Harbour | Invisible abacus, always on | Same problems as Level 7, plus 2-digit + and −. Columns of 3 or 4 rows. |
 | 9 | Maple Market | Decimals | Amounts 1.00–99.99 with 2 decimal places, + and −, answer never below 0. About half end in 0 (like 96.30). |
 
-**Unlocking:** each level opens after **4 wins** on the level before. At the start, a child can instead choose **All levels**, which opens everything and turns invisible mode on.
+**Unlocking:** each level opens after **helping 4 critters** on the level before. At the start, a child can instead choose **All levels**, which opens everything and turns invisible mode on.
 
-**Which problem appears** depends on two things: the level, and the element of the critter that is attacking (section 5). Example: on Level 7, a Fire critter gets 3×1 or 2×2 multiplication; an Ice critter gets 3÷1 or 4÷1 division.
+**Which problem appears** depends on two things: the level, and the element of the critter that is helping (section 5). Example: on Level 7, a Fire critter gets 3×1 or 2×2 multiplication; an Ice critter gets 3÷1 or 4÷1 division.
 
 | Element | Levels 1–3 | Levels 4–7 | Level 8 | Level 9 |
 |---|---|---|---|---|
@@ -84,7 +85,7 @@ Levels follow the abacus worksheets (2 Digit 3/4 Teams Invisible, 3×1, 2×2, 1-
 - The game keeps a record for every fact (for example `7+5`, `6×8`): times seen, times right, average answer time.
 - To pick a problem it makes 8 candidates and chooses one at random, weighted towards weak facts:
   - never seen: weight 1.2
-  - otherwise: `0.25 + 3 × (misses + 1) / (tries + 2)`, plus 0.6 if the average time is slower than the critical-hit time
+  - otherwise: `0.25 + 3 × (misses + 1) / (tries + 2)`, plus 0.6 if the average time is slower than the super-help time
 - A missed problem is put in a **retry queue** and comes back exactly two turns later.
 - The same problem never appears twice in a row.
 
@@ -119,18 +120,18 @@ Shown in a yellow box: "The answer is X." plus one strategy line.
 | Flash time | Starts at **1.00 s per number**. Decimals stay 1.4× longer; a whole × or ÷ problem stays 2.2× longer. Gap between numbers: the shorter of 0.22 s and a third of the flash time. |
 | Speeding up | After **3 right answers in a row**, flash time × 0.88 (12% faster). Fastest: 0.25 s. |
 | Slowing down | After a **miss**, flash time × 1.15 (15% slower). Slowest: 2.5 s. |
-| See again | "See the numbers again" replays the flash. That answer can't be a critical hit and doesn't count towards speeding up. |
+| See again | "See the numbers again" replays the flash. That answer can't be a super help and doesn't count towards speeding up. |
 | Read aloud | Grown-ups can switch flashing to the device voice: "54", "52", "minus 24", "957 times 4", "84 divided by 4". |
 | Mind abacus | A faint empty abacus (5 rods) sits behind each flashed number as a cue to picture the beads. |
-| Timer | The critical-hit timer starts only after the last number has flashed. |
-| Rewards | **Double XP**. Beating a critter in an invisible battle earns its **ghost card**. The wild critter looks ghostly (see-through with a soft glow). |
-| Display | "Flash speed: 0.88 s per number" under the problem during battle. |
+| Timer | The super-help timer starts only after the last number has flashed. |
+| Rewards | **Double XP**. Helping a critter in invisible mode earns its **ghost card**. The wild critter looks ghostly (see-through with a soft glow). |
+| Display | "Flash speed: 0.88 s per number" under the problem while helping. |
 
 ---
 
 ## 5. Elements
 
-Each element is a kind of math. The attacking critter's element decides the problem type.
+Each element is a kind of math. The helping critter's element decides the problem type.
 
 | Element | Symbol | Math | Colour |
 |---|---|---|---|
@@ -140,9 +141,9 @@ Each element is a kind of math. The attacking critter's element decides the prob
 | Fire | × | Multiplying | `#E8590C` |
 | Ice | ÷ | Dividing | `#0E8FC0` |
 
-### Strength chart (attacker → defender)
+### Helpfulness chart (helper → critter being helped)
 
-| Attacker \ Defender | Leaf | Water | Spark | Fire | Ice |
+| Helper \ Critter | Leaf | Water | Spark | Fire | Ice |
 |---|---|---|---|---|---|
 | Leaf | 0.5 | **2** | 1 | 1 | 1 |
 | Water | **2** | 0.5 | 1 | 1 | 1 |
@@ -151,11 +152,11 @@ Each element is a kind of math. The attacking critter's element decides the prob
 | Ice | 1 | 1 | 1 | **2** | 0.5 |
 
 Kid-friendly rules shown in the game:
-- **Opposites are super strong:** Leaf and Water beat each other; Fire and Ice beat each other.
-- **Spark** is strong against every other element.
-- **The same element** is only half as strong.
+- **Opposites help the most:** water helps leaves grow and leaves give the pond shade; fire warms icy critters and ice cools hot ones.
+- **Spark** lights the way for everyone, so it is extra helpful to every other element.
+- **The same element** only helps half as much.
 
-In battle, teammates that are super strong against the current wild critter get a dashed outline.
+Teammates that are extra helpful to the current wild critter get a dashed outline.
 
 ---
 
@@ -176,20 +177,20 @@ Ten original critters, each based on a Canadian animal. Every critter needs the 
 | Flurrbit | Ice | Arctic hare | Snow Hop | Standing arctic hare with very long ears, big feet, a necklace of little ice crystals, a snowflake mark on its forehead | Joins you on Level 6; found on 5, 7–9 |
 | Polapup | Ice | Polar bear cub | Ice Pounce | Sturdy four-legged polar cub with a crown of ice crystals and more crystals along its back | Levels 5, 7–9 |
 
-**Starter:** the child picks Sprig (Leaf, adding) or Puddle (Water, taking away), then gives it a name. The first battle is always against the other one, at level 1, and always ends with it joining the team.
+**Starter:** the child picks Sprig (Leaf, adding) or Puddle (Water, taking away), then gives it a name. The first critter to help is always the other one, at level 1, and it always ends up joining the team.
 
 **Naming:** kids can name any critter on their team.
 - The name is asked right after picking the starter, and offered ("Give it a name") when a new friend joins.
 - Any critter can be renamed from its card.
 - Up to 12 letters. Symbols such as < > & and quotes are removed. Names stay on the device and are never shared.
 - Choosing "Call it Puddle" keeps the species name.
-- Team names appear everywhere: battle messages, team list, switcher and cards. Cards also show the species name under a nickname. Wild critters always use the species name.
+- Team names appear everywhere: helping messages, team list, switcher and cards. Cards also show the species name under a nickname. Wild critters always use the species name.
 
 Puddle and Flurrbit are both bunnies, but they look different: Puddle is a white bunny with dark brown-black ears and spots, and Flurrbit is a white snow hare with tall upright ears.
 
 **Befriending:** after a win, a critter you don't have yet always joins, at one level below the wild critter. Exception: Spark, Fire and Ice critters only join once Level 4, 5 or 6 (respectively) is open. Before that they "wave goodbye".
 
-**Gift critters:** the first battle on Level 4 gives Zapchuck, on Level 5 Embear, on Level 6 Flurrbit, at the team's average level. The gift critter fights first in that battle, so the child tries the new kind of math straight away.
+**Gift critters:** the first visit to Level 4 gives Zapchuck, on Level 5 Embear, on Level 6 Flurrbit, at the team's average level. The gift critter helps first on that visit, so the child tries the new kind of math straight away.
 
 **Ideas for expansion:**
 - Evolutions at critter level 10 and 25 (for example Sprig → Antlerleaf → Great Maplemoose)
@@ -198,27 +199,27 @@ Puddle and Flurrbit are both bunnies, but they look different: Puddle is a white
 
 ---
 
-## 7. Battle rules and formulas
+## 7. Helping rules and formulas
 
 | Thing | Formula / value |
 |---|---|
-| Your critter's HP | `40 + 8 × level`. Full again after every battle. |
-| Wild critter's HP | `30 + 8 × level` |
+| Your critter's energy | `40 + 8 × level`. Full again after every visit. |
+| Wild critter's happy meter | Needs `30 + 8 × level` happy points to fill |
 | Wild critter's level | Your strongest critter's level + random −2 to +1, at least 1, at most the place's maximum (L1: 3, L2: 7, L3: 11, L4: 13, L5: 15, L6: 18, L7: 22, L8: 26, L9: 28) |
-| Your damage | `round((8 + 2 × level) × strength × crit)`, at least 1. Strength from section 5; crit = 1.5 |
-| Wild damage | `round(7 + 1.6 × wild level)` |
-| Critical hit | Right answer within the problem's crit time (table below) |
-| Power bar | Shows 2.5 × crit time. The gold part is the crit zone (first 40%) |
-| Slow answer | Right, but after the whole power bar has run out: your hit lands, then the wild critter hits back |
-| Wrong answer | Your attack misses, the hint appears, the wild critter hits back |
+| Happy points per help | `round((8 + 2 × level) × helpfulness × super)`, at least 1. Helpfulness from section 5; super help = 1.5 |
+| Tiredness | `round(7 + 1.6 × wild level)` energy, only after a wrong or slow answer |
+| Super help | Right answer within the problem's super-help time (table below) |
+| Power bar | Shows 2.5 × super-help time. The gold part is the super-help zone (first 40%) |
+| Slow answer | Right, but after the whole power bar has run out: the meter fills, then your buddy gets a little tired |
+| Wrong answer | "Not quite!", the hint appears, your buddy gets a little tired |
 | Switching | Tap any awake teammate at any time. It's free, and a new problem appears for its element |
-| Fainting | At 0 HP a critter naps. The next awake teammate jumps in automatically |
-| Losing | Everyone napping. "Nap time!" screen. All XP earned is kept |
-| Running | "Run home" returns to the map with no penalty |
+| Napping | At 0 energy a critter naps. The next awake teammate takes over automatically |
+| Nap time | Everyone napping. "Nap time!" screen. All XP earned is kept |
+| Heading home | "Head home" returns to the map with no penalty |
 
-### Critical-hit times
+### Super-help times
 
-| Problem | Crit time |
+| Problem | Super-help time |
 |---|---|
 | + up to 10 / − up to 10 | 4.0 s / 4.5 s |
 | + up to 20 / − up to 20 | 6.0 s / 6.5 s |
@@ -233,11 +234,11 @@ Puddle and Flurrbit are both bunnies, but they look different: Puddle is a white
 
 ### XP and levels
 
-| Event | XP (invisible battles ×2) |
+| Event | XP (invisible mode ×2) |
 |---|---|
 | Right answer | 6 |
-| Critical hit | 9 |
-| Winning (critter that finished the battle) | 20 |
+| Super help | 9 |
+| Filling the happy meter (critter that finished helping) | 20 |
 | Winning (other awake teammates) | 6 |
 
 - **XP needed for the next level:** `20 + 10 × current level`.
@@ -249,11 +250,11 @@ Puddle and Flurrbit are both bunnies, but they look different: Puddle is a white
 
 | Reward | Rule |
 |---|---|
-| Daily quest | Win 5 battles today |
+| Daily quest | Help 5 critters today |
 | Day streak | +1 when the quest is completed on the day after the last completed quest. It resets if a day is missed |
-| Level unlock | 4 wins on the current level |
+| Level unlock | 4 critters helped on the current level |
 | Critter cards | 10 cards. Silhouette until met; name shown once seen; full card when befriended |
-| Ghost cards | One per critter, earned by beating it in an invisible battle |
+| Ghost cards | One per critter, earned by helping it in invisible mode |
 | Break reminder | On the win screen after 20 minutes of play: "Great time for a stretch and a snack!" |
 
 ---
@@ -266,53 +267,54 @@ Puddle and Flurrbit are both bunnies, but they look different: Puddle is a white
 | **Name your buddy** | Big critter art, a name box filled with the species name (selected, ready to type over), "Save name" and "Call it Puddle" |
 | **Where do you want to start?** | Two choices: "Level 1" or "All levels" (opens all and turns on invisible mode) |
 | **Home / map** | Header: logo, today's quest bar (x/5), streak, Critter cards, Grown-ups, Sound. The illustrated map with 9 numbered level nodes on a dotted path (locked ones show a padlock). Level panel: "Level N", place name, what you learn, element badges, unlock progress bar, **Invisible mode** switch with flash speed, **Find a wild critter** button. Your team grid (art, name, element, level, XP bar). Element guide card |
-| **Battle** | Arena (16:11) with level background; wild critter top-right with info box (name, level, element, HP bar); your critter bottom-left facing right with info box (HP numbers). Panel: message line, hint box, problem (in a line, or stacked in a column like the worksheets), answer box, power bar, keypad (1–9, decimal point, 0, Del, Attack), flash speed, "See the numbers again", team switcher row, Run home |
-| **Win / new friend** | Big critter art, "You won!" or "X wants to be friends!", list of news (level ups, unlocks, ghost cards, quest done), Battle again / Back to map |
+| **Helping** | Arena (16:11) with level background; wild critter top-right with info box (name, level, element, happy meter); your critter bottom-left facing right with info box (energy bar and numbers). Panel: message line, hint box, problem (in a line, or stacked in a column like the worksheets), answer box, power bar, keypad (1–9, decimal point, 0, Del, Attack), flash speed, "See the numbers again", team switcher row, Run home |
+| **Win / new friend** | Big critter art, "You helped X!" or "X wants to be friends!", list of news (level ups, unlocks, ghost cards, quest done), Help another critter / Back to map |
 | **Nap time** | Sleeping critter, kind message, Try again / Back to map |
 | **Critter cards** | Grid of 10 cards with art or silhouette, name, element, level, ghost card tag |
-| **Grown-ups** | Problems answered and % right; battles and wins; the 10 most-missed facts; flash speed with Flash slower / Flash faster; flash on screen vs read aloud; open all levels; erase progress (tap twice) |
+| **Grown-ups** | Problems answered and % right; critters helped; the 10 most-missed facts; flash speed with Flash slower / Flash faster; flash on screen vs read aloud; open all levels; erase progress (tap twice) |
 
-**Layout:** every screen must work from a 390 px phone to a wide laptop. Battle uses two columns on wide screens (arena left, panel right) and stacks on narrow ones. Touch targets are at least 44 px; keypad keys at least 56 px.
+**Layout:** every screen must work from a 390 px phone to a wide laptop. The helping screen uses two columns on wide screens (arena left, panel right) and stacks on narrow ones. Touch targets are at least 44 px; keypad keys at least 56 px.
 
 ---
 
-### 3D battle arena
-The battle arena is a real 3D scene (three.js r128 from cdnjs). If the library can't load or the device has no WebGL, the game falls back to the flat drawn arena automatically, and everything else works the same.
+### 3D helping arena
+The arena is a real 3D scene (three.js r128 from cdnjs). If the library can't load or the device has no WebGL, the game falls back to the flat drawn arena automatically, and everything else works the same.
 
 | Part | How it works |
 |---|---|
 | Critters | All 10 are built in 3D from rounded toy-like parts (separate head, body, legs, arms, tails) with a dark outline and soft cartoon shading. They breathe, blink, and their flames, leaves, ears and crystals move. |
 | Scenes | Each level has its own 3D place: maple tree and falling leaves, lake, pine forest with fireflies, storm with lightning and rain, snowy fence with snowfall, Northern Lights with stars, mountain peaks, foggy harbour with a turning lighthouse beam, and market stalls with string lights. |
-| Camera | Swoops in at the start of each battle. Dragging sideways turns the view a little; it drifts back when let go. |
-| Your attack | Your critter jumps forward and throws its element (spinning leaf, water ball, lightning bolt, fireball, ice crystal). Sparks burst on impact. |
-| Critical hit | The screen flashes white, three shots fly, the burst is bigger and the camera shakes. |
-| Combo | 3 or more right answers in a row show a "Combo ×3!" banner. It's only a visual; damage doesn't change. |
-| Wild attack | The wild critter jumps at your critter, which flashes and wobbles. |
+| Camera | Swoops in at the start of each visit. Dragging sideways turns the view a little; it drifts back when let go. |
+| Helping move | Your critter hops and sends gentle helping magic in its element (a leaf, a water drop, a spark, a warm glow, an ice crystal). It floats over and bursts into sparkles. |
+| Super help | A soft golden glow, three sparkles float over, and the critter cheers with hearts. |
+| Combo | 3 or more right answers in a row show a "Combo ×3!" banner. It's only a visual; points don't change. |
+| Cheering up | Each help makes the wild critter glow, hop and give off hearts. |
+| Worried / tired | After a wrong or slow answer the wild critter wobbles a little (worried) and your buddy droops (tired). Nobody is hit. |
 | Petting | Tap your critter: it hops, squeaks and hearts float up. Tap the wild critter: it wiggles. |
-| Napping | A fainted critter closes its eyes and tips over. A new teammate pops in. |
-| Damage numbers | Float above the critter that was hit. |
+| Napping | A critter out of energy closes its eyes and tips over for a nap. A new teammate pops in. |
+| Happy numbers | "+12" or "Super help! +18" float above the critter being helped. |
 | Invisible mode | The wild critter is see-through with a pale glow. |
 | Motion settings | When the device asks for reduced motion, idle animation, particles and camera swoops are switched off. |
 
 Other 3D touches:
 - The world map tilts like a board on a table and leans toward the pointer; open level buttons gently bob.
-- Critter cards flip over in 3D to show the signature move, description, math type and what it's super strong against.
+- Critter cards flip over in 3D to show the signature move, description, math type and who it is extra helpful to.
 
-### Explore and catch (Pokémon Go-style mode)
-Every open level has two buttons: **Battle a wild critter** and **Go exploring**.
+### Explore and make friends (Pokémon Go-style mode)
+Every open level has two buttons: **Help a wild critter** and **Go exploring**.
 
 | Part | How it works |
 |---|---|
 | Exploring | A 3D version of the level with grass and flowers. The first critter on the team walks wherever the child taps; the camera follows from above. Tapping the buddy makes it hop with hearts. |
-| Wild critters | Three wait in the world at a time, each standing on a glowing ring. They watch the buddy. Walking up to one (or tapping it) starts a catch. They come from the level's critter list, only from elements already open. |
-| Catch screen | The wild critter stands in the middle. A white target ring and a coloured ring that keeps shrinking and growing sit around it. An abacus bead waits at the bottom. |
+| Wild critters | Three wait in the world at a time, each standing on a glowing ring. They watch the buddy. Walking up to one (or tapping it) starts a friendship visit. They come from the level's critter list, only from elements already open. |
+| Friendship screen | The wild critter stands in the middle. A white target ring and a coloured ring that keeps shrinking and growing sit around it. A friendship bead (an abacus bead) waits at the bottom. |
 | Charging the bead | Solve one problem. It uses the wild critter's element if that kind of math is open on this level, otherwise the level's main math. Invisible mode works here too. |
-| Throwing | Swipe up on the scene (or tap Throw!, or press Attack/Enter again). Swiping far left or right misses but doesn't use a bead. The page scrolls up to the critter when the bead is ready. |
-| Catch chance | 25% + answer speed (fast 30%, normal 18%, slow 8%) + ring timing (up to 35%, best when the coloured ring is smallest) + 12% for each earlier failed throw, at most 95%. "Nice!", "Great!" or "Excellent!" shows the timing. |
-| Beads | 5 per catch. A wrong answer or a critter popping out uses one. With none left, the critter runs away. |
-| Caught | The critter is pulled into the bead, which wobbles 3 times and bursts into gold stars. A new critter joins the team (and can be named); one you already have gives the whole team bonus XP. Ghost cards work as in battles. A catch counts as a win for the daily quest and for opening the next level. |
-| Photo mode | "Use a photo" opens the camera or photo picker. On the catch screen the critter then appears on that picture, like it's in the room. The photo stays on the device and isn't saved. A live camera feed and GPS aren't possible inside the game page, so this replaces them. |
-| Without 3D | The world shows three wild critters to tap, and catching uses the Throw button. |
+| Tossing | Swipe up on the scene (or tap Toss!, or press Help!/Enter again). The bead floats gently over and hovers in front of the critter while it decides. Swiping far left or right sends the bead floating off and back, without using it. The page scrolls up to the critter when the bead is ready. |
+| Friendship chance | 25% + answer speed (fast 30%, normal 18%, slow 8%) + ring timing (up to 35%, best when the coloured ring is smallest) + 12% for each earlier toss it said no to, at most 95%. "Nice!", "Great!" or "Excellent!" shows the timing. |
+| Beads | 5 per visit. A wrong answer, or a toss the critter is still too shy for, uses one. With none left, the critter hops home. |
+| Friends! | The critter thinks for a moment, takes the bead with a happy hop, hearts and gold stars. A new critter joins the team (and can be named); one you already have gives the whole team bonus XP. Ghost cards work as when helpiles. A catch counts as a win for the daily quest and for opening the next level. |
+| Photo mode | "Use a photo" opens the camera or photo picker. On the friendship screen the critter then appears on that picture, like it's in the room. The photo stays on the device and isn't saved. A live camera feed and GPS aren't possible inside the game page, so this replaces them. |
+| Without 3D | The world shows three wild critters to tap, and friendship uses the Toss button. |
 
 ## 10. Art direction and asset list
 
@@ -326,16 +328,16 @@ Every open level has two buttons: **Battle a wild critter** and **Go exploring**
 
 | State | Notes |
 |---|---|
-| Front idle | Main pose, facing the viewer at a slight angle. Used everywhere; mirrored for your own side in battle |
-| Attack | Leaning forward with an element effect (leaves, splash, spark, flame, snowflakes) |
+| Front idle | Main pose, facing the viewer at a slight angle. Used everywhere; mirrored for your own side when helping |
+| Helping | Leaning forward kindly with an element effect (leaves, splash, spark, flame, snowflakes) |
 | Hurt | Squinting, small recoil |
 | Sleep (napping) | Eyes closed as happy arcs, "z" optional |
 | Happy / befriended | Hopping with sparkles |
-| Ghost variant | Same pose, see-through, pale outline glow (for ghost cards and invisible battles) |
+| Ghost variant | Same pose, see-through, pale outline glow (for ghost cards and invisible mode) |
 
 **Format:** transparent PNG or WebP, 1024 × 1024, critter centred, feet at about 92% height with a soft oval shadow, same scale for all critters.
 
-### Backgrounds (9 battle arenas, 16:11, about 1600 × 1100)
+### Backgrounds (9 helping arenas, 16:11, about 1600 × 1100)
 
 | Level | Arena scene |
 |---|---|
@@ -360,19 +362,20 @@ Each arena needs two flat ground spots for critters: upper right (wild critter) 
 | Element icons | 5 round badges: leaf (+), water drop (−), lightning (±), flame (×), snowflake (÷) |
 | Mind abacus | Simple outline abacus, 5 rods, one top bead and four bottom beads per rod, for showing faintly behind flashed numbers |
 | UI | Padlock, star, streak flame, quest bar, card frame, ghost card frame |
-| Effects | Hit spark, critical-hit burst, element attack effects (5), level-up sparkles, befriend hearts, confetti |
+| Effects | Helping sparkles, super-help glow, element helping effects (5), level-up sparkles, befriend hearts, confetti |
 
 ### Animations
 
 | Animation | Timing |
 |---|---|
 | Idle | Gentle bob, 2 s loop |
-| Attack lunge | Toward the target and back, 0.45 s |
-| Hit | Shake and flash, 0.45 s |
-| Faint | Fade to 35% and sink slightly, 0.4 s |
+| Helping hop | A small hop in place, 0.45 s |
+| Cheer | Golden glow and a little bounce, 0.7 s |
+| Worried / tired | A small wobble, or a droop and back, 0.6–0.7 s |
+| Nap | Eyes close, tips over slightly, 0.5 s |
 | Appear | Pop in from small, 0.45 s |
 | Win | Hop twice |
-| Damage numbers | "−12" or "Critical! −18" pop over the target |
+| Happy numbers | "+12" or "Super help! +18" pop over the critter being helped |
 
 All motion must switch off when the device asks for reduced motion.
 
@@ -394,7 +397,7 @@ Use the same style block at the start of every prompt so all art matches:
 | Flurrbit | a baby arctic hare standing on big feet, white body with icy blue shading, very long ears with pale blue insides, a necklace of small blue ice crystals, a blue snowflake mark on its forehead, buck tooth, fluffy tail |
 | Polapup | a sturdy four-legged polar bear cub, white body with icy blue shading, black nose, round ears, a crown of pale blue ice crystals and a few crystals along its back |
 | Ghost variant | same character, semi-transparent with a pale glowing outline, floating slightly, magical and friendly, not scary |
-| Arena (example) | *(no style block)* cute flat cartoon game battle background, Level 4 Thunder Bay: stormy purple-blue sky, rounded grey clouds with a yellow lightning bolt, rolling green shore, two flat clear ground areas (upper right and lower left) for characters, thick dark outlines, no characters, no text, 16:11 |
+| Arena (example) | *(no style block)* cute flat cartoon game background, Level 4 Thunder Bay: stormy purple-blue sky, rounded grey clouds with a yellow lightning bolt, rolling green shore, two flat clear ground areas (upper right and lower left) for characters, thick dark outlines, no characters, no text, 16:11 |
 | World map | *(no style block)* cute illustrated game world map, flat cartoon style with thick dark outlines, a dotted path winding through: sunny meadow with red maple tree, blue lake, dark green rainforest, storm cloud with lightning, snowy prairie with fence, night sky with green and pink northern lights in the top right corner, snowy mountain peaks, foggy harbour with red-and-white lighthouse, market stalls with striped awnings, no text, 16:9 |
 
 **Tips for consistency:**
@@ -408,8 +411,8 @@ Use the same style block at the start of every prompt so all art matches:
 | Moment | Sound |
 |---|---|
 | Key tap, bead click | Short soft click |
-| Hit / critical hit | Bright two-note "pop", higher for crit |
-| Got hit / wrong | Gentle low "bonk" (never harsh) |
+| Help / super help | Bright two-note "pop", higher for a super help |
+| Tired / wrong | Soft two-note sigh (never harsh) |
 | Win | Five-note rising chime |
 | Level up, new friend | Sparkly jingle |
 | Music (optional) | Light, looping, one calm track per region type; off by default during invisible flashes so the child can concentrate |
@@ -428,7 +431,7 @@ Saved in the browser on the device (no account). Developers rebuilding the game 
 | `nick{}` | Names the child gave to team critters |
 | `team[]` | Each critter: species, level, XP |
 | `seen{}` | Critters met (for card silhouettes) |
-| `wins[9]` | Wins per level |
+| `wins[9]` | Critters helped per level |
 | `unlocked` | How many levels are open |
 | `inv` | Invisible mode on/off |
 | `fms` | Flash time per number, in ms (default 1000) |
@@ -436,7 +439,7 @@ Saved in the browser on the device (no account). Developers rebuilding the game 
 | `ghosts{}` | Ghost cards earned |
 | `facts{}` | Per fact: tries, right, average time |
 | `day`, `streak`, `last` | Daily quest and streak |
-| `battles`, `sel`, `muted` | Total battles, selected level, sound |
+| `battles`, `sel`, `muted` | Total visits, selected level, sound |
 
 ---
 
@@ -464,5 +467,5 @@ Saved in the browser on the device (no account). Developers rebuilding the game 
    - the 9 arenas
    - the map, logo and icons
 2. **Swapping art into the prototype:** each critter is drawn by one function in `ART` in `mathlings/index.html`. Replace a function's output with an `<image href="sprig.png" width="120" height="120"/>` (or an `<img>`) and keep the same 120 × 120 box. Arenas replace the `drawArena()` output; the map replaces `mapArt()`.
-3. **Keep the mechanics in section 3–8 exactly.** They are tuned so that a battle takes 3–5 problems and a daily quest about 10 minutes.
+3. **Keep the mechanics in section 3–8 exactly.** They are tuned so that helping one critter takes 3–5 problems and a daily quest about 10 minutes.
 4. **Test on a tablet:** check that flashed numbers are big and clear, that the keypad is comfortable, and that read-aloud mode speaks clearly.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mathlings</title>
-<meta name="claude:search" content="A cute 3D creature-catching and battle math game for kids learning abacus and mental math. Kids walk their buddy around nine Canadian-themed 3D worlds, find wild critters, and catch them by solving a problem to charge an abacus bead and swiping to throw it, or battle them in a 3D arena. Includes adding, taking away, mixed columns, times, division, decimals and an invisible-abacus mode. A toy-like, Pokémon Go-style collecting game.">
+<meta name="claude:search" content="A cute, gentle 3D creature-collecting math game for kids learning abacus and mental math. Kids walk their buddy around nine Canadian-themed 3D worlds and help wild critters with their problems by solving math, then befriend them with a friendship bead. No fighting. Includes adding, taking away, mixed columns, times, division, decimals and an invisible-abacus mode. A toy-like, Pokémon Go-style collecting game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -83,7 +83,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 #winfo{left:3%;top:5%}#minfo{right:3%;bottom:5%}
 .hp{height:12px;border:2px solid var(--line);border-radius:6px;background:var(--well);overflow:hidden;margin-top:4px}
 .hp i{display:block;height:100%;background:#38c96e;transition:width .4s}
-.hp i.mid{background:#ffb020}.hp i.low{background:var(--hot)}
+.hp i.mid{background:#ffb020}.hp i.low{background:#ff9e4f}.hp.joy i{background:linear-gradient(90deg,#ff8fb1,#ffd23f)}.mlab{font-size:12px;margin-top:2px;color:var(--soft)}.boom.joy{color:#ffd23f}.boom.tired{color:#cfe3ff;font-size:clamp(16px,3vw,24px)}
 .panel{display:grid;gap:12px}
 #msg{min-height:52px;font-size:17px}
 #tip{background:#fff4c2;color:#3b2a00;border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-size:16px}
@@ -118,10 +118,10 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .brow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 @keyframes lungeR{40%{transform:translate(18%,-10%)}}
 @keyframes lungeL{40%{transform:translate(-18%,10%)}}
-@keyframes hit{20%,60%{transform:translateX(-6%);opacity:.4}40%,80%{transform:translateX(6%);opacity:1}}
+@keyframes cheer{30%{transform:scale(1.08);filter:drop-shadow(0 0 14px #ffd23f) brightness(1.15)}}@keyframes worry{20%,60%{transform:rotate(-5deg)}40%,80%{transform:rotate(5deg)}}@keyframes tired{40%{transform:translateY(6%) scaleY(.92)}}@keyframes hitOld{20%,60%{transform:translateX(-6%);opacity:.4}40%,80%{transform:translateX(6%);opacity:1}}
 @keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}}
 @keyframes hop{50%{transform:translateY(-10%)}}
-.lungeR{animation:lungeR .45s}.lungeL{animation:lungeL .45s}.hit{animation:hit .45s}.popin{animation:pop .45s}.hop{animation:hop .5s 2}
+.help{animation:hop .45s}.cheer{animation:cheer .7s}.worry{animation:worry .6s}.tired{animation:tired .7s}.popin{animation:pop .45s}.hop{animation:hop .5s 2}
 .ko{opacity:.35;transform:translateY(8%);transition:all .4s}
 .over>.card>.crit{width:150px;height:150px}img.crit.sleep{filter:grayscale(1);opacity:.55}img.crit{object-fit:contain;aspect-ratio:1;-webkit-user-drag:none}.crit .shut{display:none}.crit.sleep .eyes{display:none}.crit.sleep .shut{display:inline}
 .boom{position:absolute;font:700 clamp(22px,4vw,34px)/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:2px #13233a;paint-order:stroke;pointer-events:none;animation:pop .4s}
@@ -153,7 +153,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .arena .info{z-index:2}.arena .boom,.arena .banner{z-index:3}
 .banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:700 clamp(26px,5vw,44px)/1 Fredoka,sans-serif;color:#ffd23f;-webkit-text-stroke:3px #13233a;paint-order:stroke;pointer-events:none;animation:ban 1.3s forwards;white-space:nowrap}
 @keyframes ban{0%{transform:translate(-50%,-50%) scale(.2) rotate(-8deg);opacity:0}20%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}35%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{transform:translate(-50%,-90%);opacity:0}}
-.cflash{position:absolute;inset:0;background:#fff;z-index:4;pointer-events:none;animation:cf .45s forwards}@keyframes cf{0%{opacity:.85}100%{opacity:0}}
+.cflash{position:absolute;inset:0;background:radial-gradient(circle,#fff6c2,#fff6c200 70%);z-index:4;pointer-events:none;animation:cf .45s forwards}@keyframes cf{0%{opacity:.85}100%{opacity:0}}
 .map{transform:perspective(1300px) rotateX(var(--rx,9deg)) rotateY(var(--ry,0deg));transform-origin:50% 60%;transition:transform .25s ease-out}
 .node:not(.lock){animation:bob 2.4s ease-in-out infinite}.node:nth-of-type(2n){animation-delay:-1.2s}
 @keyframes bob{50%{transform:translate(-50%,-62%)}}
@@ -174,7 +174,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 <header class="band"><div class="wrap">
   <div class="logo"><svg viewBox="0 0 120 120" aria-hidden="true" id="logoArt"></svg><h1>Mathlings</h1></div>
   <div class="pills">
-    <div class="pill" title="Win 5 battles a day"><div><small>Today's quest</small><div class="qbar"><i id="qfill" style="width:0"></i></div></div><b id="qtxt">0/5</b></div>
+    <div class="pill" title="Help 5 critters a day"><div><small>Today's quest</small><div class="qbar"><i id="qfill" style="width:0"></i></div></div><b id="qtxt">0/5</b></div>
     <div class="pill" title="Days in a row with the quest done"><b id="streak">0</b><small>day<br>streak</small></div>
     <button id="cardsB">Critter cards</button>
     <button id="grownB">Grown-ups</button>
@@ -197,11 +197,11 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
       <div class="rule"><span class="el" style="--c:#b26a00"><b>±</b>Spark</span> mixes + and − in a column</div>
       <div class="rule"><span class="el" style="--c:#e8590c"><b>×</b>Fire</span> multiplies</div>
       <div class="rule"><span class="el" style="--c:#0e8fc0"><b>÷</b>Ice</span> divides</div>
-      <h3 style="margin-top:12px">Opposites are super strong</h3>
-      <div class="rule"><span class="el" style="--c:#1e8a3c"><b>+</b>Leaf</span> and <span class="el" style="--c:#2f6fe0"><b>−</b>Water</span> beat each other.</div>
-      <div class="rule"><span class="el" style="--c:#e8590c"><b>×</b>Fire</span> and <span class="el" style="--c:#0e8fc0"><b>÷</b>Ice</span> beat each other.</div>
-      <div class="rule"><span class="el" style="--c:#b26a00"><b>±</b>Spark</span> is strong against every other element.</div>
-      <p style="margin:8px 0 0;color:var(--soft)">The same element is only half as strong. Answer fast for a critical hit!</p>
+      <h3 style="margin-top:12px">Opposites help the most</h3>
+      <div class="rule"><span class="el" style="--c:#1e8a3c"><b>+</b>Leaf</span> and <span class="el" style="--c:#2f6fe0"><b>−</b>Water</span> help each other most: water helps leaves grow, leaves give the pond shade.</div>
+      <div class="rule"><span class="el" style="--c:#e8590c"><b>×</b>Fire</span> and <span class="el" style="--c:#0e8fc0"><b>÷</b>Ice</span> help each other most: fire warms icy critters, ice cools hot ones.</div>
+      <div class="rule"><span class="el" style="--c:#b26a00"><b>±</b>Spark</span> lights the way for everyone, so it is extra helpful to every other element.</div>
+      <p style="margin:8px 0 0;color:var(--soft)">The same element only helps half as much. Answer fast for a super help!</p>
     </div>
   </section>
 </div></main>
@@ -210,7 +210,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
   <div class="brow exhead"><h2 id="exT"></h2><div class="row"><button id="photoB">Use a photo</button><button id="exHome">Back to map</button></div></div>
   <section class="arena world" id="world"></section>
   <p id="exMsg" class="exmsg"></p>
-  <p class="exnote">Use a photo: take or choose a picture (like your room), and the critters you try to catch will appear on it. The photo stays on this device.</p>
+  <p class="exnote">Use a photo: take or choose a picture (like your room), and the critters you meet will appear on it. The photo stays on this device.</p>
   <input type="file" id="photoI" accept="image/*" capture="environment" hidden>
 </div></main>
 <main id="battle" class="band" hidden><div class="wrap bwrap">
@@ -220,7 +220,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
     <div class="spot" id="mineS"></div>
     <div class="info" id="winfo"></div>
     <div class="info" id="minfo"></div>
-    <button class="go throwb" id="throwB" hidden>Throw!</button>
+    <button class="go throwb" id="throwB" hidden>Toss!</button>
   </section>
   <section class="card panel">
     <div id="msg" aria-live="polite"></div>
@@ -229,10 +229,10 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
     <div style="text-align:center"><button id="peekB" hidden>See the numbers again</button></div>
     <div id="fsp" hidden></div>
     <div><div class="pow"><i id="pow"></i><em></em></div></div>
-    <div class="powl"><span>Critical hit zone</span><span>Take your time</span></div>
+    <div class="powl"><span>Super help zone</span><span>Take your time</span></div>
     <div class="keys" id="keys"></div>
     <div class="swap" id="swap" aria-label="Switch critter"></div>
-    <div class="brow"><span style="color:var(--soft);font-size:15px">Tap a teammate to switch. Dashed ones are super strong here.</span><button id="runB">Run home</button></div>
+    <div class="brow"><span style="color:var(--soft);font-size:15px">Tap a teammate to switch. Dashed ones are extra helpful here.</span><button id="runB">Head home</button></div>
   </section>
 </div></main>
 
@@ -350,16 +350,16 @@ ${head('url(#gCoon)',27,23,52)}<path d="M33 48Q60 36 87 48Q85 60 73 58Q60 54 47 
 <ellipse cx="60" cy="66" rx="12" ry="8" fill="#f1f3f7"/><ellipse cx="60" cy="62" rx="4.5" ry="3.2" fill="#13233a"/>${eyes(47,73,50,0,1,1)}${cheeks(36,84,62)}${mouth(60,67)}`
 };
 const SP={
-  sprig:{n:'Sprig',el:'leaf',mv:'Leaf Toss',about:'A moose calf with leafy antlers.'},
-  maplit:{n:'Maplit',el:'leaf',mv:'Maple Swirl',about:'A fox with a maple leaf tail.'},
-  puddle:{n:'Puddle',el:'water',mv:'Splash Tail',about:'A spotted bunny who loves to splash.'},
-  loonie:{n:'Loonie',el:'water',mv:'Lake Wave',about:'A loon that sings across the lake.'},
-  embear:{n:'Embear',el:'fire',mv:'Ember Hug',about:'A bear cub with a cozy flame.'},
-  torchupine:{n:'Torchupine',el:'fire',mv:'Spark Quills',about:'A porcupine with glowing quills.'},
-  flurrbit:{n:'Flurrbit',el:'ice',mv:'Snow Hop',about:'An arctic hare who leaves snowflakes.'},
-  polapup:{n:'Polapup',el:'ice',mv:'Ice Pounce',about:'A polar cub with an icy crown.'},
-  zapchuck:{n:'Zapchuck',el:'spark',mv:'Bolt Burrow',about:'A groundhog with a lightning crest.'},
-  voltcoon:{n:'Voltcoon',el:'spark',mv:'Static Swipe',about:'A raccoon with a crackly striped tail.'}
+  sprig:{n:'Sprig',el:'leaf',mv:'Leafy Lift',about:'A moose calf with leafy antlers.'},
+  maplit:{n:'Maplit',el:'leaf',mv:'Maple Breeze',about:'A fox with a maple leaf tail.'},
+  puddle:{n:'Puddle',el:'water',mv:'Splash Shower',about:'A spotted bunny who loves to splash.'},
+  loonie:{n:'Loonie',el:'water',mv:'Lake Song',about:'A loon that sings across the lake.'},
+  embear:{n:'Embear',el:'fire',mv:'Warm Hug',about:'A bear cub with a cozy flame.'},
+  torchupine:{n:'Torchupine',el:'fire',mv:'Glow Quills',about:'A porcupine with glowing quills.'},
+  flurrbit:{n:'Flurrbit',el:'ice',mv:'Snow Slide',about:'An arctic hare who leaves snowflakes.'},
+  polapup:{n:'Polapup',el:'ice',mv:'Ice Bridge',about:'A polar cub with an icy crown.'},
+  zapchuck:{n:'Zapchuck',el:'spark',mv:'Spark Lamp',about:'A groundhog with a lightning crest.'},
+  voltcoon:{n:'Voltcoon',el:'spark',mv:'Power Boost',about:'A raccoon with a crackly striped tail.'}
 };
 const EL={leaf:{n:'Leaf',op:'+',c:'#1e8a3c'},spark:{n:'Spark',op:'±',c:'#b26a00'},water:{n:'Water',op:'−',c:'#2f6fe0'},fire:{n:'Fire',op:'×',c:'#e8590c'},ice:{n:'Ice',op:'÷',c:'#0e8fc0'}};
 const OPP={leaf:'water',water:'leaf',fire:'ice',ice:'fire'};
@@ -403,7 +403,7 @@ let ac=null;
 function tone(f,d,type,vol,when){if(S.muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+(when||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const sTap=()=>tone(880,.05,'triangle',.08);
 const sHit=c=>{tone(c?990:660,.12,'square',.07);tone(c?1320:440,.18,'triangle',.1,.06)};
-const sOuch=()=>{tone(260,.2,'sawtooth',.06);tone(180,.25,'sine',.1,.08)};
+const sOuch=()=>{tone(392,.18,'sine',.07);tone(330,.24,'sine',.08,.12)};
 const sWin=()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',.11,i*.1));
 
 /* ---------- problems ---------- */
@@ -529,12 +529,12 @@ function renderRegion(){
   const nx=REG[i+1];
   $('region').innerHTML=`<div style="color:var(--soft)">Level ${i+1}</div><h2>${r.n}</h2><p>${r.learn}. Wild critters grow with your team.</p>
    <div class="els">${els.map(badge).join('')}</div>
-   ${lock?`<p style="margin-top:12px">Win ${TO_UNLOCK} battles on Level ${i} to open this level.</p>`:
-   nx?`<div style="margin-top:14px;font-size:15px">${Math.min(w,TO_UNLOCK)} of ${TO_UNLOCK} wins to open Level ${i+2}</div><div class="prog"><i style="width:${Math.min(100,w/TO_UNLOCK*100)}%"></i></div>`:`<div style="margin-top:14px;font-size:15px">${w} wins here so far</div>`}
+   ${lock?`<p style="margin-top:12px">Help ${TO_UNLOCK} critters on Level ${i} to open this level.</p>`:
+   nx?`<div style="margin-top:14px;font-size:15px">${Math.min(w,TO_UNLOCK)} of ${TO_UNLOCK} critters helped to open Level ${i+2}</div><div class="prog"><i style="width:${Math.min(100,w/TO_UNLOCK*100)}%"></i></div>`:`<div style="margin-top:14px;font-size:15px">${w} critters helped here so far</div>`}
    ${r.gift&&!lock&&!owned(r.gift)?`<p>A ${EL[SP[r.gift].el].n} critter is waiting here to join you!</p>`:''}
    <button class="inv" id="invB" aria-pressed="${i===7||S.inv}" ${i===7?'disabled':''}><span>Invisible mode</span><b>${i===7?'Always on here':S.inv?'On':'Off'}</b></button>
    <p class="invnote">Numbers flash, then vanish, so you work them out on the abacus in your head. Double XP and ghost cards. Flash speed: ${(S.fms/1000).toFixed(2)} s per number.</p>
-   <div class="row"><button class="go" id="goB" ${lock?'disabled':''}>Battle a wild critter</button><button class="go alt" id="exB" ${lock?'disabled':''}>Go exploring</button></div>`;
+   <div class="row"><button class="go" id="goB" ${lock?'disabled':''}>Help a wild critter</button><button class="go alt" id="exB" ${lock?'disabled':''}>Go exploring</button></div>`;
   $('goB').onclick=()=>startBattle(i);$('exB').onclick=()=>startExplore(i);
   $('invB').onclick=()=>{S.inv=!S.inv;save();sTap();renderRegion()};
 }
@@ -742,8 +742,13 @@ const A3=(()=>{
       let m;if(el==='leaf'){m=ball(null,col,[.12,.28,.04],null,.03)}else if(el==='spark'){m=mesh(bolt(),M(col,{emissive:col,emissiveIntensity:.7}),null,null,.28,.03)}
       else if(el==='ice'){m=mesh(new T.OctahedronGeometry(1),M(col,{emissive:col,emissiveIntensity:.4}),null,null,[.18,.3,.18],.03)}else m=ball(null,col,el==='fire'?.26:.2,null,.03,{emissive:col,emissiveIntensity:el==='fire'?.8:.3});
       m.visible=false;scn.add(m);
-      tween(RM.matches?1:240,k=>{m.visible=true;const e=ease(k);m.position.lerpVectors(a,b,e);m.position.y+=Math.sin(Math.PI*e)*1.1;m.rotation.z+=.4;m.rotation.y+=.3},()=>{scn.remove(m);if(i===n-1)burst(b,col,big?26:14,big?4.5:3)},60+i*70)}
+      tween(RM.matches?1:520,k=>{m.visible=true;const e=ease(k);m.position.lerpVectors(a,b,e);m.position.y+=Math.sin(Math.PI*e)*1.6;m.rotation.z+=.12;m.rotation.y+=.1},()=>{scn.remove(m);if(i===n-1)burst(b,col,big?22:12,big?2.4:1.6)},60+i*120)}
   }
+  function cheer(who){const c=C[who];if(!c)return;hearts2(c);hopC(c,1);if(c.ghost)return;const mats=[];
+    c.inner.traverse(o=>{if(o.isMesh&&o.material.emissive&&o.material!==OL){o.material=o.material===o.userData.base?o.material.clone():o.material;mats.push(o.material)}});
+    tween(700,k=>{const s=Math.sin(k*Math.PI)*.45;mats.forEach(m=>{m.emissive.setRGB(s,s*.82,s*.3);m.emissiveIntensity=1})},()=>c.inner.traverse(o=>{if(o.isMesh&&o.userData.base)o.material=o.userData.base}))}
+  function worry(who){const c=C[who];if(!c)return;tween(600,k=>{c.inner.rotation.z=Math.sin(k*Math.PI*4)*.1*(1-k)},()=>c.inner.rotation.z=0)}
+  function tired(who){const c=C[who];if(!c)return;tween(700,k=>{const s=Math.sin(k*Math.PI);c.inner.rotation.x=s*.28;c.inner.position.y=-s*.08},()=>{c.inner.rotation.x=0;c.inner.position.y=0})}
   function hearts(who){hearts2(C[who])}
   function hearts2(c){if(!c)return;const g=new T.Group();scn.add(g);const p=c.g.position;
     for(let i=0;i<5;i++){const h=ball(g,0xff5c8a,.12,[p.x+(Math.random()-.5)*.8,p.y+2.3,p.z],0,{emissive:0xff3d7f,emissiveIntensity:.5});h.scale.setScalar(.2);h.userData.dx=(Math.random()-.5)*.6;h.userData.d=i*80}
@@ -824,19 +829,19 @@ const A3=(()=>{
     c.im.opacity=c.ready?.95:.3;c.om.opacity=c.ready?.9:.3;
     if(c.ready&&!c.flying){c.bead.material.emissiveIntensity=.35+Math.sin(t*7)*.25;c.bead.rotation.y=t*2}else if(!c.flying)c.bead.material.emissiveIntensity=0;
     cam.position.set(Math.sin(t*.4)*.15,2.3,6.6);cam.lookAt(0,1.15,0)}
-  function throwBead(aim,hit,caught,wob,done){const c=CAT,b=c.bead,a=c.base.clone(),tgt=new T.Vector3(aim*2.2,1.15,.3);c.ready=false;c.flying=true;tone(520,.12,'triangle',.07);
-    if(!hit){const far=new T.Vector3(aim*6,.1,-5);tween(800,k=>{b.position.lerpVectors(a,far,k);b.position.y+=Math.sin(Math.PI*k)*2.2;b.rotation.x-=.3},()=>{b.position.copy(a);c.flying=false;done()});return}
-    const w=C.wild;
-    tween(520,k=>{b.position.lerpVectors(a,tgt,k);b.position.y+=Math.sin(Math.PI*k)*1.6;b.rotation.x-=.35},()=>{
-      burst(tgt,0xffffff,16,2.5);tone(880,.12,'triangle',.08);b.rotation.set(0,0,0);
-      tween(260,k=>w.g.scale.setScalar(Math.max(.01,1-k)));
-      const land=new T.Vector3(0,.24,.3);
-      tween(420,k=>{b.position.lerpVectors(tgt,land,k);b.position.y=land.y+(tgt.y-land.y)*(1-k)*(1-k)+Math.abs(Math.sin(k*Math.PI*2))*.25*(1-k)},()=>{
-        let i=0;const wobble=()=>{if(i++>=wob)return end();tone(300,.08,'square',.05);tween(440,k=>{b.rotation.z=Math.sin(k*Math.PI*2)*.5},()=>setTimeout(wobble,280))};setTimeout(wobble,250)},250)});
-    function end(){if(caught){burst(land2(),0xffd23f,30,3.5);[784,988,1175,1568].forEach((f,i)=>tone(f,.18,'triangle',.09,i*.09));c.flying=false;done();return}
-      burst(b.position.clone(),0xffffff,18,3);b.visible=false;tween(400,k=>w.g.scale.setScalar(Math.max(.01,k<.7?k/.7*1.1:1.1-(k-.7)/.3*.1)),()=>{b.position.copy(a);b.rotation.set(0,0,0);b.visible=true;c.flying=false;done()})}
-    function land2(){return b.position.clone().add(new T.Vector3(0,.3,0))}}
-  function flee(done){const w=C.wild;if(!w)return done();hopC(w,2);tween(900,k=>{w.g.position.z=-k*9;w.g.scale.setScalar(Math.max(.01,1-k*.7))},done,400)}
+  function throwBead(aim,hit,caught,wob,done){const c=CAT,b=c.bead,a=c.base.clone(),s0=b.scale.clone();c.ready=false;c.flying=true;tone(520,.12,'triangle',.07);
+    if(!hit){const far=new T.Vector3(aim*3.5,1.6,-1);tween(1100,k=>{const q=k<.5?k*2:2-k*2;b.position.lerpVectors(a,far,q);b.position.y+=Math.sin(Math.PI*q)*.8;b.rotation.y+=.08},()=>{b.position.copy(a);c.flying=false;done()});return}
+    /* the friendship bead floats gently over and hovers in front of the critter while it decides */
+    const w=C.wild,tgt=new T.Vector3(aim*.5,1.05,1.05);
+    tween(800,k=>{const e=ease(k);b.position.lerpVectors(a,tgt,e);b.position.y+=Math.sin(Math.PI*e)*1.1;b.rotation.y+=.1},()=>{
+      tone(880,.12,'triangle',.07);burst(tgt,0xfff3a0,10,1.2);
+      let i=0;const think=()=>{if(i++>=wob)return end();tone(440+i*90,.1,'sine',.05);
+        tween(460,k=>{w.inner.rotation.z=Math.sin(k*Math.PI*2)*.12;b.position.y=tgt.y+Math.sin(k*Math.PI)*.1},()=>setTimeout(think,200))};setTimeout(think,200)});
+    function end(){w.inner.rotation.z=0;
+      if(caught){hopC(w,1);hearts2(w);burst(tgt,0xffd23f,26,2.2);[784,988,1175,1568].forEach((f,i)=>tone(f,.18,'triangle',.09,i*.09));
+        tween(380,k=>{b.position.lerpVectors(tgt,w.g.position.clone().add(new T.Vector3(0,.9,.5)),k);b.scale.copy(s0).multiplyScalar(Math.max(.01,1-k))},()=>{b.visible=false;setTimeout(()=>{b.position.copy(a);b.scale.copy(s0);b.visible=true;c.flying=false;done()},500)});return}
+      tween(700,k=>{b.position.lerpVectors(tgt,a,ease(k));b.position.y+=Math.sin(Math.PI*k)*.5},()=>{b.position.copy(a);b.rotation.set(0,0,0);c.flying=false;done()})}}
+  function flee(done){const w=C.wild;if(!w)return done();w.g.rotation.y=Math.PI;hopC(w,3);tween(1300,k=>{w.g.position.z=-k*9;w.g.scale.setScalar(Math.max(.01,1-k*.6))},done,300)}
   function setPhoto(img){if(!init())return false;if(photo){photo.dispose();photo=null}if(img){photo=new T.Texture(img);photo.needsUpdate=true}applyPhoto();if(!img&&CAT){world.visible=true;build(REG[B.r],false);mesh(new T.CylinderGeometry(1.4,1.5,.16,32),M(new T.Color(REG[B.r].near).multiplyScalar(.85)),world,[0,.05,0],null,.05);CAT.sh.visible=false}return true}
   /* ---- loop ---- */
   function frame(){
@@ -868,25 +873,32 @@ const A3=(()=>{
     ready(v){if(CAT)CAT.ready=v},
     get hasPhoto(){return !!photo},
     wildSpots(){return EXP?EXP.wild.map(c=>{const v=c.g.position.clone().add(new T.Vector3(0,.8,0)).project(cam);return{x:(v.x+1)/2*cv.clientWidth,y:(1-v.y)/2*cv.clientHeight}}):[]},
-    fx(who,c){if(c==='lungeR'||c==='lungeL'){lunge(who);shot(who,B&&B.big)}else if(c==='hit')hit(who,B&&B.big&&who==='wild');else if(c==='popin')pop(who);else if(c==='hop')hop(who,2)},
+    fx(who,c){if(c==='help'){hopC(C[who],1);shot(who,B&&B.big)}else if(c==='cheer')cheer(who);else if(c==='worry')worry(who);else if(c==='tired')tired(who);else if(c==='popin')pop(who);else if(c==='hop')hop(who,2)},
     win(){hop('mine',2);hearts('mine')},
     screen
   };
 })();
 
+const NEEDS={leaf:['can\'t reach the berries on a tall bush','is stuck in a bramble patch','dropped all its acorns'],
+ water:['lost its way across the pond','dropped its shiny pebbles in the lake','its puddle dried up'],
+ spark:['is scared of the thunder','its night-light stopped glowing','got its tail in a tangle'],
+ fire:['its campfire went out','is shivering in the cold wind','lost its warm scarf'],
+ ice:['is too hot in the sun','its snow fort melted','is stuck on a slippery hill'],
+ any:['is lost and can\'t find home','is feeling lonely','lost its favourite toy','is stuck up a tree']};
+const needFor=sp=>{const l=Math.random()<.6?NEEDS[SP[sp].el]:NEEDS.any;return l[Math.floor(Math.random()*l.length)]};
 function startBattle(r){
   ensureDay();const R=REG[r],intro=[];
   if(R.gift&&addCritter(R.gift,avgLvl()))intro.push(`${SP[R.gift].n} joined your team! It uses ${EL[SP[R.gift].el].n} power: ${EL[SP[R.gift].el].op} problems.`);
   let sp=S.battles===0?(SP[S.starter].el==='leaf'?'puddle':'sprig'):pick(R.pool);
   const top=Math.max(...S.team.map(t=>t.lvl)),lvl=S.battles===0?1:Math.max(1,Math.min(R.lv[1],top+rand(-2,1)));
-  B={r,w:{sp,lvl,hp:maxW(lvl),max:maxW(lvl)},act:0,hp:S.team.map(t=>maxP(t.lvl)),turn:0,retry:[],p:null,inp:'',busy:false,start:Date.now(),inv:r===7||S.inv,run:0};
+  B={r,w:{sp,lvl,hp:maxW(lvl),max:maxW(lvl),need:needFor(sp)},act:0,hp:S.team.map(t=>maxP(t.lvl)),turn:0,retry:[],p:null,inp:'',busy:false,start:Date.now(),inv:r===7||S.inv,run:0};
   if(R.gift){const gi=S.team.findIndex(t=>t.sp===R.gift);if(gi>=0)B.act=gi}
   save();screenTo('battle');$('battle').classList.remove('catching');
   drawArena();renderBattle();
   const we=SP[sp].el,me=SP[S.team[B.act].sp].el;
-  intro.push(`A wild ${SP[sp].n} appeared! It is a ${EL[we].n} critter.`);
-  if(S.battles===0)intro.push(`${EL[me].n} is super strong against ${EL[we].n}. Solve the problem to attack!`);
-  if(B.inv)intro.push('Invisible battle: watch the numbers, then picture the beads. Double XP!');
+  intro.push(`Oh no, wild ${SP[sp].n} ${B.w.need}! It is a ${EL[we].n} critter. Fill its happy meter to cheer it up.`);
+  if(S.battles===0)intro.push(`${EL[me].n} is extra helpful to ${EL[we].n}. Solve the problem to help!`);
+  if(B.inv)intro.push('Invisible mode: watch the numbers, then picture the beads. Double XP!');
   say(intro.join(' '));
   $('wildS').firstElementChild?.classList.add('popin');
   newProb();
@@ -923,8 +935,8 @@ function infos(){
   if(B.mode==='catch'){const w=B.w;$('winfo').innerHTML=`<div class="nm"><span>Wild ${SP[w.sp].n}</span><span>Lv ${w.lvl}</span></div>${badge(SP[w.sp].el)}`;
     $('minfo').innerHTML=`<div class="nm"><span>Abacus beads</span><span>${B.beads} left</span></div><div class="beads">${'<i></i>'.repeat(Math.max(0,B.beads))}${'<i class="u"></i>'.repeat(5-Math.max(0,B.beads))}</div>`;return}
   const w=B.w,t=S.team[B.act],h=Math.max(0,B.hp[B.act]),m=maxP(t.lvl);
-  $('winfo').innerHTML=`<div class="nm"><span>Wild ${SP[w.sp].n}</span><span>Lv ${w.lvl}</span></div>${badge(SP[w.sp].el)}<div class="hp"><i class="${hpCls(w.hp,w.max)}" style="width:${w.hp/w.max*100}%"></i></div>`;
-  $('minfo').innerHTML=`<div class="nm"><span>${nm(t.sp)}</span><span>Lv ${t.lvl}</span></div>${badge(SP[t.sp].el)}<div class="hp"><i class="${hpCls(h,m)}" style="width:${h/m*100}%"></i></div><div style="font-size:13px;margin-top:2px">${h} / ${m} HP</div>`;
+  $('winfo').innerHTML=`<div class="nm"><span>Wild ${SP[w.sp].n}</span><span>Lv ${w.lvl}</span></div>${badge(SP[w.sp].el)}<div class="hp joy" title="Happy meter"><i style="width:${(1-w.hp/w.max)*100}%"></i></div><div class="mlab">Happy meter</div>`;
+  $('minfo').innerHTML=`<div class="nm"><span>${nm(t.sp)}</span><span>Lv ${t.lvl}</span></div>${badge(SP[t.sp].el)}<div class="hp"><i class="${hpCls(h,m)}" style="width:${h/m*100}%"></i></div><div class="mlab">Energy ${h} / ${m}</div>`;
 }
 function say(t){$('msg').textContent=t}
 let powT=null;
@@ -956,15 +968,15 @@ function flash(p,done){
   step();
 }
 function newProb(){
-  const t=S.team[B.act];let p=choose(skill(B.mode==='catch'?catchEl():SP[t.sp].el,B.r));B.ready=false;A3.ready(false);$('throwB').hidden=true;goKey('Attack');if(B.mode==='catch'&&B.turn)setTimeout(()=>$('pq').scrollIntoView({behavior:RMQ.matches?'auto':'smooth',block:'nearest'}),50);
+  const t=S.team[B.act];let p=choose(skill(B.mode==='catch'?catchEl():SP[t.sp].el,B.r));B.ready=false;A3.ready(false);$('throwB').hidden=true;goKey('Help!');if(B.mode==='catch'&&B.turn)setTimeout(()=>$('pq').scrollIntoView({behavior:RMQ.matches?'auto':'smooth',block:'nearest'}),50);
   if(B.inv&&!p.rows&&(p.op==='+'||p.op==='−'))p=Object.assign({},p,{rows:[String(p.a),(p.op==='−'?'−':'')+p.b]});
   B.p=p;B.inp='';B.busy=false;B.peeked=false;B.flashing=false;$('pa').textContent='?';$('peekB').hidden=true;
   $('fsp').hidden=!B.inv;$('fsp').textContent=`Flash speed: ${(S.fms/1000).toFixed(2)} s per number`;
   if(B.inv)flash(p,()=>runBar(p));
   else{show(p);runBar(p)}
 }
-function boom(spot,text){const a=$('arena'),r=$(spot).getBoundingClientRect(),ar=a.getBoundingClientRect(),d=document.createElement('div');
-  d.className='boom';d.textContent=text;const q=A3.on&&A3.screen(spot==='wildS'?'wild':'mine');
+function boom(spot,text,cls){const a=$('arena'),r=$(spot).getBoundingClientRect(),ar=a.getBoundingClientRect(),d=document.createElement('div');
+  d.className='boom '+(cls||'');d.textContent=text;const q=A3.on&&A3.screen(spot==='wildS'?'wild':'mine');
   if(q){d.style.left=Math.max(4,q.x-40)+'px';d.style.top=Math.max(4,q.y-30)+'px'}else{d.style.left=(r.left-ar.left+r.width*.3)+'px';d.style.top=(r.top-ar.top)+'px'}a.appendChild(d);setTimeout(()=>d.remove(),900)}
 function banner(text,cls){const a=$('arena'),d=document.createElement('div');d.className='banner '+(cls||'');d.textContent=text;a.appendChild(d);setTimeout(()=>d.remove(),1300)}
 function anim(el,c){if(A3.on&&(el.id==='wildS'||el.id==='mineS'))return A3.fx(el.id==='wildS'?'wild':'mine',c);el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),500)}
@@ -987,14 +999,15 @@ function answer(){
     B.w.hp=Math.max(0,B.w.hp-d);giveXP(t,(fast?9:6)*(B.inv?2:1));
     B.big=fast;B.combo=(B.combo||0)+1;if(fast){const f=document.createElement('div');f.className='cflash';$('arena').appendChild(f);setTimeout(()=>f.remove(),500)}
     if(B.combo>=3)setTimeout(()=>banner(`Combo ×${B.combo}!`,'combo'),300);
-    $('pa').textContent=fmt(p.ans);if(p.rows)show(p);anim($('mineS'),'lungeR');setTimeout(()=>{anim($('wildS'),'hit');boom('wildS',fast?`Critical! −${d}`:`−${d}`);sHit(fast);infos()},220);
-    say(`${nm(t.sp)} used ${me.mv}! ${fast?'Lightning fast, critical hit! ':''}${e>1?'Super strong!':e<1?'Not very strong. Try an opposite element!':''}${slow?'':` Wild ${SP[B.w.sp].n} couldn't hit back!`}${sp}`);
-    setTimeout(()=>{if(B.w.hp<=0)return win();if(slow)wildTurn('That took a while, so the wild critter attacks too.');else newProb()},1300);
+    $('pa').textContent=fmt(p.ans);if(p.rows)show(p);anim($('mineS'),'help');setTimeout(()=>{anim($('wildS'),'cheer');boom('wildS',fast?`Super help! +${d}`:`+${d}`,'joy');sHit(fast);infos()},380);
+    const left=B.w.hp>0?(B.w.hp/B.w.max>.5?' It feels a little better.':' It is almost happy!'):'';
+    say(`${nm(t.sp)} used ${me.mv}! ${fast?'Lightning fast, super help! ':''}${e>1?'Extra helpful!':e<1?'Only a little helpful. Try an opposite element!':''}${left}${sp}`);
+    setTimeout(()=>{if(B.w.hp<=0)return win();if(slow)wildTurn(`That took a while, so wild ${SP[B.w.sp].n} got a bit more worried.`);else newProb()},1300);
   }else{
     B.retry.push({p,due:B.turn+2});B.combo=0;
     $('pa').textContent=B.inp;
     if(p.rows)show(p);$('tip').hidden=false;$('tip').textContent=`The answer is ${fmt(p.ans)}. ${tip(p)}`;
-    say(`Oops, ${nm(t.sp)}'s attack missed.${B.inv&&!B.peeked?' The numbers will flash a little slower.':''}`);sOuch();
+    say(`Oops, not quite! ${nm(t.sp)} will try again.${B.inv&&!B.peeked?' The numbers will flash a little slower.':''}`);sOuch();
     setTimeout(()=>wildTurn(''),1100);
   }
   save();
@@ -1002,8 +1015,8 @@ function answer(){
 function wildTurn(pre){
   const w=B.w,t=S.team[B.act],d=Math.round(7+w.lvl*1.6);
   B.hp[B.act]=Math.max(0,B.hp[B.act]-d);B.big=false;
-  anim($('wildS'),'lungeL');setTimeout(()=>{anim($('mineS'),'hit');boom('mineS',`−${d}`);sOuch();infos()},220);
-  say(`${pre} Wild ${SP[w.sp].n} bumped ${nm(t.sp)}!`.trim());
+  anim($('wildS'),'worry');setTimeout(()=>{anim($('mineS'),'tired');sOuch();infos()},220);
+  say(`${pre} ${nm(t.sp)} is getting a little tired.`.trim());
   setTimeout(()=>{
     if(B.hp[B.act]>0)return newProb();
     const nx=B.hp.findIndex(h=>h>0);
@@ -1016,7 +1029,7 @@ function wildTurn(pre){
 function swapTo(i){
   if(!B||B.busy||i===B.act||B.hp[i]<=0)return;B.act=i;renderBattle();anim($('mineS'),'popin');sTap();
   const m=SP[S.team[i].sp],e=eff(m.el,SP[B.w.sp].el);
-  say(`Go, ${m.n}! ${EL[m.el].n} uses ${EL[m.el].op} problems.${e>1?' Super strong here!':e<1?' Only half as strong here.':''}`);
+  say(`Go, ${m.n}! ${EL[m.el].n} uses ${EL[m.el].op} problems.${e>1?' Extra helpful here!':e<1?' Only helps half as much here.':''}`);
   $('tip').hidden=true;newProb();
 }
 function win(){
@@ -1030,23 +1043,24 @@ function win(){
   if(B.inv&&!S.ghosts[w.sp]){S.ghosts[w.sp]=1;news.push([w.sp,`Ghost card collected: ${SP[w.sp].n}! You have ${Object.keys(S.ghosts).length} of ${Object.keys(SP).length}.`])}
   save();
   const mins=Math.round((Date.now()-(window.__play0||Date.now()))/60000);
-  setTimeout(()=>dialog(`<svg viewBox="0 0 120 120" style="width:120px" class="hop">${ART[friend?w.sp:t.sp]()}</svg>
-   <h2>${friend?`${SP[w.sp].n} wants to be friends!`:'You won!'}</h2>
+  setTimeout(()=>dialog(`${pic(w.sp,'hop')}
+   <h2>${friend?`${SP[w.sp].n} wants to be friends!`:`You helped ${SP[w.sp].n}!`}</h2>
+   <p style="margin:0">${SP[w.sp].n} is happy again. Thank you, ${nm(t.sp)}!</p>
    ${friend?`<p style="margin:0">${SP[w.sp].about} It joined your team and uses ${badge(el)} power.</p>`:''}
    ${news.length?`<ul class="news">${news.map(([sp,txt])=>`<li>${sp?pic(sp):''}<span>${txt}</span></li>`).join('')}</ul>`:''}
    ${mins>=20?'<p style="margin:0">You have played for a while. Great time for a stretch and a snack!</p>':''}
-   <div class="row">${friend?'<button class="go" id="nameB">Give it a name</button>':''}<button class="${friend?'':'go'}" id="moreB">Battle again</button><button id="mapB">Back to map</button></div>`,()=>{bindEnd();if(friend)$('nameB').onclick=()=>nameDialog(w.sp,()=>dialog(`${pic(w.sp,'hop')}<h2>Welcome to the team, ${nm(w.sp)}!</h2><div class="row"><button class="go" id="moreB">Battle again</button><button id="mapB">Back to map</button></div>`,bindEnd))}),900);
+   <div class="row">${friend?'<button class="go" id="nameB">Give it a name</button>':''}<button class="${friend?'':'go'}" id="moreB">Help another critter</button><button id="mapB">Back to map</button></div>`,()=>{bindEnd();if(friend)$('nameB').onclick=()=>nameDialog(w.sp,()=>dialog(`${pic(w.sp,'hop')}<h2>Welcome to the team, ${nm(w.sp)}!</h2><div class="row"><button class="go" id="moreB">Help another critter</button><button id="mapB">Back to map</button></div>`,bindEnd))}),900);
   function bindEnd(){$('moreB').onclick=()=>{closeDialog();startBattle(r)};$('mapB').onclick=()=>{closeDialog();goHome()}}
 }
 function lose(){
   S.battles++;save();
   dialog(`<svg viewBox="0 0 120 120" style="width:110px">${ART[S.team[0].sp]().replace('class="eyes"','class="eyes" style="display:none"').replace('class="shut"','class="shut" style="display:inline"')}</svg>
-  <h2>Nap time!</h2><p style="margin:0">Your team is sleepy. They keep all the XP from your right answers, so they're stronger already.</p>
+  <h2>Nap time!</h2><p style="margin:0">Your team is sleepy. They keep all the XP from your right answers, so they are even better helpers already.</p>
   <div class="row"><button class="go" id="moreB">Try again</button><button id="mapB">Back to map</button></div>`,()=>{$('moreB').onclick=()=>{closeDialog();startBattle(B.r)};$('mapB').onclick=()=>{closeDialog();goHome()}});
 }
 /* ---------- explore & catch ---------- */
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
-function goKey(t){const k=document.querySelector('[data-k="Go"]');if(k){k.textContent=t;k.setAttribute('aria-label',t==='…'?'Throwing':t)}}
+function goKey(t){const k=document.querySelector('[data-k="Go"]');if(k){k.textContent=t;k.setAttribute('aria-label',t==='…'?'Tossing':t)}}
 function screenTo(id){['home','battle','explore'].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)}
 function wildFor(r){const R=REG[r],pool=R.pool.filter(sp=>elOpen(SP[sp].el)),top=Math.max(...S.team.map(t=>t.lvl));
   return{sp:pick(pool.length?pool:R.pool),lvl:Math.max(1,Math.min(R.lv[1],top+rand(-2,1)))}}
@@ -1056,8 +1070,8 @@ function startExplore(r){
   $('world').querySelectorAll('.pick3').forEach(x=>x.remove());
   let ok3=false;try{ok3=A3.explore(REG[r],S.team[0].sp,()=>wildFor(r),(sp,lvl)=>startCatch(r,sp,lvl))}catch(e){ok3=false}
   $('world').classList.toggle('three',ok3);$('photoB').hidden=!ok3;
-  if(ok3)$('exMsg').textContent=`Tap the ground to walk with ${nm(S.team[0].sp)}. Walk up to a wild critter to try to catch it!`;
-  else{const ws=[0,1,2].map(()=>wildFor(r));$('exMsg').textContent='Tap a wild critter to try to catch it!';
+  if(ok3)$('exMsg').textContent=`Tap the ground to walk with ${nm(S.team[0].sp)}. Walk up to a wild critter to say hello and make friends!`;
+  else{const ws=[0,1,2].map(()=>wildFor(r));$('exMsg').textContent='Tap a wild critter to say hello!';
     $('world').insertAdjacentHTML('beforeend',`<div class="pick3">${ws.map(w=>`<button data-sp="${w.sp}" data-l="${w.lvl}">${pic(w.sp)}<span>Wild ${SP[w.sp].n}</span></button>`).join('')}</div>`);
     $('world').querySelectorAll('.pick3 button').forEach(b=>b.onclick=()=>startCatch(r,b.dataset.sp,+b.dataset.l))}
 }
@@ -1069,7 +1083,7 @@ function startCatch(r,sp,lvl){
   S.seen[sp]=1;save();screenTo('battle');$('battle').classList.add('catching');
   drawArena();$('wildS').innerHTML=art(sp,B.inv?'ghost':'');$('mineS').innerHTML='';infos();$('swap').innerHTML='';
   const el=catchEl();
-  say(`A wild ${SP[sp].n} appeared! Solve the ${({leaf:'adding',water:'taking away',spark:'column',fire:'times',ice:'dividing'})[el]} problem to make your abacus bead glow, then swipe up to throw it.${B.inv?' Invisible mode: double XP!':''}`);
+  say(`A shy wild ${SP[sp].n} is here! Solve the ${({leaf:'adding',water:'taking away',spark:'column',fire:'times',ice:'dividing'})[el]} problem to make a glowing friendship bead, then swipe up to toss it gently.${B.inv?' Invisible mode: double XP!':''}`);
   newProb();
 }
 function catchAns(ok,fast,slow,p,fmt,sp){
@@ -1077,12 +1091,12 @@ function catchAns(ok,fast,slow,p,fmt,sp){
   if(ok){$('tip').hidden=true;$('pa').textContent=fmt(p.ans);if(p.rows)show(p);
     B.q=fast?.3:slow?.08:.18;B.ready=true;giveXP(S.team[0],(fast?9:6)*(B.inv?2:1));
     if(fast){const f=document.createElement('div');f.className='cflash';$('arena').appendChild(f);setTimeout(()=>f.remove(),500)}
-    A3.ready(true);$('throwB').hidden=false;sHit(fast);goKey('Throw!');setTimeout(()=>B&&B.ready&&$('arena').scrollIntoView({behavior:RMQ.matches?'auto':'smooth',block:'nearest'}),350);
-    say(`${fast?'Super fast! ':''}Your bead is glowing!${sp} Swipe up to throw it, or tap Throw. Throw when the coloured ring is small!`);
+    A3.ready(true);$('throwB').hidden=false;sHit(fast);goKey('Toss!');setTimeout(()=>B&&B.ready&&$('arena').scrollIntoView({behavior:RMQ.matches?'auto':'smooth',block:'nearest'}),350);
+    say(`${fast?'Super fast! ':''}Your friendship bead is glowing!${sp} Swipe up to toss it, or tap Toss. Toss when the coloured ring is small!`);
   }else{
     B.retry.push({p,due:B.turn+2});B.beads--;$('pa').textContent=B.inp;if(p.rows)show(p);
     $('tip').hidden=false;$('tip').textContent=`The answer is ${fmt(p.ans)}. ${tip(p)}`;sOuch();anim($('wildS'),'hop');infos();
-    say(`The bead fizzled. ${B.beads?`${B.beads} bead${B.beads>1?'s':''} left.`:''}`);
+    say(`Not quite, the bead stopped glowing. ${B.beads?`${B.beads} bead${B.beads>1?'s':''} left.`:''}`);
     setTimeout(()=>B&&(B.beads<=0?fled():newProb()),1600);
   }
   save();
@@ -1091,11 +1105,11 @@ function doThrow(aim){
   if(!B||B.mode!=='catch'||!B.ready||B.throwing)return;aim=Math.max(-2,Math.min(2,aim||0));
   B.throwing=true;$('throwB').hidden=true;goKey('…');
   if(Math.abs(aim)>.6){B.ready=false;A3.on?A3.throwBead(aim,false,false,0,again):again();return}
-  function again(){B.throwing=false;B.ready=true;A3.ready(true);goKey('Throw!');$('throwB').hidden=false;say(`Whoosh, it went ${aim<0?'left':'right'}! Swipe straight up and try again.`)}
+  function again(){B.throwing=false;B.ready=true;A3.ready(true);goKey('Toss!');$('throwB').hidden=false;say(`Whoosh, it floated ${aim<0?'left':'right'}! Swipe straight up and try again.`)}
   const rq=A3.on?A3.ringQ:Math.random(),label=rq>.75?'Excellent!':rq>.45?'Great!':'Nice!',chance=Math.min(.95,.25+B.q+.35*rq+B.tries*.12),caught=Math.random()<chance;
   B.ready=false;banner(label);say('...');
   const done=()=>{B.throwing=false;if(caught)return catchWin();B.tries++;B.beads--;infos();if(B.beads<=0)return fled();
-    say(`Oh no, it popped out! ${B.beads} bead${B.beads>1?'s':''} left. Solve the next one.`);setTimeout(()=>B&&newProb(),700)};
+    say(`${SP[B.w.sp].n} is still a little shy. ${B.beads} bead${B.beads>1?'s':''} left. Solve the next one.`);setTimeout(()=>B&&newProb(),700)};
   if(A3.on)A3.throwBead(aim,true,caught,caught?3:1+(Math.random()<.5?1:0),done);else{anim($('wildS'),'hop');setTimeout(done,1000)}
 }
 function progress(r,news){
@@ -1107,11 +1121,11 @@ function catchWin(){
   const news=[],w=B.w,r=B.r;sWin();S.catches=(S.catches||0)+1;progress(r,news);
   let friend=false;
   if(!owned(w.sp)){addCritter(w.sp,Math.max(1,w.lvl-1));friend=true}
-  else{S.team.forEach(m=>giveXP(m,10*(B.inv?2:1),news));news.push([w.sp,`You already have ${SP[w.sp].n}, so your whole team got bonus XP.`])}
+  else{S.team.forEach(m=>giveXP(m,10*(B.inv?2:1),news));news.push([w.sp,`${SP[w.sp].n} is already your friend, so your whole team got bonus XP.`])}
   if(B.inv&&!S.ghosts[w.sp]){S.ghosts[w.sp]=1;news.push([w.sp,`Ghost card collected: ${SP[w.sp].n}!`])}
   save();
-  const end=()=>dialog(`<svg viewBox="0 0 120 120" style="width:120px" class="hop">${ART[w.sp]()}</svg>
-   <h2>${friend?`You caught ${SP[w.sp].n}!`:`Caught ${SP[w.sp].n}!`}</h2>${friend?`<p style="margin:0">${SP[w.sp].about} It joined your team.</p>`:''}
+  const end=()=>dialog(`${pic(w.sp,'hop')}
+   <h2>${friend?`${SP[w.sp].n} is your new friend!`:`${SP[w.sp].n} says thank you!`}</h2>${friend?`<p style="margin:0">${SP[w.sp].about} It joined your team.</p>`:''}
    ${news.length?`<ul class="news">${news.map(([sp,txt])=>`<li>${sp?pic(sp):''}<span>${txt}</span></li>`).join('')}</ul>`:''}
    <div class="row">${friend?'<button class="go" id="nameB">Give it a name</button>':''}<button class="${friend?'':'go'}" id="moreB">Keep exploring</button><button id="mapB">Back to map</button></div>`,bind);
   function bind(){$('moreB').onclick=()=>{closeDialog();startExplore(r)};$('mapB').onclick=()=>{closeDialog();goHome()};
@@ -1119,8 +1133,8 @@ function catchWin(){
   setTimeout(end,700);
 }
 function fled(){
-  const w=B.w,r=B.r;B.busy=true;say(`${SP[w.sp].n} ran away!`);
-  const end=()=>dialog(`${pic(w.sp)}<h2>It got away!</h2><p style="margin:0">Wild critters sometimes run off. Lots more are waiting out there.</p>
+  const w=B.w,r=B.r;B.busy=true;say(`${SP[w.sp].n} hopped home.`);
+  const end=()=>dialog(`${pic(w.sp)}<h2>It hopped home</h2><p style="margin:0">It was a bit too shy today. Lots more friends are waiting out there.</p>
    <div class="row"><button class="go" id="moreB">Keep exploring</button><button id="mapB">Back to map</button></div>`,()=>{$('moreB').onclick=()=>{closeDialog();startExplore(r)};$('mapB').onclick=()=>{closeDialog();goHome()}});
   A3.on?A3.flee(end):end();
 }
@@ -1128,7 +1142,7 @@ function goHome(){clearTimeout(powT);A3.stop();B=null;$('battle').hidden=true;$(
 $('peekB').onclick=()=>{if(!B||B.busy||B.flashing)return;B.peeked=true;flash(B.p,()=>{})};
 $('runB').onclick=()=>{if(B&&B.mode==='catch'){if(!B.throwing)startExplore(B.r)}else if(B&&!B.busy)goHome()};
 $('swap').addEventListener('click',e=>{const b=e.target.closest('button');if(b)swapTo(+b.dataset.i)});
-$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','.','0','Del','Go'].map(k=>`<button data-k="${k}" class="${k==='Go'?'go':''}" aria-label="${k==='Del'?'Delete':k==='Go'?'Attack':k==='.'?'Decimal point':k}">${k==='Go'?'Attack':k}</button>`).join('');
+$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','.','0','Del','Go'].map(k=>`<button data-k="${k}" class="${k==='Go'?'go':''}" aria-label="${k==='Del'?'Delete':k==='Go'?'Help':k==='.'?'Decimal point':k}">${k==='Go'?'Help!':k}</button>`).join('');
 function key(k){if(k==='Go'&&B&&B.mode==='catch'&&B.ready)return doThrow(0);if(!B||B.busy||B.flashing)return;if(k==='Go')return answer();if(k==='Del')B.inp=B.inp.slice(0,-1);else if(k==='.'){if(!B.inp.includes('.'))B.inp+='.'}else if(B.inp.length<7)B.inp+=k;$('pa').textContent=B.inp||'?';sTap()}
 $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)});
 document.addEventListener('keydown',e=>{if($('battle').hidden||!$('over').hidden)return;
@@ -1146,18 +1160,18 @@ function nameDialog(sp,after){
     $('nameOk').onclick=()=>done(i.value);$('nameKeep').onclick=()=>done('');i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done(i.value)}}});
 }
 function starterPick(){
-  dialog(`<h2>Choose your first buddy</h2><p style="margin:0">Your buddy battles wild critters with math power. You can befriend more along the way.</p>
-  <div class="picks">${['sprig','puddle'].map(s=>`<button data-s="${s}">${pic(s)}<span class="nm">${SP[s].n}</span>${badge(SP[s].el)}<span>${SP[s].about} Attacks with ${SP[s].el==='leaf'?'adding':'taking away'} problems.</span></button>`).join('')}</div>`,
+  dialog(`<h2>Choose your first buddy</h2><p style="margin:0">Your buddy helps wild critters with their problems using math power. You can befriend more along the way.</p>
+  <div class="picks">${['sprig','puddle'].map(s=>`<button data-s="${s}">${pic(s)}<span class="nm">${SP[s].n}</span>${badge(SP[s].el)}<span>${SP[s].about} Helps with ${SP[s].el==='leaf'?'adding':'taking away'} problems.</span></button>`).join('')}</div>`,
   ()=>$('overC').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.starter=b.dataset.s;addCritter(S.starter,1);save();sWin();nameDialog(S.starter,startPick)}));
 }
 function startPick(){
   dialog(`${pic(S.starter,'hop')}<h2>Where do you want to start, ${nm(S.starter)}?</h2>
-  <div class="picks"><button data-o="1"><span class="nm">Level 1</span><span>Start at Maple Meadow and open each level by winning battles.</span></button>
+  <div class="picks"><button data-o="1"><span class="nm">Level 1</span><span>Start at Maple Meadow and open each level by helping critters.</span></button>
   <button data-o="all"><span class="nm">All levels</span><span>I already know my abacus math. Open all 9 levels and turn on invisible mode.</span></button></div>`,
   ()=>$('overC').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(b.dataset.o==='all'){S.unlocked=REG.length;S.inv=true}save();closeDialog();renderHome()}));
 }
-$('cardsB').onclick=()=>dialog(`<h2>Critter cards</h2><p style="margin:0">${S.team.length} of ${Object.keys(SP).length} befriended · ${Object.keys(S.ghosts).length} ghost cards from invisible battles</p>
- <div class="cards">${Object.keys(SP).map(s=>{const o=owned(s),seen=S.seen[s],el=SP[s].el,strong=Object.keys(EL).filter(x=>eff(el,x)>1).map(x=>EL[x].n).join(', ');return o?`<div class="fc" data-fc><div class="in"><div class="front">${pic(s)}<b class="f" style="font-size:18px">${o?nm(s):seen?SP[s].n:'???'}</b>${o&&S.nick[s]?`<span>${SP[s].n}</span>`:''}${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span>${S.ghosts[s]?'<span class="gtag">Ghost card</span>':''}${o?`<button class="rn" data-rn="${s}">Rename</button>`:''}</div><div class="back">${pic(s)}<b class="f" style="font-size:18px">${SP[s].mv}</b><span>${SP[s].about}</span><span>${badge(el)} ${({leaf:'Adding',water:'Taking away',spark:'Mixed + and −',fire:'Times',ice:'Dividing'})[el]} problems</span><span>Super strong against: ${strong}</span><span style="opacity:.7">Tap to turn back</span></div></div></div>`:`<div class="no">${pic(s)}<b class="f" style="font-size:18px">${o?nm(s):seen?SP[s].n:'???'}</b>${o&&S.nick[s]?`<span>${SP[s].n}</span>`:''}${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span>${S.ghosts[s]?'<span class="gtag">Ghost card</span>':''}${o?`<button class="rn" data-rn="${s}">Rename</button>`:''}</div>`}).join('')}</div>
+$('cardsB').onclick=()=>dialog(`<h2>Critter cards</h2><p style="margin:0">${S.team.length} of ${Object.keys(SP).length} befriended · ${Object.keys(S.ghosts).length} ghost cards from invisible mode</p>
+ <div class="cards">${Object.keys(SP).map(s=>{const o=owned(s),seen=S.seen[s],el=SP[s].el,strong=Object.keys(EL).filter(x=>eff(el,x)>1).map(x=>EL[x].n).join(', ');return o?`<div class="fc" data-fc><div class="in"><div class="front">${pic(s)}<b class="f" style="font-size:18px">${o?nm(s):seen?SP[s].n:'???'}</b>${o&&S.nick[s]?`<span>${SP[s].n}</span>`:''}${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span>${S.ghosts[s]?'<span class="gtag">Ghost card</span>':''}${o?`<button class="rn" data-rn="${s}">Rename</button>`:''}</div><div class="back">${pic(s)}<b class="f" style="font-size:18px">${SP[s].mv}</b><span>${SP[s].about}</span><span>${badge(el)} ${({leaf:'Adding',water:'Taking away',spark:'Mixed + and −',fire:'Times',ice:'Dividing'})[el]} problems</span><span>Extra helpful to: ${strong}</span><span style="opacity:.7">Tap to turn back</span></div></div></div>`:`<div class="no">${pic(s)}<b class="f" style="font-size:18px">${o?nm(s):seen?SP[s].n:'???'}</b>${o&&S.nick[s]?`<span>${SP[s].n}</span>`:''}${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span>${S.ghosts[s]?'<span class="gtag">Ghost card</span>':''}${o?`<button class="rn" data-rn="${s}">Rename</button>`:''}</div>`}).join('')}</div>
  <button id="closeB">Close</button>`,()=>{$('closeB').onclick=closeDialog;$('overC').querySelectorAll('[data-rn]').forEach(b=>b.onclick=e=>{e.stopPropagation();nameDialog(b.dataset.rn,()=>$('cardsB').onclick())});$('overC').querySelectorAll('[data-fc]').forEach(c=>c.onclick=()=>{c.classList.toggle('flip');sTap()})});
 $('grownB').onclick=()=>{
   const fs=Object.entries(S.facts),n=fs.reduce((s,[,f])=>s+f.n,0),ok=fs.reduce((s,[,f])=>s+f.ok,0);
@@ -1166,9 +1180,9 @@ $('grownB').onclick=()=>{
   dialog(`<h2>For grown-ups</h2><div class="stats">
    <div><b>${n}</b> problems answered, <b>${n?Math.round(ok/n*100):0}%</b> right. ${S.battles} battles, ${S.wins.reduce((a,b)=>a+b,0)} wins.</div>
    <div>Facts to practise most (missed / tries):</div><div class="facts">${hard.length?hard.map(([k,f])=>`<span>${k.replace(/([+−×÷])/,' $1 ')}: ${f.n-f.ok}/${f.n}</span>`).join(''):'<span>None yet</span>'}</div>
-   <div>The game repeats missed facts two turns later and picks weaker facts more often. Fast right answers count as critical hits; there is no time limit.</div>
+   <div>The game repeats missed facts two turns later and picks weaker facts more often. Fast right answers count as super helps; there is no time limit. There is no fighting: buddies help wild critters, and a wrong or slow answer only makes your buddy a little tired.</div>
    <div>Invisible mode: <b>${(S.fms/1000).toFixed(2)} s</b> per flashed number. It speeds up 12% after 3 right in a row and slows down 15% after a miss. Using “See the numbers again” doesn't count.</div>
-   <div>Each level opens after ${TO_UNLOCK} wins on the one before. Level 4 adds mixed columns, Level 5 multiplication up to 3×1, Level 6 division up to 4÷1, Level 7 2×2 and four-number columns, Level 8 is always invisible, Level 9 decimals. Invisible mode can be turned on for any level.</div></div>
+   <div>Each level opens after helping ${TO_UNLOCK} critters on the one before. Level 4 adds mixed columns, Level 5 multiplication up to 3×1, Level 6 division up to 4÷1, Level 7 2×2 and four-number columns, Level 8 is always invisible, Level 9 decimals. Invisible mode can be turned on for any level.</div></div>
    <div class="row"><button id="slowB">Flash slower</button><button id="fastB">Flash faster</button><button id="listenB" aria-pressed="${S.listen}">${S.listen?'Invisible: read aloud':'Invisible: flash on screen'}</button><button id="unlockB">Open all levels</button><button id="resetB">Erase progress</button><button class="go" id="closeB">Close</button></div>`,
   ()=>{$('closeB').onclick=closeDialog;
    $('unlockB').onclick=()=>{S.unlocked=REG.length;save();renderHome();$('unlockB').textContent='All levels open'};
@@ -1190,7 +1204,7 @@ function start(data){
   muteUI();renderHome();
   if(!S.starter)starterPick();
   else if(data&&data.B&&data.B.w&&data.B.mode==='catch')startExplore(data.B.r);
-  else if(data&&data.B&&data.B.w){B=data.B;B.busy=false;$('home').hidden=true;$('battle').hidden=false;drawArena();renderBattle();say(`Back in battle with wild ${SP[B.w.sp].n}!`);newProb()}
+  else if(data&&data.B&&data.B.w){B=data.B;B.busy=false;$('home').hidden=true;$('battle').hidden=false;drawArena();renderBattle();say(`Back to helping wild ${SP[B.w.sp].n}!`);newProb()}
 }
 window.claude?.hot?.snapshot?.(()=>({B}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
