@@ -165,16 +165,16 @@ Ten original critters, each based on a Canadian animal. Every critter needs the 
 
 | Critter | Element | Animal | Signature move | Look | Where found |
 |---|---|---|---|---|---|
-| Sprig | Leaf | Moose calf | Leaf Toss | Round tan-brown body, two big green leaves as antlers, cream muzzle | Starter choice; Levels 1–4, 6–9 |
-| Maplit | Leaf | Red fox | Maple Swirl | Orange body, white face, a big green maple leaf as its tail | Levels 1–5, 7–9 |
-| Puddle | Water | Bunny | White bunny with black and dark chocolate-brown markings (based on the family's real bunny): dark ears, a dark patch around its left eye, a dark spot beside its pink nose, a dark stripe along its back, spots on its side and tail, and a blue water-drop mark on its forehead | Starter choice; Levels 1–4, 6–9 |
-| Loonie | Water | Common loon | Lake Wave | Dark body with white spots, striped white collar, red eyes, floats on a ripple | Levels 1–5, 7–9 |
-| Zapchuck | Spark | Groundhog | Bolt Burrow | Golden-brown body, buck teeth, a yellow lightning-bolt tail and a small bolt on its forehead | Joins you on Level 4; found on 4, 6–9 |
-| Voltcoon | Spark | Raccoon | Static Swipe | Grey body, black eye mask, ringed tail with yellow stripes | Levels 4–5, 7–9 |
-| Embear | Fire | Bear cub | Ember Hug | Orange-brown bear with a flame tuft on its head | Joins you on Level 5; found on 6–9 |
-| Torchupine | Fire | Porcupine | Spark Quills | Brown round body with a crown of orange and yellow flame quills | Levels 6–9 |
-| Flurrbit | Ice | Arctic hare | Snow Hop | White-blue body, long ears with icy blue insides, snowflake on its forehead | Joins you on Level 6; found on 5, 7–9 |
-| Polapup | Ice | Polar bear cub | Ice Pounce | White body, black nose, a crown of ice crystals | Levels 5, 7–9 |
+| Sprig | Leaf | Moose calf | Leaf Toss | Stands on two hooves; big head, tan-brown body with a cream belly, long cream muzzle, two leafy branch antlers, a little leaf tail | Starter choice; Levels 1–4, 6–9 |
+| Maplit | Leaf | Red fox | Maple Swirl | Four-legged fox with tall pointed ears, white cheeks and chest ruff, dark paws, and a big fluffy tail that ends in a green maple leaf | Levels 1–5, 7–9 |
+| Puddle | Water | Bunny | Splash Tail | Sitting bunny with big feet; white with black and dark chocolate-brown markings (based on the family's real bunny): dark ears, a dark patch around its left eye, a dark spot beside its pink nose, a dark stripe along its back, spots on its side and tail, and a blue water-drop mark on its forehead | Starter choice; Levels 1–4, 6–9 |
+| Loonie | Water | Common loon | Lake Wave | Floating bird with a long dark body, white chest, white back spots, a white neck ring, red eyes and a long grey beak; sits on a ripple | Levels 1–5, 7–9 |
+| Zapchuck | Spark | Groundhog | Bolt Burrow | Chubby two-legged groundhog, cream belly, buck teeth, a tall yellow lightning crest on its head, zig-zag spark marks on its sides, a short tail with a yellow tip | Joins you on Level 4; found on 4, 6–9 |
+| Voltcoon | Spark | Raccoon | Static Swipe | Two-legged raccoon with dark gloves and feet, black eye mask, spiky yellow cheek tufts, and a big ringed tail with glowing yellow bands | Levels 4–5, 7–9 |
+| Embear | Fire | Bear cub | Ember Hug | Two-legged bear cub with a cream belly and muzzle, a flame tuft on its head and a little flame mark on its tummy | Joins you on Level 5; found on 6–9 |
+| Torchupine | Fire | Porcupine | Spark Quills | Low four-legged porcupine with a cream face and long snout, a fan of glowing orange and yellow quills on its back and a small quill mohawk | Levels 6–9 |
+| Flurrbit | Ice | Arctic hare | Snow Hop | Standing arctic hare with very long ears, big feet, a necklace of little ice crystals, a snowflake mark on its forehead | Joins you on Level 6; found on 5, 7–9 |
+| Polapup | Ice | Polar bear cub | Ice Pounce | Sturdy four-legged polar cub with a crown of ice crystals and more crystals along its back | Levels 5, 7–9 |
 
 **Starter:** the child picks Sprig (Leaf, adding) or Puddle (Water, taking away), then gives it a name. The first battle is always against the other one, at level 1, and always ends with it joining the team.
 
@@ -281,7 +281,7 @@ The battle arena is a real 3D scene (three.js r128 from cdnjs). If the library c
 
 | Part | How it works |
 |---|---|
-| Critters | All 10 are built in 3D from rounded toy-like shapes with a dark outline and soft cartoon shading. They breathe, blink, and their flames, leaves, ears and crystals move. |
+| Critters | All 10 are built in 3D from rounded toy-like parts (separate head, body, legs, arms, tails) with a dark outline and soft cartoon shading. They breathe, blink, and their flames, leaves, ears and crystals move. |
 | Scenes | Each level has its own 3D place: maple tree and falling leaves, lake, pine forest with fireflies, storm with lightning and rain, snowy fence with snowfall, Northern Lights with stars, mountain peaks, foggy harbour with a turning lighthouse beam, and market stalls with string lights. |
 | Camera | Swoops in at the start of each battle. Dragging sideways turns the view a little; it drifts back when let go. |
 | Your attack | Your critter jumps forward and throws its element (spinning leaf, water ball, lightning bolt, fireball, ice crystal). Sparks burst on impact. |
@@ -317,7 +317,7 @@ Every open level has two buttons: **Battle a wild critter** and **Go exploring**
 ## 10. Art direction and asset list
 
 ### Style
-- **Look:** cute, chunky, rounded, sticker-like. Thick dark outline (`#13233A`, about 2.5% of the sprite width), soft radial shading lit from the top-left, a white shine highlight, pink blush cheeks, big glossy eyes with a white sparkle. Simple shapes; readable at 48 px.
+- **Look:** cute creature-collector monsters (the genre style of monster-catching games, but every design is our own). Each critter has a big head on a smaller body, real legs, arms or paws, and a tail or signature part with its own shape, so you can tell them apart by outline alone. Element features grow out of the body (leaf antlers, flame tufts, ice crowns, lightning crests). Chunky and sticker-like: Thick dark outline (`#13233A`, about 2.5% of the sprite width), soft radial shading lit from the top-left, a white shine highlight, pink blush cheeks, big glossy dark eyes with one large and one small white sparkle, an open smile with a little pink tongue. Simple shapes; readable at 48 px.
 - **Palette:** sky blue background `#5EC8FF`, sun yellow `#FFD23F`, coral action colour `#FF4F6D`, ink `#13233A`, white cards; element colours from section 5. Night version: deep navy `#0C1A33`.
 - **Type:** Fredoka (titles, numbers), Nunito (body).
 - **Originality:** all designs must be original. In prompts, describe the animal and features; never name existing games or characters.
@@ -379,20 +379,20 @@ All motion must switch off when the device asks for reduced motion.
 ### Ready-to-use image prompts
 Use the same style block at the start of every prompt so all art matches:
 
-> **Style block:** cute chunky original creature mascot, round sticker style, thick dark navy outline, soft top-left lighting, white shine highlight, big glossy eyes with sparkle, pink blush cheeks, simple shapes, kid-friendly, clean vector look, centred on a transparent background, soft oval shadow under the feet, full body, no text
+> **Style block:** cute original creature-collector monster, anime-style chibi proportions with a big head, small body, stubby legs and a distinct tail, sticker style, thick dark navy outline, soft top-left lighting, white shine highlight, big glossy dark eyes with white sparkles, open happy mouth, pink blush cheeks, simple shapes, kid-friendly, clean vector look, centred on a transparent background, soft oval shadow under the feet, full body, no text
 
 | Asset | Prompt (after the style block) |
 |---|---|
-| Sprig | a round baby moose calf, tan-brown body, cream muzzle with two nostrils, two large bright green leaves growing as antlers, small brown hooves, happy smile |
-| Maplit | a round baby red fox, orange body, white cheeks and chin, pointy ears with dark insides, a big bright green maple leaf for a tail, cheerful |
-| Puddle | a round baby bunny with white fur and black and dark chocolate-brown markings: both long upright ears solid black-brown, a dark patch around its left eye, a small dark spot beside its pink nose, a dark stripe along its back, a couple of dark spots on its side, a white fluffy tail with a dark spot, a small shiny blue water-drop mark on its forehead, tiny paws on its tummy, happy smile, sitting |
-| Loonie | a round baby loon bird floating on a small blue ripple, dark charcoal body with white polka dots, white striped collar, dark green-black head, grey pointed beak, red eyes |
-| Zapchuck | a round baby groundhog, golden-brown body, cream belly, two buck teeth, a zig-zag yellow lightning bolt for a tail, a tiny lightning bolt mark on its forehead |
-| Voltcoon | a round baby raccoon, light grey body, black eye mask, white muzzle, pointed ears, a fluffy ringed tail with yellow electric stripes |
-| Embear | a round orange-brown bear cub, cream muzzle, round ears, a warm orange and yellow flame tuft on its head, cosy and friendly |
-| Torchupine | a round baby porcupine, brown body, light tan face, a crown of quills shaped like orange and yellow flames |
-| Flurrbit | a round baby arctic hare, white body with icy blue shading, very long ears with pale blue insides, a blue snowflake mark on its forehead, buck tooth |
-| Polapup | a round polar bear cub, white body with icy blue shading, black nose, round ears, a crown of pale blue ice crystals |
+| Sprig | a baby moose calf standing on two hooves, tan-brown body with cream belly, long cream muzzle with two nostrils, two small branch antlers each holding bright green leaves, droopy ears, a tiny leaf tail, happy smile |
+| Maplit | a four-legged baby fox, orange body, white cheeks and fluffy white chest, tall pointy ears with dark insides, dark paws, a big fluffy curling tail with a bright green maple leaf at the tip, cheerful |
+| Puddle | a baby bunny sitting up, big head and big hind feet, white fur and black and dark chocolate-brown markings: both long upright ears solid black-brown, a dark patch around its left eye, a small dark spot beside its pink nose, a dark stripe along its back, a couple of dark spots on its side, a white fluffy tail with a dark spot, a small shiny blue water-drop mark on its forehead, tiny paws on its tummy, happy smile, sitting |
+| Loonie | a baby loon bird floating on a small blue ripple, long dark charcoal body with white polka dots on its back, white chest, white striped neck ring, dark green-black head, grey pointed beak, red eyes |
+| Zapchuck | a chubby baby groundhog standing on two legs, golden-brown body, cream belly and muzzle, two buck teeth, a tall yellow lightning-bolt crest on top of its head, yellow zig-zag spark marks on its sides, short tail with a yellow tip |
+| Voltcoon | a baby raccoon standing on two legs, light grey body with white belly, dark grey hands and feet, black eye mask, white muzzle, pointed ears, spiky yellow cheek tufts, a big curling ringed tail with glowing yellow stripes |
+| Embear | an orange-brown bear cub standing on two legs, cream belly and muzzle, round ears, a warm orange and yellow flame tuft on its head, a small flame mark on its tummy, cosy and friendly |
+| Torchupine | a low four-legged baby porcupine, brown body, light tan face and long snout, a big fan of glowing orange and yellow quills on its back, a little quill mohawk |
+| Flurrbit | a baby arctic hare standing on big feet, white body with icy blue shading, very long ears with pale blue insides, a necklace of small blue ice crystals, a blue snowflake mark on its forehead, buck tooth, fluffy tail |
+| Polapup | a sturdy four-legged polar bear cub, white body with icy blue shading, black nose, round ears, a crown of pale blue ice crystals and a few crystals along its back |
 | Ghost variant | same character, semi-transparent with a pale glowing outline, floating slightly, magical and friendly, not scary |
 | Arena (example) | *(no style block)* cute flat cartoon game battle background, Level 4 Thunder Bay: stormy purple-blue sky, rounded grey clouds with a yellow lightning bolt, rolling green shore, two flat clear ground areas (upper right and lower left) for characters, thick dark outlines, no characters, no text, 16:11 |
 | World map | *(no style block)* cute illustrated game world map, flat cartoon style with thick dark outlines, a dotted path winding through: sunny meadow with red maple tree, blue lake, dark green rainforest, storm cloud with lightning, snowy prairie with fence, night sky with green and pink northern lights in the top right corner, snowy mountain peaks, foggy harbour with red-and-white lighthouse, market stalls with striped awnings, no text, 16:9 |

@@ -269,72 +269,85 @@ const KEY='mathlings-v1',QUEST=5,TO_UNLOCK=4;
 /* ---------- critter art ---------- */
 const O='stroke="#13233a" stroke-width="2.5" stroke-linejoin="round"';
 const shadow='<ellipse cx="60" cy="113" rx="32" ry="5" fill="#000" opacity=".18"/>';
-const eye=(x,y,c)=>`<ellipse cx="${x}" cy="${y}" rx="7.5" ry="9" fill="#fff" ${O}/><circle cx="${x+1}" cy="${y+1.5}" r="5" fill="${c||'#13233a'}"/>${c?`<circle cx="${x+1}" cy="${y+1.5}" r="2.6" fill="#13233a"/>`:''}<circle cx="${x+2.8}" cy="${y-1.6}" r="2" fill="#fff"/>`;
-const eyes=(a,b,y,c)=>`<g class="eyes">${eye(a,y,c)}${eye(b,y,c)}</g><g class="shut"><path d="M${a-6} ${y}q6 6 12 0M${b-6} ${y}q6 6 12 0" fill="none" stroke="#13233a" stroke-width="3" stroke-linecap="round"/></g>`;
-const cheeks=(a,b,y)=>`<ellipse cx="${a}" cy="${y}" rx="6" ry="3.5" fill="#ff8fa3" opacity=".85"/><ellipse cx="${b}" cy="${y}" rx="6" ry="3.5" fill="#ff8fa3" opacity=".85"/>`;
-const mouth=(x,y)=>`<path d="M${x-5} ${y}q5 5 10 0" fill="none" stroke="#13233a" stroke-width="2.5" stroke-linecap="round"/>`;
-const shine=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="4.5" fill="#fff" opacity=".4" transform="rotate(-22 ${x} ${y})"/>`;
+const eye=(x,y,c,ring)=>`${ring?`<ellipse cx="${x}" cy="${y}" rx="7.6" ry="9.6" fill="#fff"/>`:''}<ellipse cx="${x}" cy="${y}" rx="5.6" ry="7.6" fill="${c||'#1a1f2e'}" stroke="#13233a" stroke-width="1.5"/>${c?`<ellipse cx="${x}" cy="${y+.6}" rx="3" ry="4.4" fill="#13233a"/>`:''}<circle cx="${x+1.9}" cy="${y-2.9}" r="2.5" fill="#fff"/><circle cx="${x-1.7}" cy="${y+3}" r="1.1" fill="#fff"/>`;
+const eyes=(a,b,y,c,ra,rb)=>`<g class="eyes">${eye(a,y,c,ra)}${eye(b,y,c,rb)}</g><g class="shut"><path d="M${a-6} ${y}q6 6 12 0M${b-6} ${y}q6 6 12 0" fill="none" stroke="#13233a" stroke-width="3" stroke-linecap="round"/></g>`;
+const cheeks=(a,b,y)=>`<ellipse cx="${a}" cy="${y}" rx="5" ry="3" fill="#ff8fa3" opacity=".8"/><ellipse cx="${b}" cy="${y}" rx="5" ry="3" fill="#ff8fa3" opacity=".8"/>`;
+const mouth=(x,y)=>`<path d="M${x-4.5} ${y}Q${x} ${y+8} ${x+4.5} ${y}Z" fill="#6b1f2a" stroke="#13233a" stroke-width="2" stroke-linejoin="round"/><ellipse cx="${x}" cy="${y+3}" rx="2" ry="1.2" fill="#ff7f96"/>`;
+const shine=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="3.5" fill="#fff" opacity=".35" transform="rotate(-22 ${x} ${y})"/>`;
 const MAPLE='M0-28L6-15L15-19L12-6L25-9L19 2L27 8L11 10L13 22L2 15L0 28L-2 15L-13 22L-11 10L-27 8L-19 2L-25-9L-12-6L-15-19L-6-15Z';
-const quills=()=>{let s='';for(let i=0;i<9;i++){const a=(200+i*17.5)*Math.PI/180,p=(r,d)=>{const t=a+d*Math.PI/180;return`${(60+r*Math.cos(t)).toFixed(1)} ${(76+r*Math.sin(t)).toFixed(1)}`};
-  s+=`<path d="M${p(24,-10)}L${p(i%2?50:56,0)}L${p(24,10)}Z" fill="${i%2?'#ffcf4a':'url(#gFire)'}" ${O}/>`}return s};
+const quills=(cx,cy)=>{let s='';for(let i=0;i<9;i++){const a=(200+i*17.5)*Math.PI/180,p=(r,d)=>{const t=a+d*Math.PI/180;return`${(cx+r*Math.cos(t)).toFixed(1)} ${(cy+r*Math.sin(t)).toFixed(1)}`};
+  s+=`<path d="M${p(20,-11)}L${p(i%2?44:50,0)}L${p(20,11)}Z" fill="${i%2?'#ffcf4a':'url(#gFire)'}" ${O}/>`}return s};
+/* body parts shared by the standing critters */
+const legs=(c,y=104)=>`<ellipse cx="48" cy="${y}" rx="9" ry="7" fill="${c}" ${O}/><ellipse cx="72" cy="${y}" rx="9" ry="7" fill="${c}" ${O}/>`;
+const torso=(f,belly,rx=21,ry=18,cy=88)=>`<ellipse cx="60" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" ${O}/>${belly?`<ellipse cx="60" cy="${cy+3}" rx="${rx*.55}" ry="${ry*.62}" fill="${belly}"/>`:''}`;
+const arms=(c,y=84,x=40)=>`<ellipse cx="${x}" cy="${y}" rx="5.5" ry="9" transform="rotate(38 ${x} ${y})" fill="${c}" ${O}/><ellipse cx="${120-x}" cy="${y}" rx="5.5" ry="9" transform="rotate(-38 ${120-x} ${y})" fill="${c}" ${O}/>`;
+const head=(f,rx=28,ry=24,cy=52)=>`<ellipse cx="60" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" ${O}/>${shine(46,cy-14)}`;
 const ART={
-sprig:()=>`${shadow}<path d="M44 42C26 40 14 26 18 8C34 10 46 24 44 42Z" fill="url(#gLeaf)" ${O}/><path d="M44 42C36 32 28 20 20 10" fill="none" stroke="#1f7a33" stroke-width="2"/><path d="M76 42C94 40 106 26 102 8C86 10 74 24 76 42Z" fill="url(#gLeaf)" ${O}/><path d="M76 42C84 32 92 20 100 10" fill="none" stroke="#1f7a33" stroke-width="2"/>
-<ellipse cx="30" cy="56" rx="12" ry="6.5" transform="rotate(-28 30 56)" fill="#b5794a" ${O}/><ellipse cx="90" cy="56" rx="12" ry="6.5" transform="rotate(28 90 56)" fill="#b5794a" ${O}/>
-<rect x="40" y="94" width="14" height="16" rx="6" fill="#7a4a28" ${O}/><rect x="66" y="94" width="14" height="16" rx="6" fill="#7a4a28" ${O}/>
-<ellipse cx="60" cy="71" rx="32" ry="30" fill="url(#gSprig)" ${O}/>${shine(46,52)}
-<ellipse cx="60" cy="86" rx="17" ry="12" fill="#f2d2ab" ${O}/><ellipse cx="54" cy="84" rx="2.2" ry="3" fill="#13233a"/><ellipse cx="66" cy="84" rx="2.2" ry="3" fill="#13233a"/>${eyes(47,73,65)}${cheeks(37,83,77)}${mouth(60,91)}`,
-maplit:()=>`${shadow}<g transform="translate(94 62) rotate(28) scale(1.05)"><path d="${MAPLE}" fill="url(#gLeaf)" ${O}/><path d="M0 28V-14" stroke="#1f7a33" stroke-width="2"/></g>
-<path d="M36 52L30 16L58 38Z" fill="url(#gFox)" ${O}/><path d="M38 43L35 26L49 37Z" fill="#5a2a12"/><path d="M84 52L90 16L62 38Z" fill="url(#gFox)" ${O}/><path d="M82 43L85 26L71 37Z" fill="#5a2a12"/>
-<ellipse cx="46" cy="105" rx="10" ry="6" fill="#5a2a12" ${O}/><ellipse cx="74" cy="105" rx="10" ry="6" fill="#5a2a12" ${O}/>
-<ellipse cx="60" cy="72" rx="31" ry="30" fill="url(#gFox)" ${O}/>${shine(46,52)}
-<path d="M31 74Q46 66 60 82Q74 66 89 74Q82 100 60 101Q38 100 31 74Z" fill="#fff8ef"/><ellipse cx="60" cy="83" rx="4.5" ry="3.2" fill="#13233a"/>${eyes(47,73,64)}${cheeks(37,83,79)}${mouth(60,89)}`,
-puddle:()=>`${shadow}<g fill="#fbfaf7" ${O}><circle cx="94" cy="96" r="9"/></g><circle cx="97" cy="99" r="3.5" fill="#3b2a24"/>
-<g transform="rotate(-14 46 40)"><ellipse cx="46" cy="22" rx="9" ry="25" fill="#3b2a24" ${O}/><ellipse cx="46" cy="20" rx="4.5" ry="16" fill="#6e4c3e"/></g>
-<g transform="rotate(14 74 40)"><ellipse cx="74" cy="22" rx="9" ry="25" fill="#3b2a24" ${O}/><ellipse cx="74" cy="20" rx="4.5" ry="16" fill="#6e4c3e"/></g>
-<ellipse cx="45" cy="107" rx="11" ry="5.5" fill="#fbfaf7" ${O}/><ellipse cx="75" cy="107" rx="11" ry="5.5" fill="#fbfaf7" ${O}/>
-<ellipse cx="60" cy="74" rx="31" ry="31" fill="url(#gBun)" ${O}/>${shine(46,54)}
-<path d="M44 46Q60 40 76 46Q68 44 60 45Q52 44 44 46Z" fill="#3b2a24"/><ellipse cx="88" cy="90" rx="3.5" ry="6" transform="rotate(-25 88 90)" fill="#3b2a24"/>
-<ellipse cx="74" cy="70" rx="12" ry="11.5" fill="#3b2a24"/>
-<path d="M60 47C63.5 52 65 54.5 65 57.5A5 5 0 0 1 55 57.5C55 54.5 56.5 52 60 47Z" fill="url(#gWater)" ${O}/><ellipse cx="58.3" cy="55" rx="1.2" ry="2" fill="#fff" opacity=".8"/>
-<ellipse cx="60" cy="88" rx="16" ry="12" fill="#fff"/><ellipse cx="67.5" cy="83" rx="4" ry="3.6" fill="#3b2a24"/><ellipse cx="60" cy="81" rx="3.6" ry="2.6" fill="#ff9ab2" ${O.replace('2.5','1.5')}/>
-<ellipse cx="49" cy="98" rx="6" ry="4.5" fill="#fbfaf7" ${O}/><ellipse cx="71" cy="98" rx="6" ry="4.5" fill="#fbfaf7" ${O}/>${eyes(47,73,70)}${cheeks(37,83,80)}${mouth(60,86)}`,
+sprig:()=>`${shadow}<path d="M50 32Q42 22 34 14M70 32Q78 22 86 14" fill="none" stroke="#7a4a28" stroke-width="4" stroke-linecap="round"/>
+<path d="M36 20C22 20 12 11 14 2C28 2 38 11 36 20Z" fill="url(#gLeaf)" ${O}/><path d="M84 20C98 20 108 11 106 2C92 2 82 11 84 20Z" fill="url(#gLeaf)" ${O}/>
+<path d="M42 24C34 30 22 30 18 24C24 18 36 18 42 24Z" fill="url(#gLeaf)" ${O}/><path d="M78 24C86 30 98 30 102 24C96 18 84 18 78 24Z" fill="url(#gLeaf)" ${O}/>
+<ellipse cx="29" cy="46" rx="12" ry="5.5" transform="rotate(-24 29 46)" fill="#b5794a" ${O}/><ellipse cx="91" cy="46" rx="12" ry="5.5" transform="rotate(24 91 46)" fill="#b5794a" ${O}/>
+<rect x="42" y="96" width="12" height="15" rx="5" fill="#7a4a28" ${O}/><rect x="66" y="96" width="12" height="15" rx="5" fill="#7a4a28" ${O}/>
+${torso('url(#gSprig)','#f2d2ab',20,17)}${arms('#b5794a')}${head('url(#gSprig)',27,23)}
+<ellipse cx="60" cy="66" rx="15" ry="10" fill="#f2d2ab" ${O}/><ellipse cx="54.5" cy="63.5" rx="2" ry="2.8" fill="#13233a"/><ellipse cx="65.5" cy="63.5" rx="2" ry="2.8" fill="#13233a"/>
+${eyes(48,72,50)}${cheeks(37,82,59)}${mouth(60,69)}`,
+maplit:()=>`${shadow}<path d="M74 102C100 106 112 84 104 60C100 52 90 54 92 64C96 82 90 92 72 92Z" fill="url(#gFox)" ${O}/>
+<g transform="translate(100 46) rotate(18) scale(.62)"><path d="${MAPLE}" fill="url(#gLeaf)" ${O}/><path d="M0 28V-14" stroke="#1f7a33" stroke-width="2.5"/></g>
+<rect x="47" y="90" width="9" height="18" rx="4.5" fill="url(#gFox)" ${O}/><rect x="64" y="90" width="9" height="18" rx="4.5" fill="url(#gFox)" ${O}/>
+<ellipse cx="51.5" cy="108" rx="6" ry="3.5" fill="#5a2a12" ${O}/><ellipse cx="68.5" cy="108" rx="6" ry="3.5" fill="#5a2a12" ${O}/>
+<ellipse cx="60" cy="86" rx="18" ry="16" fill="url(#gFox)" ${O}/><path d="M47 74Q60 98 73 74Q72 94 60 100Q48 94 47 74Z" fill="#fff8ef"/>
+<path d="M38 42L28 4L56 28Z" fill="url(#gFox)" ${O}/><path d="M39 34L33 14L48 28Z" fill="#5a2a12"/><path d="M82 42L92 4L64 28Z" fill="url(#gFox)" ${O}/><path d="M81 34L87 14L72 28Z" fill="#5a2a12"/>
+${head('url(#gFox)',27,22,50)}<path d="M33 52Q46 48 60 62Q74 48 87 52Q80 72 60 74Q40 72 33 52Z" fill="#fff8ef"/><ellipse cx="60" cy="61" rx="4" ry="3" fill="#13233a"/>
+${eyes(47,73,48)}${cheeks(37,83,58)}${mouth(60,65)}`,
+puddle:()=>`${shadow}<circle cx="91" cy="99" r="8" fill="#fbfaf7" ${O}/><circle cx="94" cy="101" r="3.2" fill="#3b2a24"/>
+<g transform="rotate(-12 47 32)"><ellipse cx="47" cy="17" rx="8.5" ry="16.5" fill="#3b2a24" ${O}/><ellipse cx="47" cy="18" rx="4" ry="11" fill="#6e4c3e"/></g>
+<g transform="rotate(12 73 32)"><ellipse cx="73" cy="17" rx="8.5" ry="16.5" fill="#3b2a24" ${O}/><ellipse cx="73" cy="18" rx="4" ry="11" fill="#6e4c3e"/></g>
+<ellipse cx="44" cy="107" rx="12" ry="5.5" fill="#fbfaf7" ${O}/><ellipse cx="76" cy="107" rx="12" ry="5.5" fill="#fbfaf7" ${O}/>
+${torso('url(#gBun)',0,21,17,90)}<ellipse cx="77" cy="92" rx="4" ry="6.5" transform="rotate(-20 77 92)" fill="#3b2a24"/><ellipse cx="44" cy="96" rx="3.2" ry="4" fill="#3b2a24"/>
+<ellipse cx="51" cy="100" rx="6" ry="4.5" fill="#fbfaf7" ${O}/><ellipse cx="69" cy="100" rx="6" ry="4.5" fill="#fbfaf7" ${O}/>
+${head('url(#gBun)',28,24,54)}<ellipse cx="73" cy="53" rx="11" ry="11" fill="#3b2a24"/><path d="M50 32Q60 28 70 32Q65 36 60 36Q55 36 50 32Z" fill="#3b2a24"/>
+<path d="M60 31C63 36 64.5 38.5 64.5 41.5A4.5 4.5 0 0 1 55.5 41.5C55.5 38.5 57 36 60 31Z" fill="url(#gWater)" ${O}/><ellipse cx="58.5" cy="39.5" rx="1.1" ry="1.8" fill="#fff" opacity=".8"/>
+<ellipse cx="60" cy="68" rx="12" ry="8" fill="#fff"/><ellipse cx="66" cy="64" rx="3.6" ry="3.2" fill="#3b2a24"/><ellipse cx="60" cy="63" rx="3.2" ry="2.3" fill="#ff9ab2" ${O.replace('2.5','1.5')}/>
+${eyes(48,72,53,0,0,1)}${cheeks(37,85,63)}${mouth(60,68)}`,
 loonie:()=>`<ellipse cx="60" cy="106" rx="50" ry="9" fill="url(#gWater)" ${O}/><ellipse cx="60" cy="104" rx="34" ry="3.5" fill="#fff" opacity=".4"/>
-<path d="M16 86L4 74L22 78Z" fill="#1a222d" ${O}/><path d="M14 86C14 70 34 64 60 66C88 66 106 74 106 88C106 100 88 106 60 106C32 106 14 100 14 86Z" fill="url(#gLoon)" ${O}/>
+<path d="M18 88L4 76L22 80Z" fill="#1a222d" ${O}/><path d="M16 88C16 72 36 68 60 70C88 70 106 76 106 90C106 100 88 106 60 106C32 106 16 100 16 88Z" fill="url(#gLoon)" ${O}/>
 ${[[30,84],[40,79],[50,90],[70,81],[80,90],[92,84],[62,97],[38,96],[84,98],[26,93]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff"/>`).join('')}
-<path d="M76 46L101 52L76 58Z" fill="#46505c" ${O}/><circle cx="56" cy="46" r="24" fill="url(#gLoonH)" ${O}/>${shine(46,32)}
-<path d="M38 64Q56 74 74 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="3 3"/>${eyes(47,66,44,'#e63946')}${cheeks(39,73,56)}${mouth(57,57)}`,
-embear:()=>`${shadow}<path d="M60 4C74 18 76 28 70 38C76 34 80 30 80 22C90 36 82 52 60 52C38 52 30 36 40 22C40 30 44 34 50 38C44 26 48 16 60 4Z" fill="url(#gFire)" ${O}/><path d="M60 22C66 30 68 38 60 46C52 38 54 30 60 22Z" fill="#ffe066"/>
-<circle cx="34" cy="50" r="11" fill="#b85f27" ${O}/><circle cx="34" cy="50" r="5" fill="#f2b27c"/><circle cx="86" cy="50" r="11" fill="#b85f27" ${O}/><circle cx="86" cy="50" r="5" fill="#f2b27c"/>
-<rect x="40" y="94" width="15" height="16" rx="7" fill="#7f3912" ${O}/><rect x="65" y="94" width="15" height="16" rx="7" fill="#7f3912" ${O}/>
-<ellipse cx="60" cy="73" rx="33" ry="31" fill="url(#gBear)" ${O}/>${shine(46,54)}
-<ellipse cx="60" cy="86" rx="15" ry="11" fill="#f6d6ae" ${O}/><ellipse cx="60" cy="81" rx="5.5" ry="3.8" fill="#13233a"/>${eyes(46,74,67)}${cheeks(35,85,79)}${mouth(60,89)}`,
-torchupine:()=>`${shadow}${quills()}<ellipse cx="46" cy="106" rx="10" ry="6" fill="#3f2a1c" ${O}/><ellipse cx="74" cy="106" rx="10" ry="6" fill="#3f2a1c" ${O}/>
-<ellipse cx="60" cy="77" rx="32" ry="28" fill="url(#gPorc)" ${O}/>${shine(46,60)}
-<ellipse cx="60" cy="84" rx="23" ry="18" fill="#efd0aa" ${O}/>${eyes(50,70,79)}<ellipse cx="60" cy="88" rx="4" ry="3" fill="#13233a"/>${cheeks(41,79,89)}${mouth(60,94)}`,
-flurrbit:()=>`${shadow}<ellipse cx="46" cy="28" rx="9" ry="24" transform="rotate(-12 46 28)" fill="url(#gSnow)" ${O}/><ellipse cx="46" cy="31" rx="4" ry="16" transform="rotate(-12 46 31)" fill="#9fdcf2"/>
-<ellipse cx="74" cy="28" rx="9" ry="24" transform="rotate(12 74 28)" fill="url(#gSnow)" ${O}/><ellipse cx="74" cy="31" rx="4" ry="16" transform="rotate(12 74 31)" fill="#9fdcf2"/>
-<ellipse cx="43" cy="106" rx="13" ry="6" fill="#dff3fb" ${O}/><ellipse cx="77" cy="106" rx="13" ry="6" fill="#dff3fb" ${O}/>
-<ellipse cx="60" cy="74" rx="30" ry="30" fill="url(#gSnow)" ${O}/>
-<g stroke="#1ea7e0" stroke-width="2.5" stroke-linecap="round"><path d="M60 47V61M54 50.5L66 57.5M66 50.5L54 57.5"/></g>
-${eyes(47,73,69)}${cheeks(38,82,81)}<path d="M57 78H63L60 81Z" fill="#ff8fa3"/>${mouth(60,84)}<rect x="57.5" y="86" width="5" height="5" rx="1" fill="#fff" stroke="#13233a" stroke-width="1.5"/>`,
-zapchuck:()=>`${shadow}<path d="M84 84L106 58H96L112 34L86 62H96L80 86Z" fill="url(#gSpark)" ${O}/>
-<circle cx="40" cy="44" r="8" fill="#9c6c34" ${O}/><circle cx="80" cy="44" r="8" fill="#9c6c34" ${O}/>
-<ellipse cx="45" cy="107" rx="11" ry="5.5" fill="#5e3c18" ${O}/><ellipse cx="75" cy="107" rx="11" ry="5.5" fill="#5e3c18" ${O}/>
-<ellipse cx="60" cy="72" rx="30" ry="34" fill="url(#gHog)" ${O}/>${shine(47,50)}<ellipse cx="60" cy="88" rx="17" ry="17" fill="#f4dfba"/>
-<path d="M56 29L63 29L58 37H65L54 49L57 41H51Z" fill="url(#gSpark)" stroke="#13233a" stroke-width="1.8" stroke-linejoin="round"/>
-<ellipse cx="60" cy="72" rx="13" ry="9" fill="#f4dfba" ${O}/><ellipse cx="60" cy="68" rx="4.5" ry="3.2" fill="#13233a"/>${eyes(48,72,58)}${cheeks(37,83,70)}${mouth(60,75)}
-<rect x="56" y="78" width="8" height="6" rx="1.5" fill="#fff" stroke="#13233a" stroke-width="1.5"/><path d="M60 78V84" stroke="#13233a" stroke-width="1.2"/>`,
-voltcoon:()=>`${shadow}${[[88,96,'#626b7a'],[96,84,'url(#gSpark)'],[102,71,'#626b7a'],[105,58,'url(#gSpark)'],[104,46,'#3a404b']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="10" fill="${c}" ${O}/>`).join('')}
-<path d="M34 52L32 24L54 40Z" fill="url(#gCoon)" ${O}/><path d="M36 45L35 31L46 40Z" fill="#3a404b"/><path d="M86 52L88 24L66 40Z" fill="url(#gCoon)" ${O}/><path d="M84 45L85 31L74 40Z" fill="#3a404b"/>
-<ellipse cx="46" cy="106" rx="10" ry="6" fill="#3a404b" ${O}/><ellipse cx="74" cy="106" rx="10" ry="6" fill="#3a404b" ${O}/>
-<ellipse cx="60" cy="73" rx="31" ry="30" fill="url(#gCoon)" ${O}/>${shine(46,54)}
-<path d="M29 64Q60 50 91 64Q88 79 74 75Q60 70 46 75Q32 79 29 64Z" fill="#2a2f38"/>
-<path d="M38 84Q60 96 82 84Q78 101 60 102Q42 101 38 84Z" fill="#f1f3f7"/><ellipse cx="60" cy="84" rx="4.5" ry="3.2" fill="#13233a"/>${eyes(47,73,65)}${cheeks(36,84,82)}${mouth(60,90)}`,
-polapup:()=>`${shadow}<path d="M42 46L46 22L54 38L60 12L66 38L74 22L78 46Z" fill="url(#gIce)" ${O}/>
-<circle cx="35" cy="50" r="11" fill="#f4fbff" ${O}/><circle cx="35" cy="50" r="5" fill="#bfe3f2"/><circle cx="85" cy="50" r="11" fill="#f4fbff" ${O}/><circle cx="85" cy="50" r="5" fill="#bfe3f2"/>
+<path d="M64 80C78 74 96 80 98 92C86 96 70 94 64 80Z" fill="#121924" ${O}/>${[[74,84],[82,86],[90,89],[80,91]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('')}
+<ellipse cx="54" cy="66" rx="12" ry="12" fill="url(#gLoonH)" ${O}/><path d="M43 66Q54 72 65 66" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="3 3"/>
+<path d="M72 42L102 48L72 54Z" fill="#46505c" ${O}/><circle cx="54" cy="42" r="23" fill="url(#gLoonH)" ${O}/>${shine(44,28)}
+${eyes(44,64,40,'#e63946')}${cheeks(37,71,52)}`,
+embear:()=>`${shadow}<g transform="translate(24 6) scale(.6)"><path d="M60 4C74 18 76 28 70 38C76 34 80 30 80 22C90 36 82 52 60 52C38 52 30 36 40 22C40 30 44 34 50 38C44 26 48 16 60 4Z" fill="url(#gFire)" ${O}/><path d="M60 22C66 30 68 38 60 46C52 38 54 30 60 22Z" fill="#ffe066"/></g>
+<circle cx="36" cy="34" r="9.5" fill="#b85f27" ${O}/><circle cx="36" cy="34" r="4.5" fill="#f2b27c"/><circle cx="84" cy="34" r="9.5" fill="#b85f27" ${O}/><circle cx="84" cy="34" r="4.5" fill="#f2b27c"/>
+<rect x="41" y="95" width="14" height="15" rx="6.5" fill="#7f3912" ${O}/><rect x="65" y="95" width="14" height="15" rx="6.5" fill="#7f3912" ${O}/>
+${torso('url(#gBear)','#f6d6ae',22,18)}<path d="M60 84C63 88 64 90 64 92A4 4 0 0 1 56 92C56 90 57 88 60 84Z" fill="url(#gFire)"/>${arms('#b85f27')}${head('url(#gBear)',28,24,53)}
+<ellipse cx="60" cy="65" rx="13" ry="9" fill="#f6d6ae" ${O}/><ellipse cx="60" cy="61" rx="5" ry="3.5" fill="#13233a"/>${eyes(47,73,50)}${cheeks(36,84,60)}${mouth(60,67)}`,
+torchupine:()=>`${shadow}${quills(60,66)}${legs('#3f2a1c',105)}${torso('url(#gPorc)','#efd0aa',23,17,90)}${arms('#3f2a1c',86,39)}
+${head('url(#gPorc)',26,22,60)}<ellipse cx="60" cy="66" rx="19" ry="14" fill="#efd0aa"/><ellipse cx="60" cy="73" rx="8" ry="5.5" fill="#e2b98c" ${O}/><ellipse cx="60" cy="70.5" rx="3.6" ry="2.6" fill="#13233a"/>
+${eyes(50,70,61)}${cheeks(40,80,69)}${mouth(60,76)}`,
+flurrbit:()=>`${shadow}<g transform="rotate(-10 47 34)"><ellipse cx="47" cy="17" rx="8.5" ry="17" fill="url(#gSnow)" ${O}/><ellipse cx="47" cy="19" rx="4" ry="11.5" fill="#9fdcf2"/></g>
+<g transform="rotate(10 73 34)"><ellipse cx="73" cy="17" rx="8.5" ry="17" fill="url(#gSnow)" ${O}/><ellipse cx="73" cy="19" rx="4" ry="11.5" fill="#9fdcf2"/></g>
+<circle cx="88" cy="98" r="7" fill="#fff" ${O}/><ellipse cx="44" cy="107" rx="12" ry="5.5" fill="#dff3fb" ${O}/><ellipse cx="76" cy="107" rx="12" ry="5.5" fill="#dff3fb" ${O}/>
+${torso('url(#gSnow)','#fff',19,18,89)}${arms('#eaf8ff',86,41)}
+${[40,50,60,70,80].map((x,i)=>`<path d="M${x} ${72-(i%2)*3}l4 7l-4 7l-4-7Z" fill="url(#gIce)" ${O.replace('2.5','1.8')}/>`).join('')}
+${head('url(#gSnow)',26,23,52)}<g stroke="#1ea7e0" stroke-width="2.5" stroke-linecap="round"><path d="M60 33V45M54.8 36L65.2 42M65.2 36L54.8 42"/></g>
+<ellipse cx="60" cy="65" rx="11" ry="7.5" fill="#fff"/><path d="M57 61H63L60 64Z" fill="#ff8fa3"/>${eyes(48,72,51)}${cheeks(38,82,60)}${mouth(60,66)}`,
+polapup:()=>`${shadow}<path d="M42 34L46 12L54 26L60 2L66 26L74 12L78 34Z" fill="url(#gIce)" ${O}/>
+<circle cx="35" cy="36" r="9.5" fill="#f4fbff" ${O}/><circle cx="35" cy="36" r="4.5" fill="#bfe3f2"/><circle cx="85" cy="36" r="9.5" fill="#f4fbff" ${O}/><circle cx="85" cy="36" r="4.5" fill="#bfe3f2"/>
 <rect x="40" y="94" width="15" height="16" rx="7" fill="#e6f4fb" ${O}/><rect x="65" y="94" width="15" height="16" rx="7" fill="#e6f4fb" ${O}/>
-<ellipse cx="60" cy="74" rx="34" ry="31" fill="url(#gSnow)" ${O}/>
-<ellipse cx="60" cy="87" rx="15" ry="10.5" fill="#fff" ${O}/><ellipse cx="60" cy="82" rx="6" ry="4" fill="#13233a"/>${eyes(46,74,68)}${cheeks(35,85,80)}${mouth(60,91)}`
+${torso('url(#gSnow)','#fff',23,18)}<path d="M84 76l6-8l2 10Z" fill="url(#gIce)" ${O.replace('2.5','1.8')}/><path d="M36 76l-6-8l-2 10Z" fill="url(#gIce)" ${O.replace('2.5','1.8')}/>${arms('#f4fbff',85,39)}
+${head('url(#gSnow)',29,24,54)}<ellipse cx="60" cy="66" rx="14" ry="9.5" fill="#fff" ${O}/><ellipse cx="60" cy="62" rx="5.5" ry="3.8" fill="#13233a"/>${eyes(46,74,52)}${cheeks(35,85,61)}${mouth(60,68)}`,
+zapchuck:()=>`${shadow}<ellipse cx="88" cy="101" rx="11" ry="6" transform="rotate(-20 88 101)" fill="url(#gHog)" ${O}/><path d="M92 96l4 3l-3 1l4 4" fill="none" stroke="#ffd23f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M56 26L64 8L62 20H70L58 40L61 28H53Z" fill="url(#gSpark)" ${O}/>
+<circle cx="39" cy="36" r="7" fill="#9c6c34" ${O}/><circle cx="81" cy="36" r="7" fill="#9c6c34" ${O}/>${legs('#5e3c18',105)}
+${torso('url(#gHog)','#f4dfba',24,19,88)}<path d="M38 80l5 4l-3 2l5 4M82 80l-5 4l3 2l-5 4" fill="none" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>${arms('#7a5022',85,37)}
+${head('url(#gHog)',26,23,53)}<ellipse cx="60" cy="65" rx="13" ry="9" fill="#f4dfba" ${O}/><ellipse cx="60" cy="61" rx="4.5" ry="3.2" fill="#13233a"/>
+<rect x="56" y="68" width="8" height="6.5" rx="1.5" fill="#fff" stroke="#13233a" stroke-width="1.5"/><path d="M60 68V74.5" stroke="#13233a" stroke-width="1.2"/>${eyes(48,72,51)}`,
+voltcoon:()=>`${shadow}${[[80,100,'#626b7a',9],[92,92,'url(#gSpark)',10],[100,80,'#626b7a',11],[104,66,'url(#gSpark)',11],[104,52,'#3a404b',10]].map(([x,y,c,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${O}/>`).join('')}
+<path d="M36 40L32 10L56 30Z" fill="url(#gCoon)" ${O}/><path d="M38 33L35 18L48 29Z" fill="#3a404b"/><path d="M84 40L88 10L64 30Z" fill="url(#gCoon)" ${O}/><path d="M82 33L85 18L72 29Z" fill="#3a404b"/>
+${legs('#3a404b')}${torso('url(#gCoon)','#f1f3f7',20,18)}${arms('#3a404b',84,40)}
+<path d="M34 58L22 54L30 62L20 64L34 66Z" fill="url(#gSpark)" ${O}/><path d="M86 58L98 54L90 62L100 64L86 66Z" fill="url(#gSpark)" ${O}/>
+${head('url(#gCoon)',27,23,52)}<path d="M33 48Q60 36 87 48Q85 60 73 58Q60 54 47 58Q35 60 33 48Z" fill="#2a2f38"/>
+<ellipse cx="60" cy="66" rx="12" ry="8" fill="#f1f3f7"/><ellipse cx="60" cy="62" rx="4.5" ry="3.2" fill="#13233a"/>${eyes(47,73,50,0,1,1)}${cheeks(36,84,62)}${mouth(60,67)}`
 };
 const SP={
   sprig:{n:'Sprig',el:'leaf',mv:'Leaf Toss',about:'A moose calf with leafy antlers.'},
@@ -345,7 +358,7 @@ const SP={
   torchupine:{n:'Torchupine',el:'fire',mv:'Spark Quills',about:'A porcupine with glowing quills.'},
   flurrbit:{n:'Flurrbit',el:'ice',mv:'Snow Hop',about:'An arctic hare who leaves snowflakes.'},
   polapup:{n:'Polapup',el:'ice',mv:'Ice Pounce',about:'A polar cub with an icy crown.'},
-  zapchuck:{n:'Zapchuck',el:'spark',mv:'Bolt Burrow',about:'A groundhog with a lightning tail.'},
+  zapchuck:{n:'Zapchuck',el:'spark',mv:'Bolt Burrow',about:'A groundhog with a lightning crest.'},
   voltcoon:{n:'Voltcoon',el:'spark',mv:'Static Swipe',about:'A raccoon with a crackly striped tail.'}
 };
 const EL={leaf:{n:'Leaf',op:'+',c:'#1e8a3c'},spark:{n:'Spark',op:'±',c:'#b26a00'},water:{n:'Water',op:'−',c:'#2f6fe0'},fire:{n:'Fire',op:'×',c:'#e8590c'},ice:{n:'Ice',op:'÷',c:'#0e8fc0'}};
@@ -558,69 +571,115 @@ const A3=(()=>{
   /* ---- critter builder ---- */
   function critter(sp){
     const g=new T.Group(),bob=new T.Group(),inner=new T.Group();g.add(bob);bob.add(inner);
-    let bd={sx:1,sy:1,sz:1,cy:1};
+    let bd={sx:1,sy:1,sz:1,cx:0,cy:1,cz:0},ey=1.6;
     const at=(u,v,out=0)=>{const w=Math.sqrt(Math.max(0,1-u*u-v*v)),n=new T.Vector3(u/bd.sx,v/bd.sy,w/bd.sz).normalize();
-      return{p:new T.Vector3(u*bd.sx,v*bd.sy+bd.cy,w*bd.sz).addScaledVector(n,out),n}};
+      return{p:new T.Vector3(u*bd.sx+bd.cx,v*bd.sy+bd.cy,w*bd.sz+bd.cz).addScaledVector(n,out),n}};
     const stick=(m,u,v,out)=>{const q=at(u,v,out);m.position.copy(q.p);m.lookAt(q.p.clone().add(q.n));return m};
-    const body=(c,sx=1,sy=1,sz=1,cy=1)=>{bd={sx,sy,sz,cy};return ball(inner,c,[sx,sy,sz],[0,cy,0],.06)};
-    const flat=(c,u,v,w,h,d=.05,out=0,ol=0)=>stick(ball(inner,c,[w,h,d],null,ol),u,v,out);
+    /* ell() adds a body part and makes it the surface that stick()/flat() place things on */
+    const ell=(c,s,p,ol=.05)=>{bd={sx:s[0],sy:s[1],sz:s[2],cx:p[0],cy:p[1],cz:p[2]};return ball(inner,c,s,p,ol)};
+    const flat=(c,u,v,w,h,d=.04,out=0,ol=0)=>stick(ball(inner,c,[w,h,d],null,ol),u,v,out);
     const eyes=new T.Group(),shut=new T.Group();inner.add(eyes,shut);shut.visible=false;
-    const eye=(u,v,iris)=>{eyes.add(stick(ball(null,0xffffff,[.2,.25,.08],null,.03),u,v,.02));
-      eyes.add(stick(ball(null,iris||0x13233a,[.13,.16,.05],null,0),u+.01,v-.03,.08));
-      if(iris)eyes.add(stick(ball(null,0x13233a,[.07,.08,.04],null,0),u+.01,v-.03,.11));
-      eyes.add(stick(ball(null,0xffffff,[.045,.045,.03],null,0,{emissive:0xffffff,emissiveIntensity:.4}),u+.05,v+.04,.13));
-      const a=new T.Mesh(new T.TorusGeometry(.12,.028,6,14,Math.PI),M(0x13233a));stick(a,u,v,.03);a.rotateZ(Math.PI);shut.add(a)};
-    const face=(v=.15,iris,cheek=true,mv=-.2)=>{eye(-.32,v,iris);eye(.32,v,iris);
-      if(cheek){flat(0xff8fa3,-.55,v-.22,.13,.08,.03,.01);flat(0xff8fa3,.55,v-.22,.13,.08,.03,.01)}
-      const m=new T.Mesh(new T.TorusGeometry(.07,.022,6,12,Math.PI),M(0x13233a));stick(m,0,mv,.06);m.rotateZ(Math.PI);inner.add(m)};
-    const feet=c=>{ball(inner,c,[.27,.15,.33],[-.42,.13,.5]);ball(inner,c,[.27,.15,.33],[.42,.13,.5])};
-    const ears=(c,ic,x,y,s,rz)=>[-1,1].forEach(k=>{const e=ball(inner,c,s,[k*x,y,-.05]);e.rotation.z=-k*rz;
-      if(ic)ball(e,ic,[.5,.72,.5],[0,0,.55],0)});
+    const glint=o=>ball(null,0xffffff,o,null,0,{emissive:0xffffff,emissiveIntensity:.5});
+    const eye=(u,v,iris,ring)=>{
+      if(ring)eyes.add(stick(ball(null,0xffffff,[.155,.205,.05],null,0),u,v,-.005));
+      eyes.add(stick(ball(null,iris||0x1a1f2e,[.115,.16,.06],null,.02),u,v,0));
+      if(iris)eyes.add(stick(ball(null,0x13233a,[.06,.09,.04],null,0),u,v,.035));
+      eyes.add(stick(glint([.05,.05,.03]),u+.05,v+.08,.05));eyes.add(stick(glint([.022,.022,.02]),u-.045,v-.08,.05));
+      const a=new T.Mesh(new T.TorusGeometry(.1,.024,6,14,Math.PI),M(0x13233a));stick(a,u,v,.03);a.rotateZ(Math.PI);shut.add(a)};
+    const face=(v=.1,o={})=>{const u=o.u||.36;eye(-u,v,o.iris,o.ring==='both');eye(u,v,o.iris,!!o.ring);ey=at(0,v).p.y;
+      if(o.cheek!==false){flat(0xff8fa3,-.62,v-.27,.1,.062,.03);flat(0xff8fa3,.62,v-.27,.1,.062,.03)}};
+    /* nose and open smile on the current surface (usually a muzzle) */
+    const snout=(nose,mv=-.4,nv=.35,nw=.1)=>{if(nose!==false)flat(nose||0x13233a,0,nv,nw,nw*.7,.05,0);
+      flat(0x6b1f2a,0,mv,.07,.048,.03,0,.012);flat(0xff7f96,0,mv-.06,.035,.02,.02,.028)};
+    const legs2=(c,x=.28)=>[-1,1].forEach(k=>{ball(inner,c,[.18,.22,.2],[k*x,.25,0],.04);ball(inner,c,[.2,.12,.26],[k*x,.1,.08],.04)});
+    const legs4=(c,x=.26,zf=.35,zb=-.5,h=.3)=>[[-1,zf],[1,zf],[-1,zb],[1,zb]].forEach(([k,z])=>ball(inner,c,[.14,h,.15],[k*x,h,z],.04));
+    const arms=(c,y=.82,x=.5,z=.16)=>[-1,1].forEach(k=>{const a=ball(inner,c,[.11,.23,.12],[k*x,y,z],.035);a.rotation.z=k*.75;a.rotation.x=-.35});
+    const ears=(c,ic,x,y,z,s,rz,anim)=>[-1,1].forEach(k=>{const e=ball(inner,c,s,[k*x,y,z]);e.rotation.z=-k*rz;
+      if(ic)ball(e,ic,[.5,.72,.5],[0,0,.55],0);if(anim)flames.push({m:e,k:'ear',ph:k})});
     const cone=(c,r,h,p,rot,ol=.035,o)=>{const m=mesh(new T.ConeGeometry(r,h,14),M(c,o),inner,p,null,ol);if(rot)m.rotation.set(...rot);return m};
+    const gem=(c,p,s,o)=>mesh(new T.OctahedronGeometry(1),M(c,Object.assign({transparent:true,opacity:.92,emissive:0x5fc8ff,emissiveIntensity:.25},o||{})),inner,p,s,.03);
+    const UP=new T.Vector3(0,1,0);
+    const spike=(c,from,dir,r,h,o)=>{const d=dir.clone().normalize(),m=cone(c,r,h,null,null,.03,o);m.position.copy(from).addScaledVector(d,h*.4);m.quaternion.setFromUnitVectors(UP,d);return m};
     const flames=[];
     const D={
-      sprig(){body(0xb5794a,1,.95,.95);feet(0x7a4a28);ears(0xb5794a,0xd9a070,.82,1.55,[.3,.14,.12],.55);
-        [-1,1].forEach(k=>{const l=ball(inner,0x3cb043,[.3,.62,.07],[k*.48,2.15,-.05]);l.rotation.z=-k*.55;flames.push({m:l,k:'sway',ph:k})});
-        stick(ball(inner,0xf2d2ab,[.5,.34,.28],null,.04),0,-.3,-.1);flat(0x13233a,-.12,-.3,.05,.07,.03,.22);flat(0x13233a,.12,-.3,.05,.07,.03,.22);face(.18,0,true,-.52)},
-      maplit(){body(0xf07a2a,1,.95,.95);feet(0x5a2a12);
-        [-1,1].forEach(k=>{cone(0xf07a2a,.28,.62,[k*.55,1.85,0],[0,0,-k*.35]);cone(0x5a2a12,.14,.34,[k*.56,1.82,.1],[0,0,-k*.35],0)});
-        stick(ball(inner,0xfff8ef,[.62,.42,.32],null,0),0,-.28,-.14);flat(0x13233a,0,-.13,.1,.08,.06,.24);
-        const t=mesh(star(5,.45,.08),M(0x3cb043),inner,[1.05,1.25,-.7],.55,.06);t.rotation.set(0,-.6,-.5);flames.push({m:t,k:'sway',ph:2});face(.2,0,true,-.38)},
-      puddle(){body(0xfbfaf7,1,1,.95);feet(0xfbfaf7);
-        [-1,1].forEach(k=>{const e=ball(inner,0x3b2a24,[.19,.62,.12],[k*.34,2.3,-.05]);e.rotation.z=-k*.16;ball(e,0x6e4c3e,[.5,.75,.5],[0,0,.55],0);flames.push({m:e,k:'ear',ph:k})});
-        flat(0x3b2a24,.32,.14,.32,.32,.06,-.02);flat(0x3b2a24,.18,-.17,.1,.09,.04,.03);flat(0x3b2a24,.86,-.25,.14,.2,.05,0);
-        const s=ball(inner,0x3b2a24,[.22,.3,.78],[0,1.72,-.42]);s.rotation.x=.65;
-        stick(ball(inner,0xffffff,[.36,.24,.2],null,0),0,-.27,-.1);flat(0xff9ab2,0,-.13,.08,.06,.06,.16,.015);
-        const d=stick(ball(inner,0x3a8df0,.12,null,.03,{emissive:0x1b4fa0,emissiveIntensity:.3}),0,.52,.05);
-        ball(inner,0xfbfaf7,.3,[0,.75,-1.0]);ball(inner,0x3b2a24,.12,[.12,.85,-1.24],0);face(.14,0,true,-.42)},
-      loonie(){body(0x1a222d,1.15,.8,1,.95);const r=new T.Mesh(new T.TorusGeometry(1.35,.14,10,36),M(0x3a8df0));r.rotation.x=Math.PI/2;r.position.y=.3;inner.add(r);
+      sprig(){const C1=0xb5794a;legs2(0x7a4a28,.26);ell(C1,[.5,.48,.46],[0,.68,0]);flat(0xf2d2ab,0,-.12,.3,.3,.05,-.02);arms(C1);
+        const tl=ball(inner,0x3cb043,[.09,.2,.04],[0,.8,-.5],.03);tl.rotation.x=-1;flames.push({m:tl,k:'sway',ph:1});
+        ell(C1,[.68,.6,.6],[0,1.58,.05]);ears(C1,0xd9a070,.72,1.78,-.05,[.26,.11,.11],.5);
+        [-1,1].forEach(k=>{const st=mesh(new T.CylinderGeometry(.04,.055,.5,6),M(0x7a4a28),inner,[k*.32,2.22,-.05],null,.02);st.rotation.z=-k*.5;
+          const l1=ball(inner,0x3cb043,[.2,.42,.05],[k*.55,2.66,-.05]);l1.rotation.z=-k*.6;flames.push({m:l1,k:'sway',ph:k});
+          const l2=ball(inner,0x5cc95a,[.13,.26,.045],[k*.78,2.35,-.05]);l2.rotation.z=-k*1.2;flames.push({m:l2,k:'sway',ph:k+2})});
+        face(.12,{u:.38});ell(0xf2d2ab,[.36,.24,.26],[0,1.34,.55]);flat(0x13233a,-.38,.25,.045,.06,.03);flat(0x13233a,.38,.25,.045,.06,.03);snout(false,-.35)},
+      maplit(){const F=0xf07a2a,Dk=0x5a2a12;legs4(F,.24,.32,-.5,.3);[[-1,.32],[1,.32],[-1,-.5],[1,-.5]].forEach(([k,z])=>ball(inner,Dk,[.13,.09,.16],[k*.24,.07,z+.03],.03));
+        ell(F,[.44,.4,.7],[0,.8,-.12]);flat(0xfff8ef,0,-.05,.28,.32,.05,-.03);
+        [[0,.98,-.82],[0,1.24,-1.06],[0,1.58,-1.14],[0,1.88,-1.02]].forEach((p,i)=>ball(inner,F,.19+i*.04,p,.035));
+        const leaf=mesh(star(5,.45,.08),M(0x3cb043),inner,[0,2.26,-.92],.42,.05);leaf.rotation.x=-.25;flames.push({m:leaf,k:'sway',ph:2});
+        ell(F,[.6,.52,.55],[0,1.55,.45]);
+        [-1,1].forEach(k=>{cone(F,.2,.62,[k*.36,2.14,.38],[0,0,-k*.3]);cone(Dk,.1,.34,[k*.37,2.09,.48],[0,0,-k*.3],0)});
+        flat(0xfff8ef,-.5,-.35,.2,.16,.05,-.02);flat(0xfff8ef,.5,-.35,.2,.16,.05,-.02);
+        face(.12,{u:.4});ell(0xfff8ef,[.3,.2,.32],[0,1.38,.84]);snout(0,-.45,.45,.09)},
+      puddle(){const W=0xfbfaf7,Dk=0x3b2a24;[-1,1].forEach(k=>ball(inner,W,[.2,.12,.34],[k*.3,.1,.18],.04));
+        ell(W,[.55,.5,.5],[0,.66,0]);flat(Dk,.78,.05,.15,.22,.05,-.02);flat(Dk,-.72,-.28,.11,.13,.05,-.02);
+        const s=ball(inner,Dk,[.15,.24,.42],[0,1.0,-.36]);s.rotation.x=.5;ball(inner,W,.2,[0,.45,-.5]);ball(inner,Dk,.08,[.08,.52,-.67],0);
+        [-1,1].forEach(k=>ball(inner,W,[.11,.1,.12],[k*.2,.42,.46],.03));
+        ell(W,[.72,.62,.64],[0,1.55,.05]);ears(Dk,0x6e4c3e,.3,2.55,-.08,[.17,.55,.11],.18,true);
+        flat(Dk,.36,.12,.25,.25,.05,-.015);flat(Dk,0,.6,.18,.09,.04,-.01);
+        stick(ball(inner,0x3a8df0,.09,null,.025,{emissive:0x1b4fa0,emissiveIntensity:.3}),0,.43,.05);
+        face(.12,{ring:true});ell(0xffffff,[.3,.2,.2],[0,1.3,.58]);flat(Dk,.42,.42,.1,.09,.04,-.01);snout(0xff9ab2,-.4,.5,.08)},
+      loonie(){const r=new T.Mesh(new T.TorusGeometry(1.35,.14,10,36),M(0x3a8df0));r.rotation.x=Math.PI/2;r.position.y=.3;inner.add(r);
         const w=new T.Mesh(new T.CircleGeometry(1.35,36),M(0x7fc4ff,{transparent:true,opacity:.8}));w.rotation.x=-Math.PI/2;w.position.y=.28;inner.add(w);
-        [[-.6,.45],[-.35,.62],[.35,.62],[.6,.45],[-.82,.15],[.82,.15],[-.2,.75],[.2,.75]].forEach(([u,v])=>flat(0xffffff,u,v,.06,.06,.03,.01));
-        stick(ball(inner,0xffffff,[.62,.4,.3],null,0),0,-.3,-.12);const b=cone(0x8a93a3,.13,.4,[0,0,0]);stick(b,0,-.05,.2);b.rotateX(Math.PI/2);
-        const c=new T.Mesh(new T.TorusGeometry(.78,.05,6,30,Math.PI),M(0xffffff));c.position.set(0,1.2,.25);c.rotation.set(-.3,0,Math.PI);inner.add(c);face(.22,0xd62828,true,-.36)},
-      embear(){body(0xc8642a,1,.95,.95);feet(0x7a3a18);[-1,1].forEach(k=>{ball(inner,0xc8642a,.27,[k*.62,1.82,0]);ball(inner,0xf2b98a,.14,[k*.62,1.84,.18],0)});
-        stick(ball(inner,0xf3d5b0,[.45,.32,.28],null,.04),0,-.28,-.1);flat(0x13233a,0,-.18,.11,.08,.06,.24);
-        [[0,2.15,.62,.24,0xff7b1c],[-.18,2.05,.42,.17,0xffa62b],[.2,2.05,.4,.16,0xffa62b],[0,2.08,.34,.12,0xffe066]].forEach(([x,y,h,r,c])=>flames.push({m:cone(c,r,h,[x,y,.05],null,.03,{emissive:c,emissiveIntensity:.45}),k:'flame',ph:x*9}));face(.2,0,true,-.5)},
-      torchupine(){body(0x8a5a38,1,.92,.95);feet(0x5a3820);stick(ball(inner,0xe8c39a,[.66,.55,.3],null,0),0,-.1,-.16);flat(0x13233a,0,-.16,.1,.08,.06,.2);
-        for(let i=0;i<11;i++){const a=-1.25+i*.25,c=i%2?0xffd23f:0xff7b1c,q=new T.Vector3(Math.sin(a)*.95,1+Math.cos(a)*.82,-.3);
-          const m=cone(c,.13,.55,[q.x,q.y,q.z],null,.03,{emissive:c,emissiveIntensity:.4});m.lookAt(q.x*3,1+(q.y-1)*3,-2);m.rotateX(Math.PI/2);flames.push({m,k:'flame',ph:i})}face(.15,0,true,-.42)},
-      flurrbit(){body(0xeaf8ff,1,.98,.95);feet(0xdff3fb);[-1,1].forEach(k=>{const e=ball(inner,0xeaf8ff,[.19,.72,.12],[k*.32,2.4,-.05]);e.rotation.z=-k*.1;ball(e,0x9fdcf2,[.5,.75,.5],[0,0,.55],0);flames.push({m:e,k:'ear',ph:k})});
-        const sf=new T.Group();[0,1,2].forEach(i=>{const b=new T.Mesh(new T.BoxGeometry(.05,.34,.03),M(0x1ea7e0));b.rotation.z=i*Math.PI/3;sf.add(b)});stick(sf,0,.5,.04);inner.add(sf);
-        flat(0xff9ab2,0,-.12,.07,.05,.05,.12);const t=new T.Mesh(new T.BoxGeometry(.09,.1,.04),M(0xffffff));stick(t,0,-.32,.07);inner.add(t);face(.15,0,true,-.25)},
-      polapup(){body(0xf4fbff,1,.95,.95);feet(0xe0f0f8);[-1,1].forEach(k=>ball(inner,0xf4fbff,.25,[k*.62,1.82,0]));
-        stick(ball(inner,0xffffff,[.42,.3,.26],null,.03),0,-.28,-.08);flat(0x13233a,0,-.18,.11,.08,.06,.22);
-        [-.45,-.22,0,.22,.45].forEach((x,i)=>{const o=mesh(new T.OctahedronGeometry(1),M(0xbfefff,{transparent:true,opacity:.9,emissive:0x5fc8ff,emissiveIntensity:.25}),inner,[x,1.95+(i===2?.12:0)-Math.abs(x)*.25,.05],[.11,i===2?.28:.2,.11],.03);flames.push({m:o,k:'spin',ph:i})});face(.2,0,true,-.5)},
-      zapchuck(){body(0xc48a3e,1,.95,.95);feet(0x7a5424);[-1,1].forEach(k=>ball(inner,0xc48a3e,.18,[k*.6,1.8,0]));stick(ball(inner,0xf3dcb0,[.6,.45,.3],null,0),0,-.3,-.14);
-        flat(0x13233a,0,-.12,.1,.08,.06,.22);[-1,1].forEach(k=>{const t=new T.Mesh(new T.BoxGeometry(.09,.13,.05),M(0xffffff));stick(t,k*.055,-.34,.07);inner.add(t)});
-        const tb=mesh(bolt(),M(0xffd23f,{emissive:0xffb000,emissiveIntensity:.35}),inner,[.95,1.2,-.75],.55,.05);tb.rotation.set(0,-.7,-.3);flames.push({m:tb,k:'zap',ph:0});
-        const fb=mesh(bolt(),M(0xffd23f,{emissive:0xffb000,emissiveIntensity:.35}),null,null,.14,0);stick(fb,0,.5,.03);inner.add(fb);face(.15,0,true,-.24)},
-      voltcoon(){body(0x9aa3ad,1,.95,.95);feet(0x4a525c);[-1,1].forEach(k=>{cone(0x9aa3ad,.24,.45,[k*.56,1.8,0],[0,0,-k*.35]);cone(0x4a525c,.12,.25,[k*.57,1.78,.1],[0,0,-k*.35],0)});
-        stick(ball(inner,0x2c333b,[.95,.26,.2],null,0),0,.14,-.15);stick(ball(inner,0xffffff,[.45,.32,.28],null,0),0,-.28,-.1);flat(0x13233a,0,-.16,.1,.08,.06,.24);
-        for(let i=0;i<7;i++){const a=i/6;ball(inner,i%2?0xffd23f:0x5a626c,.2-a*.03,[.7+a*.6,.6+Math.sin(a*2.6)*.9,-.7-a*.3],.03)}face(.15,0,true,-.5)}
+        const tail=cone(0x1a222d,.16,.45,[0,.7,-1.05],[-Math.PI/2+.4,0,0]);
+        ell(0x1a222d,[.62,.42,.88],[0,.62,-.1]);
+        flat(0xf4f7fb,0,-.15,.42,.3,.05,-.02);
+        [[-.3,-.3],[.3,-.3],[-.15,-.6],[.15,-.6],[0,-.15],[-.4,-.05],[.4,-.05],[0,-.85]].forEach(([x,z])=>{const y=.62+.42*Math.sqrt(Math.max(0,1-(x/.62)**2-((z+.1)/.88)**2));ball(inner,0xffffff,.045,[x,y,z],0)});
+        ball(inner,0x1d2b2e,[.24,.32,.24],[0,1.05,.42],.04);
+        const nk=new T.Mesh(new T.TorusGeometry(.245,.035,6,24),M(0xffffff));nk.rotation.x=Math.PI/2-.3;nk.position.set(0,1.08,.44);inner.add(nk);
+        ell(0x1d2b2e,[.5,.46,.48],[0,1.55,.5]);face(.18,{iris:0xd62828,u:.42});
+        cone(0x8a93a3,.1,.55,[0,1.44,1.12],[Math.PI/2,0,0])},
+      embear(){const B1=0xc8642a;legs2(0x7a3a18,.28);ell(B1,[.56,.5,.5],[0,.68,0]);flat(0xf3d5b0,0,-.12,.32,.3,.05,-.02);
+        const bf=cone(0xff7b1c,.07,.18,null,null,0,{emissive:0xff7b1c,emissiveIntensity:.5});stick(bf,0,-.02,.05);
+        arms(B1);ball(inner,B1,.12,[0,.55,-.5]);
+        ell(B1,[.74,.64,.64],[0,1.6,.05]);[-1,1].forEach(k=>{ball(inner,B1,.2,[k*.55,2.1,0]);ball(inner,0xf2b98a,[.1,.1,.06],[k*.55,2.11,.16],0)});
+        [[0,2.4,.55,.22,0xff7b1c],[-.16,2.3,.38,.15,0xffa62b],[.18,2.3,.36,.14,0xffa62b],[0,2.33,.3,.11,0xffe066]].forEach(([x,y,h,r,c])=>flames.push({m:cone(c,r,h,[x,y,.1],null,.03,{emissive:c,emissiveIntensity:.45}),k:'flame',ph:x*9}));
+        face(.12,{u:.37});ell(0xf3d5b0,[.32,.22,.22],[0,1.36,.58]);snout(0,-.4,.35,.11)},
+      torchupine(){const P=0x8a5a38;legs4(0x5a3820,.3,.28,-.38,.22);ell(P,[.6,.46,.66],[0,.68,-.1]);
+        const c0=new T.Vector3(0,.68,-.1);
+        for(let r=0;r<3;r++)for(let j=-3;j<=3;j++){if(r===0&&Math.abs(j)===3)continue;const d=new T.Vector3(j*.6,1-Math.abs(j)*.12,-.1-r*.5).normalize();
+          const t=1/Math.sqrt((d.x/.6)**2+(d.y/.46)**2+(d.z/.66)**2),c=(r+j)%2?0xffd23f:0xff7b1c;
+          flames.push({m:spike(c,c0.clone().addScaledVector(d,t*.85),d,.13,.75,{emissive:c,emissiveIntensity:.4}),k:'flame',ph:r*7+j})}
+        arms(0x5a3820,.6,.5,.25);
+        ell(P,[.56,.5,.5],[0,1.25,.5]);
+        [-1,0,1].forEach(j=>{const c=j?0xff7b1c:0xffd23f;flames.push({m:spike(c,new T.Vector3(j*.15,1.68,.35),new T.Vector3(j*.4,1,-.5),.09,.4,{emissive:c,emissiveIntensity:.4}),k:'flame',ph:j})});
+        flat(0xe8c39a,0,-.12,.4,.34,.05,-.02);face(.12,{u:.38});ell(0xe8c39a,[.2,.15,.22],[0,1.1,.98]);snout(0,-.5,.35,.09)},
+      flurrbit(){const Wc=0xeaf8ff;[-1,1].forEach(k=>ball(inner,0xdff3fb,[.2,.12,.36],[k*.28,.1,.15],.04));
+        ell(Wc,[.46,.52,.44],[0,.72,0]);flat(0xffffff,0,-.12,.27,.32,.05,-.02);arms(Wc,.85,.42);ball(inner,0xffffff,.17,[0,.5,-.45]);
+        for(let i=0;i<7;i++){const a=-1.35+i*.45;flames.push({m:gem(0x4fc3f7,[Math.sin(a)*.4,1.08,Math.cos(a)*.36],[.05,.09,.05]),k:'spin',ph:i})}
+        ell(Wc,[.66,.6,.6],[0,1.62,.05]);ears(Wc,0x9fdcf2,.28,2.6,-.05,[.16,.55,.1],.1,true);
+        const sf=new T.Group();[0,1,2].forEach(i=>{const b=new T.Mesh(new T.BoxGeometry(.045,.28,.03),M(0x1ea7e0));b.rotation.z=i*Math.PI/3;sf.add(b)});stick(sf,0,.55,.03);inner.add(sf);
+        face(.08,{u:.37});ell(0xffffff,[.26,.18,.18],[0,1.38,.56]);snout(0xff9ab2,-.45,.45,.07);
+        const tt=new T.Mesh(new T.BoxGeometry(.08,.08,.04),M(0xffffff));stick(tt,0,-.85,.01);inner.add(tt)},
+      polapup(){const Pw=0xf4fbff;legs4(0xe0f0f8,.3,.3,-.45,.28);ell(Pw,[.56,.48,.7],[0,.78,-.12]);
+        [[-.25,1.2,-.3],[.25,1.2,-.3],[0,1.25,-.6]].forEach((p,i)=>flames.push({m:gem(0x7fd3ff,p,[.09,.18,.09]),k:'spin',ph:i}));
+        ell(Pw,[.62,.56,.56],[0,1.55,.42]);[-1,1].forEach(k=>{ball(inner,Pw,.2,[k*.46,2.0,.32]);ball(inner,0xbfe3f2,[.1,.1,.06],[k*.46,2.0,.48],0)});
+        [-.36,-.18,0,.18,.36].forEach((x,i)=>flames.push({m:gem(0x7fd3ff,[x,2.2+(i===2?.1:0)-Math.abs(x)*.3,.4],[.09,i===2?.24:.17,.09]),k:'spin',ph:i}));
+        face(.14,{u:.38});ell(0xffffff,[.28,.2,.22],[0,1.34,.9]);snout(0,-.45,.35,.11)},
+      zapchuck(){const H=0xc48a3e;legs2(0x7a5424,.3);ell(H,[.6,.55,.52],[0,.7,0]);flat(0xf3dcb0,0,-.08,.38,.38,.05,-.02);
+        [-1,1].forEach(k=>{const z=mesh(bolt(),M(0xffd23f,{emissive:0xffb000,emissiveIntensity:.35}),null,null,.13,0);stick(z,k*.78,.2,.01);z.rotateZ(k*.3);inner.add(z)});
+        arms(H,.85,.56);const tl=ball(inner,H,[.16,.12,.3],[0,.32,-.6]);ball(tl,0xffd23f,[.7,.7,.35],[0,0,-.8],0,{emissive:0xffb000,emissiveIntensity:.3});
+        ell(H,[.68,.6,.6],[0,1.62,.05]);[-1,1].forEach(k=>ball(inner,0x9c6c34,.14,[k*.55,2.05,0]));
+        const cr=mesh(bolt(),M(0xffd23f,{emissive:0xffb000,emissiveIntensity:.35}),inner,[0,2.38,0],.3,.05);flames.push({m:cr,k:'zap',ph:0});
+        face(.1,{u:.37,cheek:false});ell(0xf3dcb0,[.32,.22,.22],[0,1.38,.56]);snout(0,-.4,.35,.1);
+        [-1,1].forEach(k=>{const t=new T.Mesh(new T.BoxGeometry(.075,.11,.04),M(0xffffff));stick(t,k*.12,-.75,.005);inner.add(t)})},
+      voltcoon(){const G=0x9aa3ad,Dg=0x4a525c;legs2(Dg,.27);ell(G,[.5,.5,.46],[0,.7,0]);flat(0xf1f3f7,0,-.12,.3,.32,.05,-.02);arms(Dg,.84,.46);
+        [[.3,.45,-.5],[.55,.7,-.72],[.72,1.0,-.84],[.8,1.36,-.8],[.74,1.7,-.64]].forEach((p,i)=>ball(inner,i%2?0xffd23f:0x5a626c,.17+i*.018,p,.035,i%2?{emissive:0xffb000,emissiveIntensity:.25}:0));
+        ell(G,[.7,.6,.6],[0,1.6,.05]);
+        [-1,1].forEach(k=>{cone(G,.2,.45,[k*.45,2.2,0],[0,0,-k*.35]);cone(Dg,.1,.25,[k*.46,2.18,.1],[0,0,-k*.35],0);
+          spike(0xffd23f,new T.Vector3(k*.62,1.42,.12),new T.Vector3(k,-.15,.2),.08,.3,{emissive:0xffb000,emissiveIntensity:.35})});
+        flat(0x2c333b,-.37,.13,.21,.15,.05,-.01);flat(0x2c333b,.37,.13,.21,.15,.05,-.01);flat(0x2c333b,0,.2,.2,.06,.04,-.012);
+        face(.12,{u:.37,ring:'both'});ell(0xf1f3f7,[.28,.2,.2],[0,1.36,.58]);snout(0,-.4,.35,.1)}
     };
     D[sp]();
     inner.traverse(o=>{if(o.isMesh)o.userData.base=o.material});
-    return{g,bob,inner,eyes,shut,flames,sp,base:0,state:'',blink:2+Math.random()*3};
+    return{g,bob,inner,eyes,shut,flames,sp,ey,base:0,state:'',blink:2+Math.random()*3};
   }
   /* ---- scenes ---- */
   function skyTex(a,b){const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,a);g.addColorStop(.75,b);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,4,256);return new T.CanvasTexture(c)}
@@ -685,14 +744,14 @@ const A3=(()=>{
   }
   function hearts(who){hearts2(C[who])}
   function hearts2(c){if(!c)return;const g=new T.Group();scn.add(g);const p=c.g.position;
-    for(let i=0;i<5;i++){const h=ball(g,0xff5c8a,.12,[p.x+(Math.random()-.5)*.8,p.y+1.8,p.z],0,{emissive:0xff3d7f,emissiveIntensity:.5});h.scale.setScalar(.2);h.userData.dx=(Math.random()-.5)*.6;h.userData.d=i*80}
-    tween(1100,k=>g.children.forEach(h=>{const kk=Math.max(0,k-h.userData.d/1100);h.position.y=p.y+1.8+kk*1.6;h.position.x+=h.userData.dx*.01;h.scale.setScalar(.22*(1-kk)+.03)}),()=>scn.remove(g))}
+    for(let i=0;i<5;i++){const h=ball(g,0xff5c8a,.12,[p.x+(Math.random()-.5)*.8,p.y+2.3,p.z],0,{emissive:0xff3d7f,emissiveIntensity:.5});h.scale.setScalar(.2);h.userData.dx=(Math.random()-.5)*.6;h.userData.d=i*80}
+    tween(1100,k=>g.children.forEach(h=>{const kk=Math.max(0,k-h.userData.d/1100);h.position.y=p.y+2.3+kk*1.6;h.position.x+=h.userData.dx*.01;h.scale.setScalar(.22*(1-kk)+.03)}),()=>scn.remove(g))}
   function hop(who,n=1){hopC(C[who],n)}
   function pop(who){const c=C[who];if(!c)return;c.state='';c.eyes.visible=true;c.shut.visible=false;c.inner.rotation.z=0;
     tween(450,k=>{const s=k<.7?k/.7*1.12:1.12-(k-.7)/.3*.12;c.g.scale.setScalar(Math.max(.01,s))})}
   function sleep(who){const c=C[who];if(!c)return;c.state='sleep';c.eyes.visible=false;c.shut.visible=true;
     if(who==='mine'||B&&B.w&&B.w.hp<=0)tween(500,k=>{c.inner.rotation.z=(who==='mine'?1:-1)*ease(k)*.5;c.inner.position.y=-ease(k)*.15})}
-  function screen(who){const c=C[who];if(!c||!cv)return null;const v=c.g.position.clone().add(new T.Vector3(0,2.3,0)).project(cam);return{x:(v.x+1)/2*cv.clientWidth,y:(1-v.y)/2*cv.clientHeight}}
+  function screen(who){const c=C[who];if(!c||!cv)return null;const v=c.g.position.clone().add(new T.Vector3(0,2.75,0)).project(cam);return{x:(v.x+1)/2*cv.clientWidth,y:(1-v.y)/2*cv.clientHeight}}
   /* ---- input ---- */
   function down(e){drag={x:e.clientX,y:e.clientY,y0:tyaw,p0:pitch,moved:false,id:e.pointerId}}
   function move(e){if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;if(mode!=='battle')return;
@@ -716,7 +775,7 @@ const A3=(()=>{
     if(CAT){scn.remove(CAT.g,CAT.bead,CAT.sh);CAT=null}tw=[]}
   function idle(c,t,ph){
     if(!RM.matches)c.bob.position.y=c.walk?Math.abs(Math.sin(t*11))*.22:c.state?0:(Math.sin(t*2.6+ph)+1)*.03;
-    if(!c.state){const bl=(t+ph)%4.2<.12;c.eyes.scale.y=bl?.15:1;c.eyes.position.y=bl?.88*.15:0}
+    if(!c.state){const bl=(t+ph)%4.2<.12;c.eyes.scale.y=bl?.15:1;c.eyes.position.y=bl?c.ey*.85:0}
     if(!RM.matches)c.flames.forEach(f=>{const m=f.m;m.userData.s0=m.userData.s0||m.scale.clone();const s0=m.userData.s0;
       if(f.k==='flame')m.scale.set(s0.x,s0.y*(1+Math.sin(t*14+f.ph)*.18),s0.z);if(f.k==='sway'||f.k==='ear')m.rotation.x=Math.sin(t*2+f.ph)*.12;if(f.k==='spin')m.rotation.y=t*1.2+f.ph;if(f.k==='zap')m.rotation.z=-.3+Math.sin(t*9)*.08})}
   function hopC(c,n=1){if(!c)return;tween(420*n,k=>{c.inner.position.y=Math.abs(Math.sin(k*Math.PI*n))*.55;const s=1+Math.sin(k*Math.PI*n*2)*.06;c.inner.scale.set(s,2-s,s)},()=>{c.inner.position.y=0;c.inner.scale.set(1,1,1)})}
@@ -1123,7 +1182,7 @@ $('over').addEventListener('click',e=>{if(e.target===$('over')&&!$('overC').quer
 
 /* ---------- boot ---------- */
 function start(data){
-  if(location.hash==='#test')window.__A3=A3;
+  if(location.hash==='#test'){window.__A3=A3;window.__T={SP,art,REG}}
   load();ensureDay();window.__play0=Date.now();
   $('logoArt').innerHTML=ART.sprig();
   muteUI();renderHome();
