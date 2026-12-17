@@ -213,7 +213,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <radialGradient id="gSprig" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e2ab74"/><stop offset="1" stop-color="#8f5328"/></radialGradient>
   <radialGradient id="gFox" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb978"/><stop offset="1" stop-color="#dc5414"/></radialGradient>
-  <radialGradient id="gBun" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f0faff"/><stop offset="1" stop-color="#78c4f2"/></radialGradient><radialGradient id="gOtter" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b48259"/><stop offset="1" stop-color="#633d20"/></radialGradient>
+  <radialGradient id="gBun" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d4cc"/></radialGradient><radialGradient id="gOtter" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b48259"/><stop offset="1" stop-color="#633d20"/></radialGradient>
   <radialGradient id="gLoon" cx=".35" cy=".2" r=".9"><stop offset="0" stop-color="#4a5a6e"/><stop offset="1" stop-color="#121924"/></radialGradient>
   <radialGradient id="gLoonH" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#386160"/><stop offset="1" stop-color="#0f171d"/></radialGradient>
   <radialGradient id="gBear" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ea9656"/><stop offset="1" stop-color="#963f14"/></radialGradient>
@@ -260,14 +260,16 @@ maplit:()=>`${shadow}<g transform="translate(94 62) rotate(28) scale(1.05)"><pat
 <ellipse cx="46" cy="105" rx="10" ry="6" fill="#5a2a12" ${O}/><ellipse cx="74" cy="105" rx="10" ry="6" fill="#5a2a12" ${O}/>
 <ellipse cx="60" cy="72" rx="31" ry="30" fill="url(#gFox)" ${O}/>${shine(46,52)}
 <path d="M31 74Q46 66 60 82Q74 66 89 74Q82 100 60 101Q38 100 31 74Z" fill="#fff8ef"/><ellipse cx="60" cy="83" rx="4.5" ry="3.2" fill="#13233a"/>${eyes(47,73,64)}${cheeks(37,83,79)}${mouth(60,89)}`,
-puddle:()=>`${shadow}<g fill="#e8f7ff" ${O}><circle cx="94" cy="96" r="8"/><circle cx="101" cy="88" r="5.5"/><circle cx="99" cy="101" r="4.5"/></g>
-<g transform="rotate(-58 42 46)"><ellipse cx="42" cy="22" rx="9" ry="25" fill="url(#gBun)" ${O}/><ellipse cx="42" cy="18" rx="4.5" ry="16" fill="url(#gWater)"/></g>
-<g transform="rotate(58 78 46)"><ellipse cx="78" cy="22" rx="9" ry="25" fill="url(#gBun)" ${O}/><ellipse cx="78" cy="18" rx="4.5" ry="16" fill="url(#gWater)"/></g>
-<ellipse cx="45" cy="107" rx="11" ry="5.5" fill="#e8f7ff" ${O}/><ellipse cx="75" cy="107" rx="11" ry="5.5" fill="#e8f7ff" ${O}/>
+puddle:()=>`${shadow}<g fill="#fbfaf7" ${O}><circle cx="94" cy="96" r="9"/></g><circle cx="97" cy="99" r="3.5" fill="#3b2a24"/>
+<g transform="rotate(-14 46 40)"><ellipse cx="46" cy="22" rx="9" ry="25" fill="#3b2a24" ${O}/><ellipse cx="46" cy="20" rx="4.5" ry="16" fill="#6e4c3e"/></g>
+<g transform="rotate(14 74 40)"><ellipse cx="74" cy="22" rx="9" ry="25" fill="#3b2a24" ${O}/><ellipse cx="74" cy="20" rx="4.5" ry="16" fill="#6e4c3e"/></g>
+<ellipse cx="45" cy="107" rx="11" ry="5.5" fill="#fbfaf7" ${O}/><ellipse cx="75" cy="107" rx="11" ry="5.5" fill="#fbfaf7" ${O}/>
 <ellipse cx="60" cy="74" rx="31" ry="31" fill="url(#gBun)" ${O}/>${shine(46,54)}
-<path d="M60 40C64 46 66 49 66 53A6 6 0 0 1 54 53C54 49 56 46 60 40Z" fill="url(#gWater)" ${O}/><ellipse cx="58" cy="50" rx="1.5" ry="2.5" fill="#fff" opacity=".8"/>
-<ellipse cx="60" cy="88" rx="16" ry="12" fill="#fff"/><ellipse cx="60" cy="81" rx="3.6" ry="2.6" fill="#ff7a9a" ${O.replace('2.5','1.5')}/>
-<ellipse cx="49" cy="98" rx="6" ry="4.5" fill="#e8f7ff" ${O}/><ellipse cx="71" cy="98" rx="6" ry="4.5" fill="#e8f7ff" ${O}/>${eyes(47,73,70)}${cheeks(37,83,80)}${mouth(60,86)}`,
+<path d="M44 46Q60 40 76 46Q68 44 60 45Q52 44 44 46Z" fill="#3b2a24"/><ellipse cx="88" cy="90" rx="3.5" ry="6" transform="rotate(-25 88 90)" fill="#3b2a24"/>
+<ellipse cx="74" cy="70" rx="12" ry="11.5" fill="#3b2a24"/>
+<path d="M60 47C63.5 52 65 54.5 65 57.5A5 5 0 0 1 55 57.5C55 54.5 56.5 52 60 47Z" fill="url(#gWater)" ${O}/><ellipse cx="58.3" cy="55" rx="1.2" ry="2" fill="#fff" opacity=".8"/>
+<ellipse cx="60" cy="88" rx="16" ry="12" fill="#fff"/><ellipse cx="67.5" cy="83" rx="4" ry="3.6" fill="#3b2a24"/><ellipse cx="60" cy="81" rx="3.6" ry="2.6" fill="#ff9ab2" ${O.replace('2.5','1.5')}/>
+<ellipse cx="49" cy="98" rx="6" ry="4.5" fill="#fbfaf7" ${O}/><ellipse cx="71" cy="98" rx="6" ry="4.5" fill="#fbfaf7" ${O}/>${eyes(47,73,70)}${cheeks(37,83,80)}${mouth(60,86)}`,
 loonie:()=>`<ellipse cx="60" cy="106" rx="50" ry="9" fill="url(#gWater)" ${O}/><ellipse cx="60" cy="104" rx="34" ry="3.5" fill="#fff" opacity=".4"/>
 <path d="M16 86L4 74L22 78Z" fill="#1a222d" ${O}/><path d="M14 86C14 70 34 64 60 66C88 66 106 74 106 88C106 100 88 106 60 106C32 106 14 100 14 86Z" fill="url(#gLoon)" ${O}/>
 ${[[30,84],[40,79],[50,90],[70,81],[80,90],[92,84],[62,97],[38,96],[84,98],[26,93]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff"/>`).join('')}
@@ -309,7 +311,7 @@ polapup:()=>`${shadow}<path d="M42 46L46 22L54 38L60 12L66 38L74 22L78 46Z" fill
 const SP={
   sprig:{n:'Sprig',el:'leaf',mv:'Leaf Toss',about:'A moose calf with leafy antlers.'},
   maplit:{n:'Maplit',el:'leaf',mv:'Maple Swirl',about:'A fox with a maple leaf tail.'},
-  puddle:{n:'Puddle',el:'water',mv:'Splash Tail',about:'A water bunny who loves to splash.'},
+  puddle:{n:'Puddle',el:'water',mv:'Splash Tail',about:'A spotted bunny who loves to splash.'},
   loonie:{n:'Loonie',el:'water',mv:'Lake Wave',about:'A loon that sings across the lake.'},
   embear:{n:'Embear',el:'fire',mv:'Ember Hug',about:'A bear cub with a cozy flame.'},
   torchupine:{n:'Torchupine',el:'fire',mv:'Spark Quills',about:'A porcupine with glowing quills.'},
