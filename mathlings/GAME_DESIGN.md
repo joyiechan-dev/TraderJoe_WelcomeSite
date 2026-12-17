@@ -276,6 +276,28 @@ Puddle and Flurrbit are both bunnies, but they look different: Puddle is a white
 
 ---
 
+### 3D battle arena
+The battle arena is a real 3D scene (three.js r128 from cdnjs). If the library can't load or the device has no WebGL, the game falls back to the flat drawn arena automatically, and everything else works the same.
+
+| Part | How it works |
+|---|---|
+| Critters | All 10 are built in 3D from rounded toy-like shapes with a dark outline and soft cartoon shading. They breathe, blink, and their flames, leaves, ears and crystals move. |
+| Scenes | Each level has its own 3D place: maple tree and falling leaves, lake, pine forest with fireflies, storm with lightning and rain, snowy fence with snowfall, Northern Lights with stars, mountain peaks, foggy harbour with a turning lighthouse beam, and market stalls with string lights. |
+| Camera | Swoops in at the start of each battle. Dragging sideways turns the view a little; it drifts back when let go. |
+| Your attack | Your critter jumps forward and throws its element (spinning leaf, water ball, lightning bolt, fireball, ice crystal). Sparks burst on impact. |
+| Critical hit | The screen flashes white, three shots fly, the burst is bigger and the camera shakes. |
+| Combo | 3 or more right answers in a row show a "Combo ×3!" banner. It's only a visual; damage doesn't change. |
+| Wild attack | The wild critter jumps at your critter, which flashes and wobbles. |
+| Petting | Tap your critter: it hops, squeaks and hearts float up. Tap the wild critter: it wiggles. |
+| Napping | A fainted critter closes its eyes and tips over. A new teammate pops in. |
+| Damage numbers | Float above the critter that was hit. |
+| Invisible mode | The wild critter is see-through with a pale glow. |
+| Motion settings | When the device asks for reduced motion, idle animation, particles and camera swoops are switched off. |
+
+Other 3D touches:
+- The world map tilts like a board on a table and leans toward the pointer; open level buttons gently bob.
+- Critter cards flip over in 3D to show the signature move, description, math type and what it's super strong against.
+
 ## 10. Art direction and asset list
 
 ### Style
