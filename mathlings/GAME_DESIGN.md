@@ -167,7 +167,7 @@ Ten original critters, each based on a Canadian animal. Every critter needs the 
 |---|---|---|---|---|---|
 | Sprig | Leaf | Moose calf | Leaf Toss | Round tan-brown body, two big green leaves as antlers, cream muzzle | Starter choice; Levels 1–4, 6–9 |
 | Maplit | Leaf | Red fox | Maple Swirl | Orange body, white face, a big green maple leaf as its tail | Levels 1–5, 7–9 |
-| Puddle | Water | River otter | Splash Tail | Brown egg-shaped body, cream belly, whiskers, a blue water drop on its head | Starter choice; Levels 1–4, 6–9 |
+| Puddle | Water | Bunny | Splash Tail | Sky-blue and white round bunny, long ears that flop out sideways with blue insides, a water-drop mark on its forehead, a tail made of little water bubbles | Starter choice; Levels 1–4, 6–9 |
 | Loonie | Water | Common loon | Lake Wave | Dark body with white spots, striped white collar, red eyes, floats on a ripple | Levels 1–5, 7–9 |
 | Zapchuck | Spark | Groundhog | Bolt Burrow | Golden-brown body, buck teeth, a yellow lightning-bolt tail and a small bolt on its forehead | Joins you on Level 4; found on 4, 6–9 |
 | Voltcoon | Spark | Raccoon | Static Swipe | Grey body, black eye mask, ringed tail with yellow stripes | Levels 4–5, 7–9 |
@@ -176,7 +176,16 @@ Ten original critters, each based on a Canadian animal. Every critter needs the 
 | Flurrbit | Ice | Arctic hare | Snow Hop | White-blue body, long ears with icy blue insides, snowflake on its forehead | Joins you on Level 6; found on 5, 7–9 |
 | Polapup | Ice | Polar bear cub | Ice Pounce | White body, black nose, a crown of ice crystals | Levels 5, 7–9 |
 
-**Starter:** the child picks Sprig (Leaf, adding) or Puddle (Water, taking away). The first battle is always against the other one, at level 1, and always ends with it joining the team.
+**Starter:** the child picks Sprig (Leaf, adding) or Puddle (Water, taking away), then gives it a name. The first battle is always against the other one, at level 1, and always ends with it joining the team.
+
+**Naming:** kids can name any critter on their team.
+- The name is asked right after picking the starter, and offered ("Give it a name") when a new friend joins.
+- Any critter can be renamed from its card.
+- Up to 12 letters. Symbols such as < > & and quotes are removed. Names stay on the device and are never shared.
+- Choosing "Call it Puddle" keeps the species name.
+- Team names appear everywhere: battle messages, team list, switcher and cards. Cards also show the species name under a nickname. Wild critters always use the species name.
+
+Puddle and Flurrbit are both bunnies, but they look different: Puddle is a blue water bunny with floppy sideways ears, and Flurrbit is a white snow hare with tall upright ears.
 
 **Befriending:** after a win, a critter you don't have yet always joins, at one level below the wild critter. Exception: Spark, Fire and Ice critters only join once Level 4, 5 or 6 (respectively) is open. Before that they "wave goodbye".
 
@@ -254,6 +263,7 @@ Ten original critters, each based on a Canadian animal. Every critter needs the 
 | Screen | What's on it |
 |---|---|
 | **Choose your first buddy** | Two big cards: Sprig and Puddle, each with element badge, one-line description and math type |
+| **Name your buddy** | Big critter art, a name box filled with the species name (selected, ready to type over), "Save name" and "Call it Puddle" |
 | **Where do you want to start?** | Two choices: "Level 1" or "All levels" (opens all and turns on invisible mode) |
 | **Home / map** | Header: logo, today's quest bar (x/5), streak, Critter cards, Grown-ups, Sound. The illustrated map with 9 numbered level nodes on a dotted path (locked ones show a padlock). Level panel: "Level N", place name, what you learn, element badges, unlock progress bar, **Invisible mode** switch with flash speed, **Find a wild critter** button. Your team grid (art, name, element, level, XP bar). Element guide card |
 | **Battle** | Arena (16:11) with level background; wild critter top-right with info box (name, level, element, HP bar); your critter bottom-left facing right with info box (HP numbers). Panel: message line, hint box, problem (in a line, or stacked in a column like the worksheets), answer box, power bar, keypad (1–9, decimal point, 0, Del, Attack), flash speed, "See the numbers again", team switcher row, Run home |
@@ -337,7 +347,7 @@ Use the same style block at the start of every prompt so all art matches:
 |---|---|
 | Sprig | a round baby moose calf, tan-brown body, cream muzzle with two nostrils, two large bright green leaves growing as antlers, small brown hooves, happy smile |
 | Maplit | a round baby red fox, orange body, white cheeks and chin, pointy ears with dark insides, a big bright green maple leaf for a tail, cheerful |
-| Puddle | a round baby river otter, brown egg-shaped body, cream belly and muzzle, whiskers, small paws on its tummy, a shiny blue water droplet on top of its head |
+| Puddle | a round baby water bunny, soft sky-blue and white fur, two long ears with darker blue tips shaped like water drops, a fluffy round tail like a little splash of water, a shiny blue water droplet mark on its forehead, tiny paws held on its tummy, sweet happy smile, sitting |
 | Loonie | a round baby loon bird floating on a small blue ripple, dark charcoal body with white polka dots, white striped collar, dark green-black head, grey pointed beak, red eyes |
 | Zapchuck | a round baby groundhog, golden-brown body, cream belly, two buck teeth, a zig-zag yellow lightning bolt for a tail, a tiny lightning bolt mark on its forehead |
 | Voltcoon | a round baby raccoon, light grey body, black eye mask, white muzzle, pointed ears, a fluffy ringed tail with yellow electric stripes |
@@ -377,6 +387,7 @@ Saved in the browser on the device (no account). Developers rebuilding the game 
 | Field | Meaning |
 |---|---|
 | `starter` | Chosen first buddy |
+| `nick{}` | Names the child gave to team critters |
 | `team[]` | Each critter: species, level, XP |
 | `seen{}` | Critters met (for card silhouettes) |
 | `wins[9]` | Wins per level |
