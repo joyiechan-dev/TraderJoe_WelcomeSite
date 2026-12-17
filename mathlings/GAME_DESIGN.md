@@ -1,0 +1,419 @@
+# Mathlings: game design document
+
+**Version 1.0, December 2026.** This document describes the working prototype in `mathlings/index.html`. It is written so that an artist, a developer or an AI tool (such as Higgsfield) can rebuild the graphics and mechanics without guessing.
+
+---
+
+## 1. The game in one page
+
+**Mathlings** is a cute creature-battle game for kids aged 6–10 who are learning abacus and mental math. Kids travel across nine Canadian-themed levels with a team of critters. Every attack is a math problem: answer right and your critter attacks, answer fast and it lands a critical hit. Beaten critters become friends and join the team.
+
+**The key feature is invisible mode.** Numbers flash one at a time and vanish, so the child must picture the abacus beads in their head, the same skill as the "Invisible" (mental abacus) worksheets. The flash speed adjusts to each child automatically.
+
+| | |
+|---|---|
+| Players | Kids 6–10 learning abacus / mental arithmetic. A child in school grade 3 can already handle every level. |
+| Platform | Web page, tablet first, also phone and laptop. Works offline once loaded, with no account. |
+| Session | About 10 minutes a day: the daily quest is 5 battle wins (about 15–20 problems). |
+| Business model | None. No ads, no paywall, no in-game purchases, no chat. |
+| Tone | Bright, cute, encouraging. Mistakes never cost anything; losing a battle is "nap time". |
+
+### Design principles
+1. **Math is the attack.** Every action in battle is a problem. There is no way to win without doing math, and nothing in the game is bought.
+2. **Invisible first.** Mental abacus is the end goal, so invisible mode is available on every level and rewards double XP.
+3. **No pressure, but speed is rewarded.** There is no hard time limit. Fast answers give critical hits; slow ones just let the wild critter hit back.
+4. **Mistakes teach.** A wrong answer shows the right answer with a short strategy, and that problem comes back two turns later.
+5. **Short daily habit.** A daily quest and streak, with a gentle break reminder after 20 minutes.
+6. **Original world.** All critters, places and art are original. Do not copy characters, names or visual designs from existing franchises.
+
+---
+
+## 2. How a child plays (core loops)
+
+### Daily loop
+1. Open the game, see the map and today's quest (0/5 wins).
+2. Pick a level, set invisible mode on or off, tap **Find a wild critter**.
+3. Win battles, befriend critters, collect ghost cards, level up the team.
+4. After 5 wins: "Daily quest done!" and the day streak goes up.
+
+### Battle loop
+```
+Wild critter appears
+  -> child picks which teammate fights (elements matter)
+  -> problem appears (or flashes, in invisible mode)
+  -> child types the answer and taps Attack
+       right + fast  -> critical hit, wild critter can't hit back
+       right         -> normal hit, wild critter can't hit back
+       right + slow  -> normal hit, then the wild critter hits back
+       wrong         -> attack misses, hint shown, wild critter hits back
+  -> repeat until the wild critter's HP is 0 (win) or the whole team naps (lose)
+Win -> XP, possible new friend, possible ghost card, possible level unlock
+```
+
+---
+
+## 3. Curriculum: the nine levels
+
+Levels follow the abacus worksheets (2 Digit 3/4 Teams Invisible, 3×1, 2×2, 1-digit division, decimals). Always say **Level**, never "Grade".
+
+| Level | Place | What kids solve | Problem rules |
+|---|---|---|---|
+| 1 | Maple Meadow | Adding and taking away up to 10 | + : sum ≤ 10. − : start ≤ 10. |
+| 2 | Sparkle Lake | Up to 20 | + : sums 11–20 (crosses ten). − : 11–20 minus 2–10. |
+| 3 | Misty Rainforest | Two-digit + and − | First 3 wins: no carrying or borrowing. Then any 2-digit, answers 0–99. |
+| 4 | Thunder Bay | Columns of three 2-digit numbers mixing + and − ("3 Teams") | Each row 10–99. Running total never goes below 0. About 40% of rows are minus. |
+| 5 | Snowy Prairie | Times tables, then 3-digit × 1-digit | First 2 wins: ×2, ×5, ×10 and ×2–5. Then all tables to 10×10 and 101–999 × 2–9. |
+| 6 | Northern Lights | Division by a 1-digit number | First 2 wins: 2-digit ÷ 1-digit. Then 2÷1, 3÷1 and 4÷1 digits. Always divides evenly. Divisor 2–9. |
+| 7 | Rocky Peaks | 2-digit × 2-digit, 3÷1 and 4÷1, four-number columns ("4 Teams") | 12–99 × 12–99; 101–999 × 2–9. |
+| 8 | Foggy Harbour | Invisible abacus, always on | Same problems as Level 7, plus 2-digit + and −. Columns of 3 or 4 rows. |
+| 9 | Maple Market | Decimals | Amounts 1.00–99.99 with 2 decimal places, + and −, answer never below 0. About half end in 0 (like 96.30). |
+
+**Unlocking:** each level opens after **4 wins** on the level before. At the start, a child can instead choose **All levels**, which opens everything and turns invisible mode on.
+
+**Which problem appears** depends on two things: the level, and the element of the critter that is attacking (section 5). Example: on Level 7, a Fire critter gets 3×1 or 2×2 multiplication; an Ice critter gets 3÷1 or 4÷1 division.
+
+| Element | Levels 1–3 | Levels 4–7 | Level 8 | Level 9 |
+|---|---|---|---|---|
+| Leaf (+) | Level's adding | 2-digit adding | 2-digit adding, flashed as a column | Decimal adding |
+| Water (−) | Level's taking away | 2-digit taking away | 2-digit taking away, flashed as a column | Decimal taking away |
+| Spark (±) | 3-row columns | 3 rows (L4–6), 4 rows (L7) | 3 or 4 rows | 4 rows |
+| Fire (×) | — | L5: tables then 3×1. L6: 10×10 tables and 3×1. L7: 3×1 and 2×2 | 3×1 and 2×2 | 3×1 and 2×2 |
+| Ice (÷) | — | L6: 2÷1, then 2÷1/3÷1/4÷1. L7: 3÷1 and 4÷1 | 3÷1 and 4÷1 | 3÷1 and 4÷1 |
+
+### Adaptive practice
+- The game keeps a record for every fact (for example `7+5`, `6×8`): times seen, times right, average answer time.
+- To pick a problem it makes 8 candidates and chooses one at random, weighted towards weak facts:
+  - never seen: weight 1.2
+  - otherwise: `0.25 + 3 × (misses + 1) / (tries + 2)`, plus 0.6 if the average time is slower than the critical-hit time
+- A missed problem is put in a **retry queue** and comes back exactly two turns later.
+- The same problem never appears twice in a row.
+
+### Hints after a mistake
+Shown in a yellow box: "The answer is X." plus one strategy line.
+
+| Problem | Hint example |
+|---|---|
+| + crossing ten | Make a ten: 8 + 2 = 10, then 4 more makes 14. |
+| 2-digit + | Tens first: 30 + 40 = 70. Then ones: 5 + 8 = 13. 70 + 13 = 83. |
+| − small | Count up from 7 to 12. That's 5 steps, so 12 − 7 = 5. |
+| 2-digit − | Take away the tens: 64 − 20 = 44. Then the ones: 44 − 7 = 37. |
+| Column | One row at a time: 36 + 15 = 51, then 51 + 58 = 109. |
+| Tables | Skip count by 7, 3 times: 7, 14, 21. |
+| 3×1 | Break it apart: 900 × 4 = 3600, 50 × 4 = 200, 7 × 4 = 28. Add them up: 3828. |
+| 2×2 | Break it apart: 68 × 30 = 2040 and 68 × 6 = 408. Add them up: 2448. |
+| ÷ tables | Think times: 7 × ? = 56. 7 × 8 = 56, so the answer is 8. |
+| ÷ | Split 3934 into 3500 + 420 + 14. Divide each part by 7: 500 + 60 + 2 = 562. |
+| Decimals | Line up the decimal points and work like whole numbers: 96.30 + 2.60 = 98.90. |
+
+*Future option:* replace these with the exact abacus words the child's school uses ("advance to 50", "friend of 10").
+
+---
+
+## 4. Invisible mode (the heart of the game)
+
+| Rule | Value |
+|---|---|
+| Where | Switch on every level (remembered). Always on at Level 8. Turned on automatically by "All levels". |
+| Columns and +/− | Each number flashes on its own, then the screen says **Total =**. A minus row shows as "−24". |
+| × and ÷ | The whole problem ("957 × 4") flashes once, then the screen says **Answer =**. |
+| Flash time | Starts at **1.00 s per number**. Decimals stay 1.4× longer; a whole × or ÷ problem stays 2.2× longer. Gap between numbers: the shorter of 0.22 s and a third of the flash time. |
+| Speeding up | After **3 right answers in a row**, flash time × 0.88 (12% faster). Fastest: 0.25 s. |
+| Slowing down | After a **miss**, flash time × 1.15 (15% slower). Slowest: 2.5 s. |
+| See again | "See the numbers again" replays the flash. That answer can't be a critical hit and doesn't count towards speeding up. |
+| Read aloud | Grown-ups can switch flashing to the device voice: "54", "52", "minus 24", "957 times 4", "84 divided by 4". |
+| Mind abacus | A faint empty abacus (5 rods) sits behind each flashed number as a cue to picture the beads. |
+| Timer | The critical-hit timer starts only after the last number has flashed. |
+| Rewards | **Double XP**. Beating a critter in an invisible battle earns its **ghost card**. The wild critter looks ghostly (see-through with a soft glow). |
+| Display | "Flash speed: 0.88 s per number" under the problem during battle. |
+
+---
+
+## 5. Elements
+
+Each element is a kind of math. The attacking critter's element decides the problem type.
+
+| Element | Symbol | Math | Colour |
+|---|---|---|---|
+| Leaf | + | Adding | `#1E8A3C` |
+| Water | − | Taking away | `#2F6FE0` |
+| Spark | ± | Mixed + and − columns | `#B26A00` |
+| Fire | × | Multiplying | `#E8590C` |
+| Ice | ÷ | Dividing | `#0E8FC0` |
+
+### Strength chart (attacker → defender)
+
+| Attacker \ Defender | Leaf | Water | Spark | Fire | Ice |
+|---|---|---|---|---|---|
+| Leaf | 0.5 | **2** | 1 | 1 | 1 |
+| Water | **2** | 0.5 | 1 | 1 | 1 |
+| Spark | 1.5 | 1.5 | 0.5 | 1.5 | 1.5 |
+| Fire | 1 | 1 | 1 | 0.5 | **2** |
+| Ice | 1 | 1 | 1 | **2** | 0.5 |
+
+Kid-friendly rules shown in the game:
+- **Opposites are super strong:** Leaf and Water beat each other; Fire and Ice beat each other.
+- **Spark** is strong against every other element.
+- **The same element** is only half as strong.
+
+In battle, teammates that are super strong against the current wild critter get a dashed outline.
+
+---
+
+## 6. Critters
+
+Ten original critters, each based on a Canadian animal. Every critter needs the art states listed in section 10.
+
+| Critter | Element | Animal | Signature move | Look | Where found |
+|---|---|---|---|---|---|
+| Sprig | Leaf | Moose calf | Leaf Toss | Round tan-brown body, two big green leaves as antlers, cream muzzle | Starter choice; Levels 1–4, 6–9 |
+| Maplit | Leaf | Red fox | Maple Swirl | Orange body, white face, a big green maple leaf as its tail | Levels 1–5, 7–9 |
+| Puddle | Water | River otter | Splash Tail | Brown egg-shaped body, cream belly, whiskers, a blue water drop on its head | Starter choice; Levels 1–4, 6–9 |
+| Loonie | Water | Common loon | Lake Wave | Dark body with white spots, striped white collar, red eyes, floats on a ripple | Levels 1–5, 7–9 |
+| Zapchuck | Spark | Groundhog | Bolt Burrow | Golden-brown body, buck teeth, a yellow lightning-bolt tail and a small bolt on its forehead | Joins you on Level 4; found on 4, 6–9 |
+| Voltcoon | Spark | Raccoon | Static Swipe | Grey body, black eye mask, ringed tail with yellow stripes | Levels 4–5, 7–9 |
+| Embear | Fire | Bear cub | Ember Hug | Orange-brown bear with a flame tuft on its head | Joins you on Level 5; found on 6–9 |
+| Torchupine | Fire | Porcupine | Spark Quills | Brown round body with a crown of orange and yellow flame quills | Levels 6–9 |
+| Flurrbit | Ice | Arctic hare | Snow Hop | White-blue body, long ears with icy blue insides, snowflake on its forehead | Joins you on Level 6; found on 5, 7–9 |
+| Polapup | Ice | Polar bear cub | Ice Pounce | White body, black nose, a crown of ice crystals | Levels 5, 7–9 |
+
+**Starter:** the child picks Sprig (Leaf, adding) or Puddle (Water, taking away). The first battle is always against the other one, at level 1, and always ends with it joining the team.
+
+**Befriending:** after a win, a critter you don't have yet always joins, at one level below the wild critter. Exception: Spark, Fire and Ice critters only join once Level 4, 5 or 6 (respectively) is open. Before that they "wave goodbye".
+
+**Gift critters:** the first battle on Level 4 gives Zapchuck, on Level 5 Embear, on Level 6 Flurrbit, at the team's average level. The gift critter fights first in that battle, so the child tries the new kind of math straight away.
+
+**Ideas for expansion:**
+- Evolutions at critter level 10 and 25 (for example Sprig → Antlerleaf → Great Maplemoose)
+- A boss critter per level
+- Shiny ghost variants as animated cards
+
+---
+
+## 7. Battle rules and formulas
+
+| Thing | Formula / value |
+|---|---|
+| Your critter's HP | `40 + 8 × level`. Full again after every battle. |
+| Wild critter's HP | `30 + 8 × level` |
+| Wild critter's level | Your strongest critter's level + random −2 to +1, at least 1, at most the place's maximum (L1: 3, L2: 7, L3: 11, L4: 13, L5: 15, L6: 18, L7: 22, L8: 26, L9: 28) |
+| Your damage | `round((8 + 2 × level) × strength × crit)`, at least 1. Strength from section 5; crit = 1.5 |
+| Wild damage | `round(7 + 1.6 × wild level)` |
+| Critical hit | Right answer within the problem's crit time (table below) |
+| Power bar | Shows 2.5 × crit time. The gold part is the crit zone (first 40%) |
+| Slow answer | Right, but after the whole power bar has run out: your hit lands, then the wild critter hits back |
+| Wrong answer | Your attack misses, the hint appears, the wild critter hits back |
+| Switching | Tap any awake teammate at any time. It's free, and a new problem appears for its element |
+| Fainting | At 0 HP a critter naps. The next awake teammate jumps in automatically |
+| Losing | Everyone napping. "Nap time!" screen. All XP earned is kept |
+| Running | "Run home" returns to the map with no penalty |
+
+### Critical-hit times
+
+| Problem | Crit time |
+|---|---|
+| + up to 10 / − up to 10 | 4.0 s / 4.5 s |
+| + up to 20 / − up to 20 | 6.0 s / 6.5 s |
+| 2-digit ± without carrying | 9 s |
+| 2-digit + / − with carrying | 13 s / 14 s |
+| Tables ×2, ×5, ×10 / other tables | 5 s / 6 s |
+| 3-digit × 1-digit | 10 s |
+| 2-digit × 2-digit | 25 s |
+| 2÷1 / 3÷1 / 4÷1 | 7 s / 12 s / 18 s |
+| 3-row column / 4-row column | 10 s / 14 s |
+| Decimals | 10 s |
+
+### XP and levels
+
+| Event | XP (invisible battles ×2) |
+|---|---|
+| Right answer | 6 |
+| Critical hit | 9 |
+| Winning (critter that finished the battle) | 20 |
+| Winning (other awake teammates) | 6 |
+
+- **XP needed for the next level:** `20 + 10 × current level`.
+- There is no level cap.
+
+---
+
+## 8. Progress and rewards
+
+| Reward | Rule |
+|---|---|
+| Daily quest | Win 5 battles today |
+| Day streak | +1 when the quest is completed on the day after the last completed quest. It resets if a day is missed |
+| Level unlock | 4 wins on the current level |
+| Critter cards | 10 cards. Silhouette until met; name shown once seen; full card when befriended |
+| Ghost cards | One per critter, earned by beating it in an invisible battle |
+| Break reminder | On the win screen after 20 minutes of play: "Great time for a stretch and a snack!" |
+
+---
+
+## 9. Screens
+
+| Screen | What's on it |
+|---|---|
+| **Choose your first buddy** | Two big cards: Sprig and Puddle, each with element badge, one-line description and math type |
+| **Where do you want to start?** | Two choices: "Level 1" or "All levels" (opens all and turns on invisible mode) |
+| **Home / map** | Header: logo, today's quest bar (x/5), streak, Critter cards, Grown-ups, Sound. The illustrated map with 9 numbered level nodes on a dotted path (locked ones show a padlock). Level panel: "Level N", place name, what you learn, element badges, unlock progress bar, **Invisible mode** switch with flash speed, **Find a wild critter** button. Your team grid (art, name, element, level, XP bar). Element guide card |
+| **Battle** | Arena (16:11) with level background; wild critter top-right with info box (name, level, element, HP bar); your critter bottom-left facing right with info box (HP numbers). Panel: message line, hint box, problem (in a line, or stacked in a column like the worksheets), answer box, power bar, keypad (1–9, decimal point, 0, Del, Attack), flash speed, "See the numbers again", team switcher row, Run home |
+| **Win / new friend** | Big critter art, "You won!" or "X wants to be friends!", list of news (level ups, unlocks, ghost cards, quest done), Battle again / Back to map |
+| **Nap time** | Sleeping critter, kind message, Try again / Back to map |
+| **Critter cards** | Grid of 10 cards with art or silhouette, name, element, level, ghost card tag |
+| **Grown-ups** | Problems answered and % right; battles and wins; the 10 most-missed facts; flash speed with Flash slower / Flash faster; flash on screen vs read aloud; open all levels; erase progress (tap twice) |
+
+**Layout:** every screen must work from a 390 px phone to a wide laptop. Battle uses two columns on wide screens (arena left, panel right) and stacks on narrow ones. Touch targets are at least 44 px; keypad keys at least 56 px.
+
+---
+
+## 10. Art direction and asset list
+
+### Style
+- **Look:** cute, chunky, rounded, sticker-like. Thick dark outline (`#13233A`, about 2.5% of the sprite width), soft radial shading lit from the top-left, a white shine highlight, pink blush cheeks, big glossy eyes with a white sparkle. Simple shapes; readable at 48 px.
+- **Palette:** sky blue background `#5EC8FF`, sun yellow `#FFD23F`, coral action colour `#FF4F6D`, ink `#13233A`, white cards; element colours from section 5. Night version: deep navy `#0C1A33`.
+- **Type:** Fredoka (titles, numbers), Nunito (body).
+- **Originality:** all designs must be original. In prompts, describe the animal and features; never name existing games or characters.
+
+### Critter sprites (10 critters)
+
+| State | Notes |
+|---|---|
+| Front idle | Main pose, facing the viewer at a slight angle. Used everywhere; mirrored for your own side in battle |
+| Attack | Leaning forward with an element effect (leaves, splash, spark, flame, snowflakes) |
+| Hurt | Squinting, small recoil |
+| Sleep (napping) | Eyes closed as happy arcs, "z" optional |
+| Happy / befriended | Hopping with sparkles |
+| Ghost variant | Same pose, see-through, pale outline glow (for ghost cards and invisible battles) |
+
+**Format:** transparent PNG or WebP, 1024 × 1024, critter centred, feet at about 92% height with a soft oval shadow, same scale for all critters.
+
+### Backgrounds (9 battle arenas, 16:11, about 1600 × 1100)
+
+| Level | Arena scene |
+|---|---|
+| 1 Maple Meadow | Sunny meadow, a red maple tree, rolling green hills |
+| 2 Sparkle Lake | Blue lake with sparkles, sandy shore, distant blue mountains |
+| 3 Misty Rainforest | Tall dark-green conifers, mist, mossy ground |
+| 4 Thunder Bay | Stormy purple-blue sky, grey clouds with a lightning bolt, green shore |
+| 5 Snowy Prairie | Flat snowy plain, wooden fence, light snowfall, pale sky |
+| 6 Northern Lights | Night sky with green and pink aurora, stars, snowy ground |
+| 7 Rocky Peaks | Grey mountains with snow caps, rocky ground |
+| 8 Foggy Harbour | Red-and-white lighthouse, fog bands, grey-blue harbour water |
+| 9 Maple Market | Warm sunset, market stalls with striped red, blue and green awnings, wooden boardwalk |
+
+Each arena needs two flat ground spots for critters: upper right (wild critter) and lower left (your critter).
+
+### Other art
+
+| Asset | Notes |
+|---|---|
+| World map | Wide illustrated map (about 2000 × 1120) travelling left to right then back across the top: meadow → lake → rainforest → storm → snowy prairie → aurora night (top right) → mountain peaks → harbour with lighthouse → market. Dotted path linking 9 spots; nodes are added by the game |
+| Logo | "Mathlings" wordmark with Sprig peeking over it |
+| Element icons | 5 round badges: leaf (+), water drop (−), lightning (±), flame (×), snowflake (÷) |
+| Mind abacus | Simple outline abacus, 5 rods, one top bead and four bottom beads per rod, for showing faintly behind flashed numbers |
+| UI | Padlock, star, streak flame, quest bar, card frame, ghost card frame |
+| Effects | Hit spark, critical-hit burst, element attack effects (5), level-up sparkles, befriend hearts, confetti |
+
+### Animations
+
+| Animation | Timing |
+|---|---|
+| Idle | Gentle bob, 2 s loop |
+| Attack lunge | Toward the target and back, 0.45 s |
+| Hit | Shake and flash, 0.45 s |
+| Faint | Fade to 35% and sink slightly, 0.4 s |
+| Appear | Pop in from small, 0.45 s |
+| Win | Hop twice |
+| Damage numbers | "−12" or "Critical! −18" pop over the target |
+
+All motion must switch off when the device asks for reduced motion.
+
+### Ready-to-use image prompts
+Use the same style block at the start of every prompt so all art matches:
+
+> **Style block:** cute chunky original creature mascot, round sticker style, thick dark navy outline, soft top-left lighting, white shine highlight, big glossy eyes with sparkle, pink blush cheeks, simple shapes, kid-friendly, clean vector look, centred on a transparent background, soft oval shadow under the feet, full body, no text
+
+| Asset | Prompt (after the style block) |
+|---|---|
+| Sprig | a round baby moose calf, tan-brown body, cream muzzle with two nostrils, two large bright green leaves growing as antlers, small brown hooves, happy smile |
+| Maplit | a round baby red fox, orange body, white cheeks and chin, pointy ears with dark insides, a big bright green maple leaf for a tail, cheerful |
+| Puddle | a round baby river otter, brown egg-shaped body, cream belly and muzzle, whiskers, small paws on its tummy, a shiny blue water droplet on top of its head |
+| Loonie | a round baby loon bird floating on a small blue ripple, dark charcoal body with white polka dots, white striped collar, dark green-black head, grey pointed beak, red eyes |
+| Zapchuck | a round baby groundhog, golden-brown body, cream belly, two buck teeth, a zig-zag yellow lightning bolt for a tail, a tiny lightning bolt mark on its forehead |
+| Voltcoon | a round baby raccoon, light grey body, black eye mask, white muzzle, pointed ears, a fluffy ringed tail with yellow electric stripes |
+| Embear | a round orange-brown bear cub, cream muzzle, round ears, a warm orange and yellow flame tuft on its head, cosy and friendly |
+| Torchupine | a round baby porcupine, brown body, light tan face, a crown of quills shaped like orange and yellow flames |
+| Flurrbit | a round baby arctic hare, white body with icy blue shading, very long ears with pale blue insides, a blue snowflake mark on its forehead, buck tooth |
+| Polapup | a round polar bear cub, white body with icy blue shading, black nose, round ears, a crown of pale blue ice crystals |
+| Ghost variant | same character, semi-transparent with a pale glowing outline, floating slightly, magical and friendly, not scary |
+| Arena (example) | *(no style block)* cute flat cartoon game battle background, Level 4 Thunder Bay: stormy purple-blue sky, rounded grey clouds with a yellow lightning bolt, rolling green shore, two flat clear ground areas (upper right and lower left) for characters, thick dark outlines, no characters, no text, 16:11 |
+| World map | *(no style block)* cute illustrated game world map, flat cartoon style with thick dark outlines, a dotted path winding through: sunny meadow with red maple tree, blue lake, dark green rainforest, storm cloud with lightning, snowy prairie with fence, night sky with green and pink northern lights in the top right corner, snowy mountain peaks, foggy harbour with red-and-white lighthouse, market stalls with striped awnings, no text, 16:9 |
+
+**Tips for consistency:**
+- Generate Sprig first and use it as the reference image for every other critter.
+- Keep the same seed and size, and ask for the same outline thickness each time.
+
+---
+
+## 11. Sound
+
+| Moment | Sound |
+|---|---|
+| Key tap, bead click | Short soft click |
+| Hit / critical hit | Bright two-note "pop", higher for crit |
+| Got hit / wrong | Gentle low "bonk" (never harsh) |
+| Win | Five-note rising chime |
+| Level up, new friend | Sparkly jingle |
+| Music (optional) | Light, looping, one calm track per region type; off by default during invisible flashes so the child can concentrate |
+
+There is one Sound on/off switch in the header.
+
+---
+
+## 12. What the game saves
+
+Saved in the browser on the device (no account). Developers rebuilding the game should keep these fields:
+
+| Field | Meaning |
+|---|---|
+| `starter` | Chosen first buddy |
+| `team[]` | Each critter: species, level, XP |
+| `seen{}` | Critters met (for card silhouettes) |
+| `wins[9]` | Wins per level |
+| `unlocked` | How many levels are open |
+| `inv` | Invisible mode on/off |
+| `fms` | Flash time per number, in ms (default 1000) |
+| `listen` | Read aloud instead of flashing |
+| `ghosts{}` | Ghost cards earned |
+| `facts{}` | Per fact: tries, right, average time |
+| `day`, `streak`, `last` | Daily quest and streak |
+| `battles`, `sel`, `muted` | Total battles, selected level, sound |
+
+---
+
+## 13. Roadmap
+
+| Priority | Feature |
+|---|---|
+| Next | **Flash sprint:** 10–20 invisible columns in a row with a goal speed, like abacus competitions |
+| Next | **More rows:** invisible columns of 5–10 numbers for advanced players |
+| Next | **Sheet challenge:** a timed run of 40 or 50 problems matching a real worksheet, with the time to beat |
+| Soon | Hints written in the school's abacus words, with an animated abacus showing the bead moves (link to Bead buddies) |
+| Soon | Boss critter on each level; evolutions at critter level 10 and 25 |
+| Soon | Eggs that hatch after 3 days of practice |
+| Later | Division by 2-digit numbers, multiplication 3×2, decimal × and ÷ (if they appear on later sheets) |
+| Later | Sync between devices and a parent report emailed weekly (needs accounts) |
+
+---
+
+## 14. Hand-off notes for Higgsfield (or any other tool)
+
+1. **Generate art in this order:**
+   - Sprig, which sets the style
+   - the other 9 critters, using Sprig as the reference
+   - the ghost variants
+   - the 9 arenas
+   - the map, logo and icons
+2. **Swapping art into the prototype:** each critter is drawn by one function in `ART` in `mathlings/index.html`. Replace a function's output with an `<image href="sprig.png" width="120" height="120"/>` (or an `<img>`) and keep the same 120 × 120 box. Arenas replace the `drawArena()` output; the map replaces `mapArt()`.
+3. **Keep the mechanics in section 3–8 exactly.** They are tuned so that a battle takes 3–5 problems and a daily quest about 10 minutes.
+4. **Test on a tablet:** check that flashed numbers are big and clear, that the keypad is comfortable, and that read-aloud mode speaks clearly.
