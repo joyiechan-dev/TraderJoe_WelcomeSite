@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathlings</title>
+<meta name="claude:search" content="A cute monster-battle math game for kids aged 6 to 10. Kids pick a buddy critter, travel a map of Canadian places, and battle wild critters by solving quick math problems: Leaf critters attack with addition, Water with subtraction, Fire with multiplication and Ice with division. Fast answers land critical hits, opposite elements are super strong, and won battles befriend new critters for a card collection. Bright, Pokémon-style creature-collecting RPG with a sky-blue look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#5ec8ff,#0c1a33);--ink:light-dark(#13233a,#eaf4ff);--soft:light-dark(#3d5470,#a9bfd8);
+--card:light-dark(#ffffff,#172b4d);--line:light-dark(#13233a,#03070f);--well:light-dark(#eaf6ff,#0f2240);
+--hot:#ff4f6d;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;font-weight:700;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer;border:3px solid var(--line);border-radius:16px;background:var(--card);min-height:48px;padding:6px 16px;font-weight:800;box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+button:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+button[disabled]{opacity:.45;cursor:default}
+.go{background:var(--hot);color:#fff}
+.card{background:var(--card);border:3px solid var(--line);border-radius:24px;box-shadow:0 6px 0 var(--line);padding:18px}
+.el{display:inline-flex;align-items:center;gap:4px;background:var(--c);color:#fff;border-radius:999px;padding:1px 10px 1px 4px;font:600 14px/1.5 Fredoka,sans-serif;white-space:nowrap}
+.el b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--c);font-size:15px;line-height:1}
+/* header */
+header{padding-top:14px;padding-bottom:10px}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;flex:1 1 220px}
+.logo svg{width:56px;height:56px;flex:none}
+h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:4px 12px;display:flex;gap:8px;align-items:center;min-height:48px}
+.pill b{font:700 22px/1 Fredoka,sans-serif}
+.pill small{font-size:13px;color:var(--soft);line-height:1.1}
+.qbar{width:70px;height:12px;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:var(--well)}
+.qbar i{display:block;height:100%;background:var(--sun)}
+/* map */
+.home{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding-bottom:30px}
+@media(min-width:900px){.home{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}}
+.map{position:relative;aspect-ratio:1000/560;border:3px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 6px 0 var(--line)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);width:clamp(44px,7vw,64px);height:clamp(44px,7vw,64px);border-radius:50%;padding:0;display:grid;place-items:center;font:700 clamp(15px,2.2vw,20px)/1 Fredoka,sans-serif;background:var(--sun);color:#13233a}
+.node[aria-pressed=true]{background:var(--hot);color:#fff;outline:4px solid #fff;outline-offset:2px}
+.node.lock{background:#c9d6e2}
+.node svg{width:55%;height:55%}
+.tag{position:absolute;transform:translate(-50%,0);background:rgb(255 255 255/.9);color:#13233a;border-radius:10px;padding:1px 8px;font:600 14px Fredoka,sans-serif;white-space:nowrap;pointer-events:none}
+@media(max-width:620px){.tag{display:none}}
+.region h2{font-size:clamp(30px,4vw,40px)}
+.region p{margin:6px 0 12px;color:var(--soft)}
+.prog{height:16px;border:3px solid var(--line);border-radius:10px;background:var(--well);overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;background:var(--hot)}
+.region .go{width:100%;font-size:22px;min-height:60px;margin-top:12px}
+.els{display:flex;gap:6px;flex-wrap:wrap}
+.teamh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 10px}
+.teamh h2{font-size:26px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mate{background:var(--well);border:3px solid var(--line);border-radius:18px;padding:8px;display:grid;justify-items:center;gap:2px;text-align:center}
+.mate svg{width:78px;height:78px}
+.mate .nm{font:600 18px Fredoka,sans-serif}
+.xp{width:100%;height:8px;border-radius:4px;background:var(--card);border:2px solid var(--line);overflow:hidden}
+.xp i{display:block;height:100%;background:var(--sun)}
+.guide{margin-top:18px}
+.guide h3{font-size:22px;margin-bottom:6px}
+.rule{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+/* battle */
+.bwrap{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);padding-top:6px;padding-bottom:30px}
+@media(min-width:900px){.bwrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.arena{position:relative;aspect-ratio:16/11;border:3px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 6px 0 var(--line);max-height:62vh;width:100%}
+.arena>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.spot{position:absolute}
+#wildS{right:5%;top:12%;width:33%}
+#mineS{left:5%;bottom:2%;width:38%}
+#mineS svg{transform:scaleX(-1)}
+.spot svg{width:100%;height:auto;display:block}
+.info{position:absolute;background:var(--card);border:3px solid var(--line);border-radius:14px;padding:5px 10px 7px;width:min(46%,250px);font-size:14px}
+.info .nm{font:600 clamp(15px,2.4vw,19px)/1.1 Fredoka,sans-serif;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#winfo{left:3%;top:5%}#minfo{right:3%;bottom:5%}
+.hp{height:12px;border:2px solid var(--line);border-radius:6px;background:var(--well);overflow:hidden;margin-top:4px}
+.hp i{display:block;height:100%;background:#38c96e;transition:width .4s}
+.hp i.mid{background:#ffb020}.hp i.low{background:var(--hot)}
+.panel{display:grid;gap:12px}
+#msg{min-height:52px;font-size:17px}
+#tip{background:#fff4c2;color:#3b2a00;border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-size:16px}
+.prob{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font:700 clamp(42px,8vw,64px)/1 Fredoka,sans-serif}
+.prob output{min-width:2.4ch;text-align:center;border:3px solid var(--line);border-radius:16px;background:var(--well);padding:2px 10px}
+.pow{position:relative;height:16px;border:3px solid var(--line);border-radius:10px;background:var(--well);overflow:hidden}
+.pow i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--sun)}
+.pow i.slow{background:#8fb3d4}
+.pow em{position:absolute;top:0;bottom:0;left:60%;width:3px;background:var(--line)}
+.powl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:-6px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.keys button{font:700 28px/1 Fredoka,sans-serif;min-height:56px}
+.keys .go{font-size:24px}
+.swap{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.swap button{flex:none;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;font-size:15px;text-align:left;line-height:1.15}
+.swap button svg{width:42px;height:42px}
+.swap button[aria-pressed=true]{background:var(--sun);color:#13233a}
+.swap button.strong{outline:3px dashed var(--hot);outline-offset:2px}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@keyframes lungeR{40%{transform:translate(18%,-10%)}}
+@keyframes lungeL{40%{transform:translate(-18%,10%)}}
+@keyframes hit{20%,60%{transform:translateX(-6%);opacity:.4}40%,80%{transform:translateX(6%);opacity:1}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}}
+@keyframes hop{50%{transform:translateY(-10%)}}
+.lungeR{animation:lungeR .45s}.lungeL{animation:lungeL .45s}.hit{animation:hit .45s}.popin{animation:pop .45s}.hop{animation:hop .5s 2}
+.ko{opacity:.35;transform:translateY(8%);transition:all .4s}
+.crit .shut{display:none}.crit.sleep .eyes{display:none}.crit.sleep .shut{display:inline}
+.boom{position:absolute;font:700 clamp(22px,4vw,34px)/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:2px #13233a;paint-order:stroke;pointer-events:none;animation:pop .4s}
+/* overlays */
+.over{position:fixed;inset:0;background:rgb(5 12 30/.55);display:grid;place-items:center;padding:16px;z-index:9;overflow:auto}
+.over>.card{max-width:560px;width:100%;display:grid;gap:12px;justify-items:center;text-align:center}
+.over h2{font-size:clamp(32px,6vw,44px)}
+.over .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.picks button{display:grid;justify-items:center;gap:4px;padding:12px;border-radius:20px;font-size:15px;line-height:1.3}
+.picks button svg{width:min(130px,100%);height:auto}
+.picks .nm{font:700 24px Fredoka,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;width:100%;text-align:center}
+.cards div{background:var(--well);border:3px solid var(--line);border-radius:18px;padding:8px;display:grid;justify-items:center;gap:2px;font-size:14px}
+.cards svg{width:90px;height:90px}
+.cards .no svg{filter:brightness(0);opacity:.22}
+.news{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%}
+.news li{background:var(--well);border:3px solid var(--line);border-radius:14px;padding:8px 12px;display:flex;gap:10px;align-items:center;text-align:left}
+.news svg{width:56px;height:56px;flex:none}
+.stats{width:100%;text-align:left;display:grid;gap:8px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{background:var(--well);border:2px solid var(--line);border-radius:10px;padding:2px 8px;font-size:15px}
+@media(max-width:600px){.pills button{font-size:15px;padding:4px 10px;min-height:44px}.pill{min-height:44px;padding:2px 10px}.logo svg{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 120 120" aria-hidden="true" id="logoArt"></svg><h1>Mathlings</h1></div>
+  <div class="pills">
+    <div class="pill" title="Win 5 battles a day"><div><small>Today's quest</small><div class="qbar"><i id="qfill" style="width:0"></i></div></div><b id="qtxt">0/5</b></div>
+    <div class="pill" title="Days in a row with the quest done"><b id="streak">0</b><small>day<br>streak</small></div>
+    <button id="cardsB">Critter cards</button>
+    <button id="grownB">Grown-ups</button>
+    <button id="muteB" aria-pressed="false" aria-label="Sound on">Sound on</button>
+  </div>
+</div></header>
+
+<main id="home" class="band"><div class="wrap home">
+  <section>
+    <div class="map" id="map"></div>
+    <div class="teamh"><h2>Your team</h2><span id="teamNote" style="color:var(--soft)"></span></div>
+    <div class="team" id="team"></div>
+  </section>
+  <section>
+    <div class="card region" id="region"></div>
+    <div class="card guide">
+      <h3>Each element has a math power</h3>
+      <div class="rule"><span class="el" style="--c:#1e8a3c"><b>+</b>Leaf</span> adds</div>
+      <div class="rule"><span class="el" style="--c:#2f6fe0"><b>−</b>Water</span> takes away</div>
+      <div class="rule"><span class="el" style="--c:#e8590c"><b>×</b>Fire</span> multiplies</div>
+      <div class="rule"><span class="el" style="--c:#0e8fc0"><b>÷</b>Ice</span> divides</div>
+      <h3 style="margin-top:12px">Opposites are super strong</h3>
+      <div class="rule"><span class="el" style="--c:#1e8a3c"><b>+</b>Leaf</span> and <span class="el" style="--c:#2f6fe0"><b>−</b>Water</span> beat each other.</div>
+      <div class="rule"><span class="el" style="--c:#e8590c"><b>×</b>Fire</span> and <span class="el" style="--c:#0e8fc0"><b>÷</b>Ice</span> beat each other.</div>
+      <p style="margin:8px 0 0;color:var(--soft)">The same element is only half as strong. Answer fast for a critical hit!</p>
+    </div>
+  </section>
+</div></main>
+
+<main id="battle" class="band" hidden><div class="wrap bwrap">
+  <section class="arena" id="arena">
+    <svg class="bg" id="bg" viewBox="0 0 400 275" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="spot" id="wildS"></div>
+    <div class="spot" id="mineS"></div>
+    <div class="info" id="winfo"></div>
+    <div class="info" id="minfo"></div>
+  </section>
+  <section class="card panel">
+    <div id="msg" aria-live="polite"></div>
+    <div id="tip" hidden></div>
+    <div class="prob"><span id="pq">1 + 1 =</span><output id="pa" aria-live="polite">?</output></div>
+    <div><div class="pow"><i id="pow"></i><em></em></div></div>
+    <div class="powl"><span>Critical hit zone</span><span>Take your time</span></div>
+    <div class="keys" id="keys"></div>
+    <div class="swap" id="swap" aria-label="Switch critter"></div>
+    <div class="brow"><span style="color:var(--soft);font-size:15px">Tap a teammate to switch. Dashed ones are super strong here.</span><button id="runB">Run home</button></div>
+  </section>
+</div></main>
+
+<div class="over" id="over" hidden><div class="card" id="overC" role="dialog" aria-modal="true"></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="gSprig" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e2ab74"/><stop offset="1" stop-color="#8f5328"/></radialGradient>
+  <radialGradient id="gFox" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb978"/><stop offset="1" stop-color="#dc5414"/></radialGradient>
+  <radialGradient id="gOtter" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b48259"/><stop offset="1" stop-color="#633d20"/></radialGradient>
+  <radialGradient id="gLoon" cx=".35" cy=".2" r=".9"><stop offset="0" stop-color="#4a5a6e"/><stop offset="1" stop-color="#121924"/></radialGradient>
+  <radialGradient id="gLoonH" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#386160"/><stop offset="1" stop-color="#0f171d"/></radialGradient>
+  <radialGradient id="gBear" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ea9656"/><stop offset="1" stop-color="#963f14"/></radialGradient>
+  <radialGradient id="gPorc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9c7a60"/><stop offset="1" stop-color="#4f3626"/></radialGradient>
+  <radialGradient id="gSnow" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b6ddef"/></radialGradient>
+  <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ce68a"/><stop offset="1" stop-color="#25913d"/></linearGradient>
+  <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad6ff"/><stop offset="1" stop-color="#2a72dc"/></linearGradient>
+  <linearGradient id="gFire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf4a"/><stop offset="1" stop-color="#ff4a1c"/></linearGradient>
+  <linearGradient id="gIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f9ff"/><stop offset="1" stop-color="#3cb8ee"/></linearGradient>
+</defs></svg>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[rand(0,a.length-1)];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>ymd(new Date());
+const dayOff=n=>{const d=new Date();return ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))};
+const KEY='mathlings-v1',QUEST=5,TO_UNLOCK=4;
+
+/* ---------- critter art ---------- */
+const O='stroke="#13233a" stroke-width="2.5" stroke-linejoin="round"';
+const shadow='<ellipse cx="60" cy="113" rx="32" ry="5" fill="#000" opacity=".18"/>';
+const eye=(x,y,c)=>`<ellipse cx="${x}" cy="${y}" rx="7.5" ry="9" fill="#fff" ${O}/><circle cx="${x+1}" cy="${y+1.5}" r="5" fill="${c||'#13233a'}"/>${c?`<circle cx="${x+1}" cy="${y+1.5}" r="2.6" fill="#13233a"/>`:''}<circle cx="${x+2.8}" cy="${y-1.6}" r="2" fill="#fff"/>`;
+const eyes=(a,b,y,c)=>`<g class="eyes">${eye(a,y,c)}${eye(b,y,c)}</g><g class="shut"><path d="M${a-6} ${y}q6 6 12 0M${b-6} ${y}q6 6 12 0" fill="none" stroke="#13233a" stroke-width="3" stroke-linecap="round"/></g>`;
+const cheeks=(a,b,y)=>`<ellipse cx="${a}" cy="${y}" rx="6" ry="3.5" fill="#ff8fa3" opacity=".85"/><ellipse cx="${b}" cy="${y}" rx="6" ry="3.5" fill="#ff8fa3" opacity=".85"/>`;
+const mouth=(x,y)=>`<path d="M${x-5} ${y}q5 5 10 0" fill="none" stroke="#13233a" stroke-width="2.5" stroke-linecap="round"/>`;
+const shine=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="4.5" fill="#fff" opacity=".4" transform="rotate(-22 ${x} ${y})"/>`;
+const MAPLE='M0-28L6-15L15-19L12-6L25-9L19 2L27 8L11 10L13 22L2 15L0 28L-2 15L-13 22L-11 10L-27 8L-19 2L-25-9L-12-6L-15-19L-6-15Z';
+const quills=()=>{let s='';for(let i=0;i<9;i++){const a=(200+i*17.5)*Math.PI/180,p=(r,d)=>{const t=a+d*Math.PI/180;return`${(60+r*Math.cos(t)).toFixed(1)} ${(76+r*Math.sin(t)).toFixed(1)}`};
+  s+=`<path d="M${p(24,-10)}L${p(i%2?50:56,0)}L${p(24,10)}Z" fill="${i%2?'#ffcf4a':'url(#gFire)'}" ${O}/>`}return s};
+const ART={
+sprig:()=>`${shadow}<path d="M44 42C26 40 14 26 18 8C34 10 46 24 44 42Z" fill="url(#gLeaf)" ${O}/><path d="M44 42C36 32 28 20 20 10" fill="none" stroke="#1f7a33" stroke-width="2"/><path d="M76 42C94 40 106 26 102 8C86 10 74 24 76 42Z" fill="url(#gLeaf)" ${O}/><path d="M76 42C84 32 92 20 100 10" fill="none" stroke="#1f7a33" stroke-width="2"/>
+<ellipse cx="30" cy="56" rx="12" ry="6.5" transform="rotate(-28 30 56)" fill="#b5794a" ${O}/><ellipse cx="90" cy="56" rx="12" ry="6.5" transform="rotate(28 90 56)" fill="#b5794a" ${O}/>
+<rect x="40" y="94" width="14" height="16" rx="6" fill="#7a4a28" ${O}/><rect x="66" y="94" width="14" height="16" rx="6" fill="#7a4a28" ${O}/>
+<ellipse cx="60" cy="71" rx="32" ry="30" fill="url(#gSprig)" ${O}/>${shine(46,52)}
+<ellipse cx="60" cy="86" rx="17" ry="12" fill="#f2d2ab" ${O}/><ellipse cx="54" cy="84" rx="2.2" ry="3" fill="#13233a"/><ellipse cx="66" cy="84" rx="2.2" ry="3" fill="#13233a"/>${eyes(47,73,65)}${cheeks(37,83,77)}${mouth(60,91)}`,
+maplit:()=>`${shadow}<g transform="translate(94 62) rotate(28) scale(1.05)"><path d="${MAPLE}" fill="url(#gLeaf)" ${O}/><path d="M0 28V-14" stroke="#1f7a33" stroke-width="2"/></g>
+<path d="M36 52L30 16L58 38Z" fill="url(#gFox)" ${O}/><path d="M38 43L35 26L49 37Z" fill="#5a2a12"/><path d="M84 52L90 16L62 38Z" fill="url(#gFox)" ${O}/><path d="M82 43L85 26L71 37Z" fill="#5a2a12"/>
+<ellipse cx="46" cy="105" rx="10" ry="6" fill="#5a2a12" ${O}/><ellipse cx="74" cy="105" rx="10" ry="6" fill="#5a2a12" ${O}/>
+<ellipse cx="60" cy="72" rx="31" ry="30" fill="url(#gFox)" ${O}/>${shine(46,52)}
+<path d="M31 74Q46 66 60 82Q74 66 89 74Q82 100 60 101Q38 100 31 74Z" fill="#fff8ef"/><ellipse cx="60" cy="83" rx="4.5" ry="3.2" fill="#13233a"/>${eyes(47,73,64)}${cheeks(37,83,79)}${mouth(60,89)}`,
+puddle:()=>`${shadow}<path d="M82 98C104 104 114 90 108 72C102 84 94 88 80 86Z" fill="#6b4426" ${O}/>
+<circle cx="38" cy="44" r="8" fill="#8a5a38" ${O}/><circle cx="82" cy="44" r="8" fill="#8a5a38" ${O}/>
+<ellipse cx="46" cy="107" rx="10" ry="5.5" fill="#5a3820" ${O}/><ellipse cx="74" cy="107" rx="10" ry="5.5" fill="#5a3820" ${O}/>
+<ellipse cx="60" cy="72" rx="29" ry="35" fill="url(#gOtter)" ${O}/>${shine(48,48)}
+<ellipse cx="60" cy="88" rx="18" ry="18" fill="#f3dcbc"/><ellipse cx="50" cy="86" rx="6" ry="4" fill="#6b4426" ${O}/><ellipse cx="70" cy="86" rx="6" ry="4" fill="#6b4426" ${O}/>
+<ellipse cx="60" cy="70" rx="14" ry="9" fill="#f3dcbc" ${O}/><ellipse cx="60" cy="66" rx="5" ry="3.5" fill="#13233a"/>
+<path d="M45 70H32M45 74L33 78M75 70H88M75 74L87 78" stroke="#13233a" stroke-width="1.8" stroke-linecap="round"/>${eyes(48,72,53)}${cheeks(37,83,64)}${mouth(60,74)}
+<path d="M60 10C66 20 70 25 70 31A10 10 0 0 1 50 31C50 25 54 20 60 10Z" fill="url(#gWater)" ${O}/><ellipse cx="56" cy="28" rx="2.5" ry="4" fill="#fff" opacity=".75"/>`,
+loonie:()=>`<ellipse cx="60" cy="106" rx="50" ry="9" fill="url(#gWater)" ${O}/><ellipse cx="60" cy="104" rx="34" ry="3.5" fill="#fff" opacity=".4"/>
+<path d="M16 86L4 74L22 78Z" fill="#1a222d" ${O}/><path d="M14 86C14 70 34 64 60 66C88 66 106 74 106 88C106 100 88 106 60 106C32 106 14 100 14 86Z" fill="url(#gLoon)" ${O}/>
+${[[30,84],[40,79],[50,90],[70,81],[80,90],[92,84],[62,97],[38,96],[84,98],[26,93]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff"/>`).join('')}
+<path d="M76 46L101 52L76 58Z" fill="#46505c" ${O}/><circle cx="56" cy="46" r="24" fill="url(#gLoonH)" ${O}/>${shine(46,32)}
+<path d="M38 64Q56 74 74 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="3 3"/>${eyes(47,66,44,'#e63946')}${cheeks(39,73,56)}${mouth(57,57)}`,
+embear:()=>`${shadow}<path d="M60 4C74 18 76 28 70 38C76 34 80 30 80 22C90 36 82 52 60 52C38 52 30 36 40 22C40 30 44 34 50 38C44 26 48 16 60 4Z" fill="url(#gFire)" ${O}/><path d="M60 22C66 30 68 38 60 46C52 38 54 30 60 22Z" fill="#ffe066"/>
+<circle cx="34" cy="50" r="11" fill="#b85f27" ${O}/><circle cx="34" cy="50" r="5" fill="#f2b27c"/><circle cx="86" cy="50" r="11" fill="#b85f27" ${O}/><circle cx="86" cy="50" r="5" fill="#f2b27c"/>
+<rect x="40" y="94" width="15" height="16" rx="7" fill="#7f3912" ${O}/><rect x="65" y="94" width="15" height="16" rx="7" fill="#7f3912" ${O}/>
+<ellipse cx="60" cy="73" rx="33" ry="31" fill="url(#gBear)" ${O}/>${shine(46,54)}
+<ellipse cx="60" cy="86" rx="15" ry="11" fill="#f6d6ae" ${O}/><ellipse cx="60" cy="81" rx="5.5" ry="3.8" fill="#13233a"/>${eyes(46,74,67)}${cheeks(35,85,79)}${mouth(60,89)}`,
+torchupine:()=>`${shadow}${quills()}<ellipse cx="46" cy="106" rx="10" ry="6" fill="#3f2a1c" ${O}/><ellipse cx="74" cy="106" rx="10" ry="6" fill="#3f2a1c" ${O}/>
+<ellipse cx="60" cy="77" rx="32" ry="28" fill="url(#gPorc)" ${O}/>${shine(46,60)}
+<ellipse cx="60" cy="84" rx="23" ry="18" fill="#efd0aa" ${O}/>${eyes(50,70,79)}<ellipse cx="60" cy="88" rx="4" ry="3" fill="#13233a"/>${cheeks(41,79,89)}${mouth(60,94)}`,
+flurrbit:()=>`${shadow}<ellipse cx="46" cy="28" rx="9" ry="24" transform="rotate(-12 46 28)" fill="url(#gSnow)" ${O}/><ellipse cx="46" cy="31" rx="4" ry="16" transform="rotate(-12 46 31)" fill="#9fdcf2"/>
+<ellipse cx="74" cy="28" rx="9" ry="24" transform="rotate(12 74 28)" fill="url(#gSnow)" ${O}/><ellipse cx="74" cy="31" rx="4" ry="16" transform="rotate(12 74 31)" fill="#9fdcf2"/>
+<ellipse cx="43" cy="106" rx="13" ry="6" fill="#dff3fb" ${O}/><ellipse cx="77" cy="106" rx="13" ry="6" fill="#dff3fb" ${O}/>
+<ellipse cx="60" cy="74" rx="30" ry="30" fill="url(#gSnow)" ${O}/>
+<g stroke="#1ea7e0" stroke-width="2.5" stroke-linecap="round"><path d="M60 47V61M54 50.5L66 57.5M66 50.5L54 57.5"/></g>
+${eyes(47,73,69)}${cheeks(38,82,81)}<path d="M57 78H63L60 81Z" fill="#ff8fa3"/>${mouth(60,84)}<rect x="57.5" y="86" width="5" height="5" rx="1" fill="#fff" stroke="#13233a" stroke-width="1.5"/>`,
+polapup:()=>`${shadow}<path d="M42 46L46 22L54 38L60 12L66 38L74 22L78 46Z" fill="url(#gIce)" ${O}/>
+<circle cx="35" cy="50" r="11" fill="#f4fbff" ${O}/><circle cx="35" cy="50" r="5" fill="#bfe3f2"/><circle cx="85" cy="50" r="11" fill="#f4fbff" ${O}/><circle cx="85" cy="50" r="5" fill="#bfe3f2"/>
+<rect x="40" y="94" width="15" height="16" rx="7" fill="#e6f4fb" ${O}/><rect x="65" y="94" width="15" height="16" rx="7" fill="#e6f4fb" ${O}/>
+<ellipse cx="60" cy="74" rx="34" ry="31" fill="url(#gSnow)" ${O}/>
+<ellipse cx="60" cy="87" rx="15" ry="10.5" fill="#fff" ${O}/><ellipse cx="60" cy="82" rx="6" ry="4" fill="#13233a"/>${eyes(46,74,68)}${cheeks(35,85,80)}${mouth(60,91)}`
+};
+const SP={
+  sprig:{n:'Sprig',el:'leaf',mv:'Leaf Toss',about:'A moose calf with leafy antlers.'},
+  maplit:{n:'Maplit',el:'leaf',mv:'Maple Swirl',about:'A fox with a maple leaf tail.'},
+  puddle:{n:'Puddle',el:'water',mv:'Splash Tail',about:'A river otter who loves to splash.'},
+  loonie:{n:'Loonie',el:'water',mv:'Lake Wave',about:'A loon that sings across the lake.'},
+  embear:{n:'Embear',el:'fire',mv:'Ember Hug',about:'A bear cub with a cozy flame.'},
+  torchupine:{n:'Torchupine',el:'fire',mv:'Spark Quills',about:'A porcupine with glowing quills.'},
+  flurrbit:{n:'Flurrbit',el:'ice',mv:'Snow Hop',about:'An arctic hare who leaves snowflakes.'},
+  polapup:{n:'Polapup',el:'ice',mv:'Ice Pounce',about:'A polar cub with an icy crown.'}
+};
+const EL={leaf:{n:'Leaf',op:'+',c:'#1e8a3c'},water:{n:'Water',op:'−',c:'#2f6fe0'},fire:{n:'Fire',op:'×',c:'#e8590c'},ice:{n:'Ice',op:'÷',c:'#0e8fc0'}};
+const OPP={leaf:'water',water:'leaf',fire:'ice',ice:'fire'};
+const eff=(a,d)=>d===OPP[a]?2:d===a?.5:1;
+const art=(sp,cls='')=>`<svg viewBox="0 0 120 120" class="crit ${cls}" aria-hidden="true">${ART[sp]()}</svg>`;
+const badge=el=>`<span class="el" style="--c:${EL[el].c}"><b>${EL[el].op}</b>${EL[el].n}</span>`;
+
+/* ---------- places ---------- */
+const LW=['sprig','maplit','puddle','loonie'];
+const REG=[
+ {n:'Maple Meadow',lv:[1,3],pool:LW,learn:'Adding and taking away up to 10',x:12,y:74,
+  sky:['#7fd6ff','#e3f8ff'],far:'#8fd18a',near:'#69bf4a',deco:'tree'},
+ {n:'Sparkle Lake',lv:[4,7],pool:LW,learn:'Adding and taking away up to 20',x:31,y:84,
+  sky:['#6cc9ff','#d8f3ff'],far:'#7da9c9',near:'#f1d7a2',deco:'lake'},
+ {n:'Misty Rainforest',lv:[8,11],pool:LW,learn:'Two-digit adding and taking away',x:50,y:70,
+  sky:['#8fd8f0','#e0f7f2'],far:'#2f7d4a',near:'#4a9f5a',deco:'pines'},
+ {n:'Snowy Prairie',lv:[12,15],pool:['flurrbit','polapup','flurrbit','polapup','maplit','loonie'],learn:'Times tables',gift:'embear',x:70,y:80,
+  sky:['#a9dcff','#f2fbff'],far:'#d0e6f3',near:'#ffffff',deco:'snow'},
+ {n:'Northern Lights',lv:[15,18],pool:['embear','torchupine','embear','torchupine','sprig','puddle'],learn:'Dividing two-digit numbers by one-digit numbers',gift:'flurrbit',x:89,y:68,
+  sky:['#0f1a44','#2e4a92'],far:'#3b4f8f',near:'#dbeaf5',deco:'aurora'}
+];
+
+/* ---------- state ---------- */
+const fresh=()=>({starter:null,team:[],seen:{},wins:[0,0,0,0,0],unlocked:1,facts:{},day:{date:'',wins:0},streak:0,last:'',muted:false,battles:0,sel:0});
+let S=fresh(),B=null;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(fresh(),v)}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function ensureDay(){if(S.day.date!==today())S.day={date:today(),wins:0}}
+const owned=sp=>S.team.some(t=>t.sp===sp);
+const elOpen=el=>el==='fire'?S.unlocked>=4:el==='ice'?S.unlocked>=5:true;
+const need=l=>20+l*10;
+const maxP=l=>40+l*8,maxW=l=>30+l*8;
+function addCritter(sp,lvl){if(owned(sp))return false;S.team.push({sp,lvl:Math.max(1,lvl),xp:0});S.seen[sp]=1;return true}
+function avgLvl(){return Math.round(S.team.reduce((s,t)=>s+t.lvl,0)/Math.max(1,S.team.length))}
+function giveXP(t,n,news){t.xp+=n;while(t.xp>=need(t.lvl)){t.xp-=need(t.lvl);t.lvl++;news&&news.push([t.sp,`${SP[t.sp].n} grew to level ${t.lvl}!`])}}
+
+/* ---------- sound ---------- */
+let ac=null;
+function tone(f,d,type,vol,when){if(S.muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+(when||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sTap=()=>tone(880,.05,'triangle',.08);
+const sHit=c=>{tone(c?990:660,.12,'square',.07);tone(c?1320:440,.18,'triangle',.1,.06)};
+const sOuch=()=>{tone(260,.2,'sawtooth',.06);tone(180,.25,'sine',.1,.08)};
+const sWin=()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',.11,i*.1));
+
+/* ---------- problems ---------- */
+function skill(el,r){
+  if(el==='leaf'||el==='water')return{op:el==='leaf'?'+':'−',lvl:r===0?'s10':r===1?'s20':(r===2&&S.wins[2]<3?'d0':'d1')};
+  if(el==='fire')return{op:'×',lvl:Math.min(2,Math.floor(S.wins[3]/3))};
+  return{op:'÷',lvl:Math.min(2,Math.floor(S.wins[4]/3))};
+}
+function gen({op,lvl}){
+  let a,b,ans,f,g=0;
+  if(op==='+'){
+    if(lvl==='s10'){a=rand(1,9);b=rand(1,10-a);f=4000}
+    else if(lvl==='s20'){a=rand(2,10);b=rand(Math.max(1,11-a),10);f=6000;if(Math.random()<.5)[a,b]=[b,a]}
+    else{do{a=rand(10,89);b=99-a>=10?rand(10,99-a):rand(1,99-a)}while(lvl==='d0'&&a%10+b%10>9&&g++<50);f=lvl==='d0'?9000:13000}
+    ans=a+b}
+  else if(op==='−'){
+    if(lvl==='s10'){a=rand(2,10);b=rand(1,a);f=4500}
+    else if(lvl==='s20'){a=rand(11,20);b=rand(2,Math.min(10,a-1));f=6500}
+    else{do{a=rand(20,99);b=rand(10,a-1)}while(lvl==='d0'&&b%10>a%10&&g++<50);f=lvl==='d0'?9000:14000}
+    ans=a-b}
+  else if(op==='×'){const T=[[2,5,10],[2,3,4,5,10],[1,2,3,4,5,6,7,8,9,10]][lvl];a=pick(T);b=rand(1,10);if(Math.random()<.5)[a,b]=[b,a];ans=a*b;f=lvl?6000:5000}
+  else{const D=lvl?[2,3,4,5,6,7,8,9]:[2,5];b=pick(D);const q=lvl<2?rand(Math.ceil(10/b),10):rand(Math.max(11,Math.ceil(10/b)),Math.floor(99/b));a=b*q;ans=q;f=lvl<2?7000:20000}
+  return{op,a,b,ans,fast:f,k:op==='×'?`${Math.min(a,b)}×${Math.max(a,b)}`:`${a}${op}${b}`};
+}
+function choose(sk){
+  const i=B.retry.findIndex(x=>x.p.op===sk.op&&x.due<=B.turn);
+  if(i>=0)return B.retry.splice(i,1)[0].p;
+  const c=[];
+  for(let n=0;n<8;n++){const p=gen(sk);if(B.p&&p.k===B.p.k)continue;const f=S.facts[p.k];
+    c.push([p,!f?1.2:.25+3*((f.n-f.ok+1)/(f.n+2))+(f.t>p.fast?.6:0)])}
+  if(!c.length)return gen(sk);
+  let r=Math.random()*c.reduce((s,x)=>s+x[1],0);
+  for(const[p,w]of c){if((r-=w)<=0)return p}
+  return c[0][0];
+}
+function record(p,ok,ms){const f=S.facts[p.k]||{n:0,ok:0,t:0};f.n++;if(ok){f.ok++;f.t=f.t?Math.round(f.t*.7+ms*.3):Math.round(ms)}S.facts[p.k]=f}
+function tip(p){
+  const{a,b,ans,op}=p;
+  if(op==='+'){
+    if(a<=10&&b<=10&&ans>10){const big=Math.max(a,b),sm=Math.min(a,b),nd=10-big;return`Make a ten: ${big} + ${nd} = 10, then ${sm-nd} more makes ${ans}.`}
+    if(a>=10&&b>=10){const t=a-a%10+(b-b%10),o=a%10+b%10;return`Tens first: ${a-a%10} + ${b-b%10} = ${t}. Then ones: ${a%10} + ${b%10} = ${o}. ${t} + ${o} = ${ans}.`}
+    return`Start at ${Math.max(a,b)} and count up ${Math.min(a,b)}: you land on ${ans}.`}
+  if(op==='−'){
+    if(b>=10){const m=a-(b-b%10);return`Take away the tens: ${a} − ${b-b%10} = ${m}. Then the ones: ${m} − ${b%10} = ${ans}.`}
+    return`Count up from ${b} to ${a}. That's ${ans} steps, so ${a} − ${b} = ${ans}.`}
+  if(op==='×'){const s=Math.min(a,b),n=Math.max(a,b),k=s<=5?s:n,m=s<=5?n:s;
+    return m<=10?`Skip count by ${m}, ${k} times: ${Array.from({length:k},(_,i)=>m*(i+1)).join(', ')}.`:`${a} groups of ${b} make ${ans}.`}
+  if(ans>=10&&ans>10){const tp=Math.floor(ans/10)*10*b,rest=a-tp;return`Split ${a} into ${tp} + ${rest}. ${tp} ÷ ${b} = ${tp/b} and ${rest} ÷ ${b} = ${rest/b}. Together that's ${ans}.`}
+  return`Think times: ${b} × ? = ${a}. ${b} × ${ans} = ${a}, so the answer is ${ans}.`;
+}
+
+/* ---------- home ---------- */
+function mapArt(){
+  const stars=Array.from({length:22},(_,i)=>`<circle cx="${820+((i*53)%175)}" cy="${20+((i*37)%170)}" r="${i%3?1.6:2.6}" fill="#fff" opacity=".85"/>`).join('');
+  const pines=(x0,n,y,h,c)=>Array.from({length:n},(_,i)=>{const x=x0+i*26+(i%2)*6,hh=h+(i%3)*14;return`<path d="M${x} ${y-hh}L${x+16} ${y}H${x-16}Z" fill="${c}" stroke="#13233a" stroke-width="2.5" stroke-linejoin="round"/>`}).join('');
+  return`<svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="msky" x1="0" x2="1"><stop offset="0" stop-color="#8fdcff"/><stop offset=".6" stop-color="#b6e9ff"/><stop offset=".76" stop-color="#e3f5ff"/><stop offset=".84" stop-color="#2a3778"/><stop offset="1" stop-color="#121a45"/></linearGradient>
+<linearGradient id="aur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dffb2" stop-opacity="0"/><stop offset=".5" stop-color="#7dffb2" stop-opacity=".85"/><stop offset="1" stop-color="#ff7ad9" stop-opacity="0"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fc0ff"/><stop offset="1" stop-color="#2a72dc"/></linearGradient></defs>
+<rect width="1000" height="560" fill="url(#msky)"/>${stars}
+<path d="M830 40Q880 120 860 220M880 30Q940 110 930 230M930 50Q985 120 975 210" stroke="url(#aur)" stroke-width="26" fill="none" stroke-linecap="round" opacity=".8"/>
+<circle cx="120" cy="80" r="40" fill="#ffd23f" stroke="#13233a" stroke-width="3"/>
+<path d="M0 300L80 230L150 270L230 190L320 260L420 150L520 240L600 170L690 250L780 180L860 240L940 170L1000 220V560H0Z" fill="#b9d3ea" stroke="#13233a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M420 150L450 178L432 176L420 188L406 172L392 174Z M600 170L622 190L604 190Z M780 180L804 202L786 200Z M940 170L962 192L944 190Z" fill="#fff"/>
+<path d="M0 340Q100 300 200 330T420 330T640 340T820 320T1000 330V560H0Z" fill="#7ccf5b" stroke="#13233a" stroke-width="3"/>
+<path d="M600 336Q700 320 820 322T1000 330V560H600Z" fill="#f4fbff"/>
+<path d="M820 322Q910 312 1000 330V560H820Z" fill="#dbeaf5"/>
+<path d="M200 330Q300 346 400 334V560H200Z" fill="#f1d7a2"/>
+<ellipse cx="305" cy="470" rx="105" ry="44" fill="url(#lake)" stroke="#13233a" stroke-width="3"/><ellipse cx="290" cy="458" rx="50" ry="6" fill="#fff" opacity=".45"/>
+<path d="M400 334Q500 322 600 336V560H400Z" fill="#3f9a55"/>
+${pines(418,7,350,70,'#24683c')}${pines(430,6,420,60,'#2f7d4a')}
+<rect x="62" y="300" width="14" height="60" fill="#8a5530" stroke="#13233a" stroke-width="3"/><circle cx="69" cy="290" r="38" fill="#e8553d" stroke="#13233a" stroke-width="3"/><circle cx="52" cy="276" r="12" fill="#ff8a5c" opacity=".7"/>
+<rect x="180" y="380" width="10" height="34" fill="#8a5530" stroke="#13233a" stroke-width="2.5"/><circle cx="185" cy="374" r="22" fill="#ff9f1c" stroke="#13233a" stroke-width="2.5"/>
+<path d="M640 410H780M650 392V430M690 392V430M730 392V430M770 392V430" stroke="#8a5530" stroke-width="5" stroke-linecap="round"/>
+<path d="M120 414C200 470 250 520 310 470S420 360 500 392S620 470 700 448S820 360 890 380" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round"/>
+</svg>`;
+}
+function renderHome(){
+  ensureDay();
+  $('qfill').style.width=Math.min(100,S.day.wins/QUEST*100)+'%';$('qtxt').textContent=`${Math.min(S.day.wins,QUEST)}/${QUEST}`;
+  $('streak').textContent=(S.last===today()||S.last===dayOff(-1))?S.streak:0;
+  const m=$('map');
+  m.innerHTML=mapArt()+REG.map((r,i)=>{const lock=i>=S.unlocked;
+    return`<button class="node${lock?' lock':''}" style="left:${r.x}%;top:${r.y}%" data-r="${i}" aria-pressed="${i===S.sel}" aria-label="${r.n}${lock?', locked':''}">${lock?'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="#13233a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#13233a" stroke-width="2.5"/></svg>':i+1}</button><span class="tag" style="left:${r.x}%;top:calc(${r.y}% + clamp(26px,4vw,36px))">${r.n}</span>`}).join('');
+  renderRegion();
+  $('team').innerHTML=S.team.map(t=>`<div class="mate">${art(t.sp)}<span class="nm">${SP[t.sp].n}</span>${badge(SP[t.sp].el)}<span style="font-size:14px">Level ${t.lvl}</span><div class="xp" title="XP to next level"><i style="width:${t.xp/need(t.lvl)*100}%"></i></div></div>`).join('');
+  $('teamNote').textContent=`${S.team.length} of ${Object.keys(SP).length} critters befriended`;
+}
+function renderRegion(){
+  const i=S.sel,r=REG[i],lock=i>=S.unlocked,w=S.wins[i];
+  const els=[...new Set(r.pool.map(s=>SP[s].el))];
+  const nx=REG[i+1];
+  $('region').innerHTML=`<h2>${r.n}</h2><p>${r.learn}. Wild critters here are level ${r.lv[0]} to ${r.lv[1]}.</p>
+   <div class="els">${els.map(badge).join('')}</div>
+   ${lock?`<p style="margin-top:12px">Win ${TO_UNLOCK} battles in ${REG[i-1].n} to open this place.</p>`:
+   nx?`<div style="margin-top:14px;font-size:15px">${Math.min(w,TO_UNLOCK)} of ${TO_UNLOCK} wins to open ${nx.n}</div><div class="prog"><i style="width:${Math.min(100,w/TO_UNLOCK*100)}%"></i></div>`:`<div style="margin-top:14px;font-size:15px">${w} wins here so far</div>`}
+   ${r.gift&&!lock&&!owned(r.gift)?`<p>A ${EL[SP[r.gift].el].n} critter is waiting here to join you!</p>`:''}
+   <button class="go" id="goB" ${lock?'disabled':''}>Find a wild critter</button>`;
+  $('goB').onclick=()=>startBattle(i);
+}
+$('map').addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)return;S.sel=+b.dataset.r;save();sTap();renderHome()});
+
+/* ---------- battle ---------- */
+function startBattle(r){
+  ensureDay();const R=REG[r],intro=[];
+  if(R.gift&&addCritter(R.gift,Math.max(avgLvl(),R.lv[0]-3)))intro.push(`${SP[R.gift].n} joined your team! It uses ${EL[SP[R.gift].el].n} power: ${EL[SP[R.gift].el].op} problems.`);
+  let sp=S.battles===0?(SP[S.starter].el==='leaf'?'puddle':'sprig'):pick(R.pool);
+  const top=Math.max(...S.team.map(t=>t.lvl)),lvl=S.battles===0?1:Math.max(1,Math.min(R.lv[1],Math.max(R.lv[0]-4,top+rand(-2,1))));
+  B={r,w:{sp,lvl,hp:maxW(lvl),max:maxW(lvl)},act:0,hp:S.team.map(t=>maxP(t.lvl)),turn:0,retry:[],p:null,inp:'',busy:false,start:Date.now()};
+  if(R.gift){const gi=S.team.findIndex(t=>t.sp===R.gift);if(gi>=0)B.act=gi}
+  save();$('home').hidden=true;$('battle').hidden=false;scrollTo(0,0);
+  drawArena();renderBattle();
+  const we=SP[sp].el,me=SP[S.team[B.act].sp].el;
+  intro.push(`A wild ${SP[sp].n} appeared! It is a ${EL[we].n} critter.`);
+  if(S.battles===0)intro.push(`${EL[me].n} is super strong against ${EL[we].n}. Solve the problem to attack!`);
+  say(intro.join(' '));
+  $('wildS').firstElementChild?.classList.add('popin');
+  newProb();
+}
+function drawArena(){
+  const R=REG[B.r];let deco='';
+  if(R.deco==='tree')deco=`<rect x="40" y="70" width="12" height="70" fill="#8a5530" stroke="#13233a" stroke-width="2.5"/><circle cx="46" cy="62" r="34" fill="#e8553d" stroke="#13233a" stroke-width="2.5"/><circle cx="350" cy="40" r="24" fill="#ffd23f" stroke="#13233a" stroke-width="2.5"/>`;
+  if(R.deco==='lake')deco=`<path d="M0 150Q200 136 400 150V275H0Z" fill="url(#gWater)"/><path d="M60 170H120M250 190H330M160 230H230" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`;
+  if(R.deco==='pines')deco=[20,60,330,370,395].map((x,i)=>`<path d="M${x} ${60+i%2*14}L${x+22} 150H${x-22}Z" fill="#24683c" stroke="#13233a" stroke-width="2.5"/>`).join('');
+  if(R.deco==='snow')deco=Array.from({length:18},(_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%140}" r="${2+i%3}" fill="#fff"/>`).join('');
+  if(R.deco==='aurora')deco=`<path d="M0 60Q100 10 200 50T400 30" stroke="#7dffb2" stroke-width="22" fill="none" opacity=".55"/><path d="M0 90Q120 50 220 80T400 60" stroke="#ff7ad9" stroke-width="14" fill="none" opacity=".4"/>`+Array.from({length:16},(_,i)=>`<circle cx="${(i*71)%400}" cy="${(i*29)%60}" r="1.6" fill="#fff"/>`).join('');
+  $('bg').innerHTML=`<defs><linearGradient id="asky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${R.sky[0]}"/><stop offset="1" stop-color="${R.sky[1]}"/></linearGradient></defs>
+  <rect width="400" height="275" fill="url(#asky)"/><path d="M0 140L60 100L120 130L190 80L260 125L330 90L400 120V275H0Z" fill="${R.far}" stroke="#13233a" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M0 150Q200 130 400 150V275H0Z" fill="${R.near}" stroke="#13233a" stroke-width="2.5"/>${deco}
+  <ellipse cx="300" cy="128" rx="78" ry="16" fill="#000" opacity=".12"/><ellipse cx="96" cy="262" rx="96" ry="18" fill="#000" opacity=".12"/>`;
+}
+function hpCls(h,m){const r=h/m;return r<=.25?'low':r<=.5?'mid':''}
+function renderBattle(){
+  const w=B.w,t=S.team[B.act];
+  $('wildS').innerHTML=art(w.sp);$('mineS').innerHTML=art(t.sp);
+  infos();
+  $('swap').innerHTML=S.team.map((m,i)=>{const e=eff(SP[m.sp].el,SP[w.sp].el),out=B.hp[i]<=0;
+    return`<button data-i="${i}" aria-pressed="${i===B.act}" id="sw${i}" class="${e>1?'strong':''}" ${out?'disabled':''}>${art(m.sp,out?'sleep':'')}<span>${SP[m.sp].n}<br>${badge(SP[m.sp].el)}</span></button>`}).join('');
+  $('sw'+B.act)?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function infos(){
+  const w=B.w,t=S.team[B.act],h=Math.max(0,B.hp[B.act]),m=maxP(t.lvl);
+  $('winfo').innerHTML=`<div class="nm"><span>Wild ${SP[w.sp].n}</span><span>Lv ${w.lvl}</span></div>${badge(SP[w.sp].el)}<div class="hp"><i class="${hpCls(w.hp,w.max)}" style="width:${w.hp/w.max*100}%"></i></div>`;
+  $('minfo').innerHTML=`<div class="nm"><span>${SP[t.sp].n}</span><span>Lv ${t.lvl}</span></div>${badge(SP[t.sp].el)}<div class="hp"><i class="${hpCls(h,m)}" style="width:${h/m*100}%"></i></div><div style="font-size:13px;margin-top:2px">${h} / ${m} HP</div>`;
+}
+function say(t){$('msg').textContent=t}
+let powT=null;
+function newProb(){
+  const t=S.team[B.act];B.p=choose(skill(SP[t.sp].el,B.r));B.inp='';B.busy=false;B.t0=performance.now();
+  const p=B.p;$('pq').textContent=`${p.a} ${p.op} ${p.b} =`;$('pa').textContent='?';
+  const bar=$('pow'),dur=p.fast/.4;
+  bar.className='';bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;
+  bar.style.transition=`width ${dur}ms linear`;bar.style.width='0%';
+  clearTimeout(powT);powT=setTimeout(()=>bar.classList.add('slow'),p.fast);
+}
+function boom(spot,text){const a=$('arena'),r=$(spot).getBoundingClientRect(),ar=a.getBoundingClientRect(),d=document.createElement('div');
+  d.className='boom';d.textContent=text;d.style.left=(r.left-ar.left+r.width*.3)+'px';d.style.top=(r.top-ar.top)+'px';a.appendChild(d);setTimeout(()=>d.remove(),900)}
+function anim(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),500)}
+function answer(){
+  if(!B||B.busy||!B.inp)return;B.busy=true;clearTimeout(powT);
+  const p=B.p,ms=performance.now()-B.t0,ok=+B.inp===p.ans,fast=ms<=p.fast,slow=ms>p.fast/.4;
+  record(p,ok,ms);B.turn++;
+  const t=S.team[B.act],me=SP[t.sp],e=eff(me.el,SP[B.w.sp].el);
+  $('pow').style.transition='none';
+  if(ok){
+    $('tip').hidden=true;
+    const d=Math.max(1,Math.round((8+t.lvl*2)*e*(fast?1.5:1)));
+    B.w.hp=Math.max(0,B.w.hp-d);giveXP(t,fast?9:6);
+    $('pa').textContent=p.ans;anim($('mineS'),'lungeR');setTimeout(()=>{anim($('wildS'),'hit');boom('wildS',fast?`Critical! −${d}`:`−${d}`);sHit(fast);infos()},220);
+    say(`${me.n} used ${me.mv}! ${fast?'Lightning fast, critical hit! ':''}${e>1?'Super strong!':e<1?'Not very strong. Try an opposite element!':''}${slow?'':` Wild ${SP[B.w.sp].n} couldn't hit back!`}`);
+    setTimeout(()=>{if(B.w.hp<=0)return win();if(slow)wildTurn('That took a while, so the wild critter attacks too.');else newProb()},1300);
+  }else{
+    B.retry.push({p,due:B.turn+2});
+    $('pa').textContent=B.inp;
+    $('tip').hidden=false;$('tip').textContent=`${p.a} ${p.op} ${p.b} = ${p.ans}. ${tip(p)}`;
+    say(`Oops, ${me.n}'s attack missed.`);sOuch();
+    setTimeout(()=>wildTurn(''),1100);
+  }
+  save();
+}
+function wildTurn(pre){
+  const w=B.w,t=S.team[B.act],d=Math.round(7+w.lvl*1.6);
+  B.hp[B.act]=Math.max(0,B.hp[B.act]-d);
+  anim($('wildS'),'lungeL');setTimeout(()=>{anim($('mineS'),'hit');boom('mineS',`−${d}`);sOuch();infos()},220);
+  say(`${pre} Wild ${SP[w.sp].n} bumped ${SP[t.sp].n}!`.trim());
+  setTimeout(()=>{
+    if(B.hp[B.act]>0)return newProb();
+    const nx=B.hp.findIndex(h=>h>0);
+    $('mineS').firstElementChild.classList.add('sleep');
+    if(nx<0)return lose();
+    say(`${SP[t.sp].n} needs a nap. Go, ${SP[S.team[nx].sp].n}!`);
+    setTimeout(()=>{B.act=nx;renderBattle();anim($('mineS'),'popin');newProb()},1200);
+  },1300);
+}
+function swapTo(i){
+  if(!B||B.busy||i===B.act||B.hp[i]<=0)return;B.act=i;renderBattle();anim($('mineS'),'popin');sTap();
+  const m=SP[S.team[i].sp],e=eff(m.el,SP[B.w.sp].el);
+  say(`Go, ${m.n}! ${EL[m.el].n} uses ${EL[m.el].op} problems.${e>1?' Super strong here!':e<1?' Only half as strong here.':''}`);
+  $('tip').hidden=true;newProb();
+}
+function win(){
+  const news=[],w=B.w,r=B.r,t=S.team[B.act];
+  $('wildS').firstElementChild.classList.add('sleep');sWin();
+  giveXP(t,20,news);S.team.forEach((m,i)=>{if(i!==B.act&&B.hp[i]>0)giveXP(m,6,news)});
+  S.wins[r]++;S.battles++;S.day.wins++;
+  if(S.day.wins===QUEST){S.streak=S.last===dayOff(-1)?S.streak+1:(S.last===today()?S.streak:1);S.last=today();news.push([null,`Daily quest done! ${S.streak} day streak.`])}
+  if(S.wins[r]>=TO_UNLOCK&&S.unlocked===r+1&&REG[r+1]){S.unlocked++;S.sel=r+1;news.push([null,`New place unlocked: ${REG[r+1].n}!`])}
+  const el=SP[w.sp].el;let friend=false;
+  if(!owned(w.sp)){if(elOpen(el)){addCritter(w.sp,Math.max(1,w.lvl-1));friend=true}else news.push([w.sp,`${SP[w.sp].n} waved goodbye. You can befriend ${EL[el].n} critters once you reach ${el==='ice'?REG[4].n:REG[3].n}.`])}
+  else S.seen[w.sp]=1;
+  save();
+  const mins=Math.round((Date.now()-(window.__play0||Date.now()))/60000);
+  setTimeout(()=>dialog(`<svg viewBox="0 0 120 120" style="width:120px" class="hop">${ART[friend?w.sp:t.sp]()}</svg>
+   <h2>${friend?`${SP[w.sp].n} wants to be friends!`:'You won!'}</h2>
+   ${friend?`<p style="margin:0">${SP[w.sp].about} It joined your team and uses ${badge(el)} power.</p>`:''}
+   ${news.length?`<ul class="news">${news.map(([sp,txt])=>`<li>${sp?art(sp):''}<span>${txt}</span></li>`).join('')}</ul>`:''}
+   ${mins>=20?'<p style="margin:0">You have played for a while. Great time for a stretch and a snack!</p>':''}
+   <div class="row"><button class="go" id="againB">Battle again</button><button id="mapB">Back to map</button></div>`,()=>{$('againB').onclick=()=>{closeDialog();startBattle(r)};$('mapB').onclick=()=>{closeDialog();goHome()}}),900);
+}
+function lose(){
+  S.battles++;save();
+  dialog(`<svg viewBox="0 0 120 120" style="width:110px">${ART[S.team[0].sp]().replace('class="eyes"','class="eyes" style="display:none"').replace('class="shut"','class="shut" style="display:inline"')}</svg>
+  <h2>Nap time!</h2><p style="margin:0">Your team is sleepy. They keep all the XP from your right answers, so they're stronger already.</p>
+  <div class="row"><button class="go" id="againB">Try again</button><button id="mapB">Back to map</button></div>`,()=>{$('againB').onclick=()=>{closeDialog();startBattle(B.r)};$('mapB').onclick=()=>{closeDialog();goHome()}});
+}
+function goHome(){clearTimeout(powT);B=null;$('battle').hidden=true;$('home').hidden=false;$('tip').hidden=true;renderHome();scrollTo(0,0)}
+$('runB').onclick=()=>{if(B&&!B.busy)goHome()};
+$('swap').addEventListener('click',e=>{const b=e.target.closest('button');if(b)swapTo(+b.dataset.i)});
+$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','Del','0','Go'].map(k=>`<button data-k="${k}" class="${k==='Go'?'go':''}" aria-label="${k==='Del'?'Delete':k==='Go'?'Attack':k}">${k==='Go'?'Attack':k}</button>`).join('');
+function key(k){if(!B||B.busy)return;if(k==='Go')return answer();if(k==='Del')B.inp=B.inp.slice(0,-1);else if(B.inp.length<3)B.inp+=k;$('pa').textContent=B.inp||'?';sTap()}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)});
+document.addEventListener('keydown',e=>{if($('battle').hidden||!$('over').hidden)return;
+  if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('Del');else if(e.key==='Enter'){e.preventDefault();key('Go')}});
+
+/* ---------- dialogs ---------- */
+function dialog(html,bind){$('overC').innerHTML=html;$('over').hidden=false;bind&&bind();$('overC').querySelector('button')?.focus()}
+function closeDialog(){$('over').hidden=true}
+function starterPick(){
+  dialog(`<h2>Choose your first buddy</h2><p style="margin:0">Your buddy battles wild critters with math power. You can befriend more along the way.</p>
+  <div class="picks">${['sprig','puddle'].map(s=>`<button data-s="${s}">${art(s)}<span class="nm">${SP[s].n}</span>${badge(SP[s].el)}<span>${SP[s].about} Attacks with ${SP[s].el==='leaf'?'adding':'taking away'} problems.</span></button>`).join('')}</div>`,
+  ()=>$('overC').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.starter=b.dataset.s;addCritter(S.starter,1);save();closeDialog();renderHome();sWin()}));
+}
+$('cardsB').onclick=()=>dialog(`<h2>Critter cards</h2><p style="margin:0">${S.team.length} of ${Object.keys(SP).length} befriended</p>
+ <div class="cards">${Object.keys(SP).map(s=>{const o=owned(s),seen=S.seen[s];return`<div class="${o?'':'no'}">${art(s)}<b class="f" style="font-size:18px">${o||seen?SP[s].n:'???'}</b>${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span></div>`}).join('')}</div>
+ <button id="closeB">Close</button>`,()=>$('closeB').onclick=closeDialog);
+$('grownB').onclick=()=>{
+  const fs=Object.entries(S.facts),n=fs.reduce((s,[,f])=>s+f.n,0),ok=fs.reduce((s,[,f])=>s+f.ok,0);
+  const hard=fs.filter(([,f])=>f.n>f.ok).sort((a,b)=>(b[1].n-b[1].ok)-(a[1].n-a[1].ok)).slice(0,10);
+  let armed=false;
+  dialog(`<h2>For grown-ups</h2><div class="stats">
+   <div><b>${n}</b> problems answered, <b>${n?Math.round(ok/n*100):0}%</b> right. ${S.battles} battles, ${S.wins.reduce((a,b)=>a+b,0)} wins.</div>
+   <div>Facts to practise most (missed / tries):</div><div class="facts">${hard.length?hard.map(([k,f])=>`<span>${k.replace(/([+−×÷])/,' $1 ')}: ${f.n-f.ok}/${f.n}</span>`).join(''):'<span>None yet</span>'}</div>
+   <div>The game repeats missed facts two turns later and picks weaker facts more often. Fast right answers count as critical hits; there is no time limit.</div>
+   <div>Places open after ${TO_UNLOCK} wins each. Times tables start at Snowy Prairie, division at Northern Lights.</div></div>
+   <div class="row"><button id="unlockB">Open all places</button><button id="resetB">Erase progress</button><button class="go" id="closeB">Close</button></div>`,
+  ()=>{$('closeB').onclick=closeDialog;
+   $('unlockB').onclick=()=>{S.unlocked=REG.length;save();renderHome();$('unlockB').textContent='All places open'};
+   $('resetB').onclick=()=>{if(!armed){armed=true;$('resetB').textContent='Tap again to erase';return}
+     const m=S.muted;S=fresh();S.muted=m;save();closeDialog();renderHome();starterPick()}});
+};
+$('muteB').onclick=()=>{S.muted=!S.muted;save();muteUI()};
+function muteUI(){$('muteB').textContent=S.muted?'Sound off':'Sound on';$('muteB').setAttribute('aria-pressed',S.muted)}
+$('over').addEventListener('click',e=>{if(e.target===$('over')&&!$('overC').querySelector('.picks')&&!B)closeDialog()});
+
+/* ---------- boot ---------- */
+function start(data){
+  load();ensureDay();window.__play0=Date.now();
+  $('logoArt').innerHTML=ART.sprig();
+  muteUI();renderHome();
+  if(!S.starter)starterPick();
+  else if(data&&data.B&&data.B.w){B=data.B;B.busy=false;$('home').hidden=true;$('battle').hidden=false;drawArena();renderBattle();say(`Back in battle with wild ${SP[B.w.sp].n}!`);newProb()}
+}
+window.claude?.hot?.snapshot?.(()=>({B}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
