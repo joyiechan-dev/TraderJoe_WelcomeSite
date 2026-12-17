@@ -61,7 +61,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .teamh h2{font-size:26px}
 .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .mate{background:var(--well);border:3px solid var(--line);border-radius:18px;padding:8px;display:grid;justify-items:center;gap:2px;text-align:center}
-.mate svg{width:78px;height:78px}
+.mate .crit{width:78px;height:78px}
 .mate .nm{font:600 18px Fredoka,sans-serif}
 .xp{width:100%;height:8px;border-radius:4px;background:var(--card);border:2px solid var(--line);overflow:hidden}
 .xp i{display:block;height:100%;background:var(--sun)}
@@ -112,7 +112,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .gtag{background:#13233a;color:#fff;border-radius:999px;padding:0 8px;font-size:13px}
 .swap{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
 .swap button{flex:none;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;font-size:15px;text-align:left;line-height:1.15}
-.swap button svg{width:42px;height:42px}
+.swap button .crit{width:42px;height:42px}
 .swap button[aria-pressed=true]{background:var(--sun);color:#13233a}
 .swap button.strong{outline:3px dashed var(--hot);outline-offset:2px}
 .brow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -123,7 +123,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 @keyframes hop{50%{transform:translateY(-10%)}}
 .lungeR{animation:lungeR .45s}.lungeL{animation:lungeL .45s}.hit{animation:hit .45s}.popin{animation:pop .45s}.hop{animation:hop .5s 2}
 .ko{opacity:.35;transform:translateY(8%);transition:all .4s}
-.crit .shut{display:none}.crit.sleep .eyes{display:none}.crit.sleep .shut{display:inline}
+.over>.card>.crit{width:150px;height:150px}img.crit.sleep{filter:grayscale(1);opacity:.55}img.crit{object-fit:contain;aspect-ratio:1;-webkit-user-drag:none}.crit .shut{display:none}.crit.sleep .eyes{display:none}.crit.sleep .shut{display:inline}
 .boom{position:absolute;font:700 clamp(22px,4vw,34px)/1 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:2px #13233a;paint-order:stroke;pointer-events:none;animation:pop .4s}
 /* overlays */
 .over{position:fixed;inset:0;background:rgb(5 12 30/.55);display:grid;place-items:center;padding:16px;z-index:9;overflow:auto}
@@ -132,15 +132,15 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .over .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
 .picks button{display:grid;justify-items:center;gap:4px;padding:12px;border-radius:20px;font-size:15px;line-height:1.3}
-.picks button svg{width:min(130px,100%);height:auto}
+.picks button .crit{width:min(130px,100%);height:auto}
 .picks .nm{font:700 24px Fredoka,sans-serif}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;width:100%;text-align:center}
 .cards>div{background:var(--well);border:3px solid var(--line);border-radius:18px;padding:8px;display:grid;justify-items:center;gap:2px;font-size:14px}
-.cards svg{width:90px;height:90px}
-.cards .no svg{filter:brightness(0);opacity:.22}
+.cards .crit{width:90px;height:90px}
+.cards .no .crit{filter:brightness(0);opacity:.22}
 .news{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%}
 .news li{background:var(--well);border:3px solid var(--line);border-radius:14px;padding:8px 12px;display:flex;gap:10px;align-items:center;text-align:left}
-.news svg{width:56px;height:56px;flex:none}
+.news .crit{width:56px;height:56px;flex:none}
 .stats{width:100%;text-align:left;display:grid;gap:8px}
 .facts{display:flex;flex-wrap:wrap;gap:6px}
 .facts span{background:var(--well);border:2px solid var(--line);border-radius:10px;padding:2px 8px;font-size:15px}
@@ -162,7 +162,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .fc .in>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;justify-items:center;align-content:start;gap:2px}.fc .back{transform:rotateY(180deg);align-content:center;gap:6px;text-align:center}
 .world{aspect-ratio:4/3;max-height:72vh}@media(min-width:900px){.world{aspect-ratio:16/9}}
 .exhead{margin:8px 0 12px}.exhead h2{margin:0;font-size:clamp(22px,4vw,30px)}.exmsg{font-weight:700;margin:12px 0 4px}.exnote{color:var(--soft);font-size:14px;margin:0}
-.pick3{position:absolute;inset:0;display:flex;gap:10px;align-items:center;justify-content:space-around;padding:12px}.pick3 button{display:grid;justify-items:center;gap:4px;width:30%;padding:8px}.pick3 svg{width:100%;height:auto}
+.pick3{position:absolute;inset:0;display:flex;gap:10px;align-items:center;justify-content:space-around;padding:12px}.pick3 button{display:grid;justify-items:center;gap:4px;width:30%;padding:8px}.pick3 .crit{width:100%;height:auto}
 .throwb{position:absolute;left:3%;bottom:5%;z-index:3;font-size:20px;min-height:52px;padding:6px 22px}
 .go.alt{background:var(--sun);color:#13233a}
 .beads{display:flex;gap:5px;margin-top:4px}.beads i{width:16px;height:12px;border-radius:50%;background:#e8553d;border:2px solid #13233a}.beads i.u{background:#c9d6e2;opacity:.6}
@@ -364,6 +364,8 @@ const SP={
 const EL={leaf:{n:'Leaf',op:'+',c:'#1e8a3c'},spark:{n:'Spark',op:'±',c:'#b26a00'},water:{n:'Water',op:'−',c:'#2f6fe0'},fire:{n:'Fire',op:'×',c:'#e8590c'},ice:{n:'Ice',op:'÷',c:'#0e8fc0'}};
 const OPP={leaf:'water',water:'leaf',fire:'ice',ice:'fire'};
 const eff=(a,d)=>a===d?.5:a==='spark'?1.5:d===OPP[a]?2:1;
+const pic=(sp,cls='')=>`<img class="crit pic ${cls}" src="art/cards/${sp}.webp" alt="" data-sp="${sp}" data-c="${cls}" draggable="false">`;
+document.addEventListener('error',e=>{const t=e.target;if(t.classList&&t.classList.contains('pic'))t.outerHTML=art(t.dataset.sp,t.dataset.c)},true);
 const art=(sp,cls='')=>`<svg viewBox="0 0 120 120" class="crit ${cls}" aria-hidden="true">${ART[sp]()}</svg>`;
 const badge=el=>`<span class="el" style="--c:${EL[el].c}"><b>${EL[el].op}</b>${EL[el].n}</span>`;
 
@@ -518,7 +520,7 @@ function renderHome(){
   m.innerHTML=mapArt()+REG.map((r,i)=>{const lock=i>=S.unlocked;
     return`<button class="node${lock?' lock':''}" style="left:${r.x}%;top:${r.y}%" data-r="${i}" aria-pressed="${i===S.sel}" aria-label="Level ${i+1}, ${r.n}${lock?', locked':''}">${lock?'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="#13233a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#13233a" stroke-width="2.5"/></svg>':i+1}</button><span class="tag" style="left:${r.x}%;top:calc(${r.y}% + clamp(26px,4vw,36px))">${r.n}</span>`}).join('');
   renderRegion();
-  $('team').innerHTML=S.team.map(t=>`<div class="mate">${art(t.sp)}<span class="nm">${nm(t.sp)}</span>${badge(SP[t.sp].el)}<span style="font-size:14px">Level ${t.lvl}</span><div class="xp" title="XP to next level"><i style="width:${t.xp/need(t.lvl)*100}%"></i></div></div>`).join('');
+  $('team').innerHTML=S.team.map(t=>`<div class="mate">${pic(t.sp)}<span class="nm">${nm(t.sp)}</span>${badge(SP[t.sp].el)}<span style="font-size:14px">Level ${t.lvl}</span><div class="xp" title="XP to next level"><i style="width:${t.xp/need(t.lvl)*100}%"></i></div></div>`).join('');
   $('teamNote').textContent=`${S.team.length} of ${Object.keys(SP).length} critters befriended`;
 }
 function renderRegion(){
@@ -914,7 +916,7 @@ function renderBattle(){
   if(A3.on){A3.set('wild',w.sp,B.inv);A3.set('mine',t.sp)}
   infos();
   $('swap').innerHTML=S.team.map((m,i)=>{const e=eff(SP[m.sp].el,SP[w.sp].el),out=B.hp[i]<=0;
-    return`<button data-i="${i}" aria-pressed="${i===B.act}" id="sw${i}" class="${e>1?'strong':''}" ${out?'disabled':''}>${art(m.sp,out?'sleep':'')}<span>${nm(m.sp)}<br>${badge(SP[m.sp].el)}</span></button>`}).join('');
+    return`<button data-i="${i}" aria-pressed="${i===B.act}" id="sw${i}" class="${e>1?'strong':''}" ${out?'disabled':''}>${pic(m.sp,out?'sleep':'')}<span>${nm(m.sp)}<br>${badge(SP[m.sp].el)}</span></button>`}).join('');
   $('sw'+B.act)?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function infos(){
@@ -1031,9 +1033,9 @@ function win(){
   setTimeout(()=>dialog(`<svg viewBox="0 0 120 120" style="width:120px" class="hop">${ART[friend?w.sp:t.sp]()}</svg>
    <h2>${friend?`${SP[w.sp].n} wants to be friends!`:'You won!'}</h2>
    ${friend?`<p style="margin:0">${SP[w.sp].about} It joined your team and uses ${badge(el)} power.</p>`:''}
-   ${news.length?`<ul class="news">${news.map(([sp,txt])=>`<li>${sp?art(sp):''}<span>${txt}</span></li>`).join('')}</ul>`:''}
+   ${news.length?`<ul class="news">${news.map(([sp,txt])=>`<li>${sp?pic(sp):''}<span>${txt}</span></li>`).join('')}</ul>`:''}
    ${mins>=20?'<p style="margin:0">You have played for a while. Great time for a stretch and a snack!</p>':''}
-   <div class="row">${friend?'<button class="go" id="nameB">Give it a name</button>':''}<button class="${friend?'':'go'}" id="moreB">Battle again</button><button id="mapB">Back to map</button></div>`,()=>{bindEnd();if(friend)$('nameB').onclick=()=>nameDialog(w.sp,()=>dialog(`${art(w.sp,'hop')}<h2>Welcome to the team, ${nm(w.sp)}!</h2><div class="row"><button class="go" id="moreB">Battle again</button><button id="mapB">Back to map</button></div>`,bindEnd))}),900);
+   <div class="row">${friend?'<button class="go" id="nameB">Give it a name</button>':''}<button class="${friend?'':'go'}" id="moreB">Battle again</button><button id="mapB">Back to map</button></div>`,()=>{bindEnd();if(friend)$('nameB').onclick=()=>nameDialog(w.sp,()=>dialog(`${pic(w.sp,'hop')}<h2>Welcome to the team, ${nm(w.sp)}!</h2><div class="row"><button class="go" id="moreB">Battle again</button><button id="mapB">Back to map</button></div>`,bindEnd))}),900);
   function bindEnd(){$('moreB').onclick=()=>{closeDialog();startBattle(r)};$('mapB').onclick=()=>{closeDialog();goHome()}}
 }
 function lose(){
@@ -1056,7 +1058,7 @@ function startExplore(r){
   $('world').classList.toggle('three',ok3);$('photoB').hidden=!ok3;
   if(ok3)$('exMsg').textContent=`Tap the ground to walk with ${nm(S.team[0].sp)}. Walk up to a wild critter to try to catch it!`;
   else{const ws=[0,1,2].map(()=>wildFor(r));$('exMsg').textContent='Tap a wild critter to try to catch it!';
-    $('world').insertAdjacentHTML('beforeend',`<div class="pick3">${ws.map(w=>`<button data-sp="${w.sp}" data-l="${w.lvl}">${art(w.sp)}<span>Wild ${SP[w.sp].n}</span></button>`).join('')}</div>`);
+    $('world').insertAdjacentHTML('beforeend',`<div class="pick3">${ws.map(w=>`<button data-sp="${w.sp}" data-l="${w.lvl}">${pic(w.sp)}<span>Wild ${SP[w.sp].n}</span></button>`).join('')}</div>`);
     $('world').querySelectorAll('.pick3 button').forEach(b=>b.onclick=()=>startCatch(r,b.dataset.sp,+b.dataset.l))}
 }
 function catchEl(){const r=B.r,el=SP[B.w.sp].el,lv=r<3?['leaf','water']:r===3?['leaf','water','spark']:r===4?['leaf','water','spark','fire']:Object.keys(EL);
@@ -1110,15 +1112,15 @@ function catchWin(){
   save();
   const end=()=>dialog(`<svg viewBox="0 0 120 120" style="width:120px" class="hop">${ART[w.sp]()}</svg>
    <h2>${friend?`You caught ${SP[w.sp].n}!`:`Caught ${SP[w.sp].n}!`}</h2>${friend?`<p style="margin:0">${SP[w.sp].about} It joined your team.</p>`:''}
-   ${news.length?`<ul class="news">${news.map(([sp,txt])=>`<li>${sp?art(sp):''}<span>${txt}</span></li>`).join('')}</ul>`:''}
+   ${news.length?`<ul class="news">${news.map(([sp,txt])=>`<li>${sp?pic(sp):''}<span>${txt}</span></li>`).join('')}</ul>`:''}
    <div class="row">${friend?'<button class="go" id="nameB">Give it a name</button>':''}<button class="${friend?'':'go'}" id="moreB">Keep exploring</button><button id="mapB">Back to map</button></div>`,bind);
   function bind(){$('moreB').onclick=()=>{closeDialog();startExplore(r)};$('mapB').onclick=()=>{closeDialog();goHome()};
-    if(friend)$('nameB').onclick=()=>nameDialog(w.sp,()=>dialog(`${art(w.sp,'hop')}<h2>Welcome to the team, ${nm(w.sp)}!</h2><div class="row"><button class="go" id="moreB">Keep exploring</button><button id="mapB">Back to map</button></div>`,bind))}
+    if(friend)$('nameB').onclick=()=>nameDialog(w.sp,()=>dialog(`${pic(w.sp,'hop')}<h2>Welcome to the team, ${nm(w.sp)}!</h2><div class="row"><button class="go" id="moreB">Keep exploring</button><button id="mapB">Back to map</button></div>`,bind))}
   setTimeout(end,700);
 }
 function fled(){
   const w=B.w,r=B.r;B.busy=true;say(`${SP[w.sp].n} ran away!`);
-  const end=()=>dialog(`${art(w.sp)}<h2>It got away!</h2><p style="margin:0">Wild critters sometimes run off. Lots more are waiting out there.</p>
+  const end=()=>dialog(`${pic(w.sp)}<h2>It got away!</h2><p style="margin:0">Wild critters sometimes run off. Lots more are waiting out there.</p>
    <div class="row"><button class="go" id="moreB">Keep exploring</button><button id="mapB">Back to map</button></div>`,()=>{$('moreB').onclick=()=>{closeDialog();startExplore(r)};$('mapB').onclick=()=>{closeDialog();goHome()}});
   A3.on?A3.flee(end):end();
 }
@@ -1136,7 +1138,7 @@ document.addEventListener('keydown',e=>{if($('battle').hidden||!$('over').hidden
 function dialog(html,bind){$('overC').innerHTML=html;$('over').hidden=false;bind&&bind();$('overC').querySelector('input,button')?.focus()}
 function closeDialog(){$('over').hidden=true}
 function nameDialog(sp,after){
-  dialog(`${art(sp,'hop')}<h2>Give your buddy a name</h2><p style="margin:0">${SP[sp].about} Type any name you like.</p>
+  dialog(`${pic(sp,'hop')}<h2>Give your buddy a name</h2><p style="margin:0">${SP[sp].about} Type any name you like.</p>
   <input id="nameI" class="namei" maxlength="12" value="${nm(sp)}" aria-label="Buddy's name" autocomplete="off" spellcheck="false">
   <div class="row"><button class="go" id="nameOk">Save name</button><button id="nameKeep">Call it ${SP[sp].n}</button></div>`,()=>{
     const i=$('nameI');i.select();
@@ -1145,17 +1147,17 @@ function nameDialog(sp,after){
 }
 function starterPick(){
   dialog(`<h2>Choose your first buddy</h2><p style="margin:0">Your buddy battles wild critters with math power. You can befriend more along the way.</p>
-  <div class="picks">${['sprig','puddle'].map(s=>`<button data-s="${s}">${art(s)}<span class="nm">${SP[s].n}</span>${badge(SP[s].el)}<span>${SP[s].about} Attacks with ${SP[s].el==='leaf'?'adding':'taking away'} problems.</span></button>`).join('')}</div>`,
+  <div class="picks">${['sprig','puddle'].map(s=>`<button data-s="${s}">${pic(s)}<span class="nm">${SP[s].n}</span>${badge(SP[s].el)}<span>${SP[s].about} Attacks with ${SP[s].el==='leaf'?'adding':'taking away'} problems.</span></button>`).join('')}</div>`,
   ()=>$('overC').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.starter=b.dataset.s;addCritter(S.starter,1);save();sWin();nameDialog(S.starter,startPick)}));
 }
 function startPick(){
-  dialog(`${art(S.starter,'hop')}<h2>Where do you want to start, ${nm(S.starter)}?</h2>
+  dialog(`${pic(S.starter,'hop')}<h2>Where do you want to start, ${nm(S.starter)}?</h2>
   <div class="picks"><button data-o="1"><span class="nm">Level 1</span><span>Start at Maple Meadow and open each level by winning battles.</span></button>
   <button data-o="all"><span class="nm">All levels</span><span>I already know my abacus math. Open all 9 levels and turn on invisible mode.</span></button></div>`,
   ()=>$('overC').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(b.dataset.o==='all'){S.unlocked=REG.length;S.inv=true}save();closeDialog();renderHome()}));
 }
 $('cardsB').onclick=()=>dialog(`<h2>Critter cards</h2><p style="margin:0">${S.team.length} of ${Object.keys(SP).length} befriended · ${Object.keys(S.ghosts).length} ghost cards from invisible battles</p>
- <div class="cards">${Object.keys(SP).map(s=>{const o=owned(s),seen=S.seen[s],el=SP[s].el,strong=Object.keys(EL).filter(x=>eff(el,x)>1).map(x=>EL[x].n).join(', ');return o?`<div class="fc" data-fc><div class="in"><div class="front">${art(s)}<b class="f" style="font-size:18px">${o?nm(s):seen?SP[s].n:'???'}</b>${o&&S.nick[s]?`<span>${SP[s].n}</span>`:''}${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span>${S.ghosts[s]?'<span class="gtag">Ghost card</span>':''}${o?`<button class="rn" data-rn="${s}">Rename</button>`:''}</div><div class="back">${art(s)}<b class="f" style="font-size:18px">${SP[s].mv}</b><span>${SP[s].about}</span><span>${badge(el)} ${({leaf:'Adding',water:'Taking away',spark:'Mixed + and −',fire:'Times',ice:'Dividing'})[el]} problems</span><span>Super strong against: ${strong}</span><span style="opacity:.7">Tap to turn back</span></div></div>`:`<div class="no">${art(s)}<b class="f" style="font-size:18px">${o?nm(s):seen?SP[s].n:'???'}</b>${o&&S.nick[s]?`<span>${SP[s].n}</span>`:''}${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span>${S.ghosts[s]?'<span class="gtag">Ghost card</span>':''}${o?`<button class="rn" data-rn="${s}">Rename</button>`:''}</div>`}).join('')}</div>
+ <div class="cards">${Object.keys(SP).map(s=>{const o=owned(s),seen=S.seen[s],el=SP[s].el,strong=Object.keys(EL).filter(x=>eff(el,x)>1).map(x=>EL[x].n).join(', ');return o?`<div class="fc" data-fc><div class="in"><div class="front">${pic(s)}<b class="f" style="font-size:18px">${o?nm(s):seen?SP[s].n:'???'}</b>${o&&S.nick[s]?`<span>${SP[s].n}</span>`:''}${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span>${S.ghosts[s]?'<span class="gtag">Ghost card</span>':''}${o?`<button class="rn" data-rn="${s}">Rename</button>`:''}</div><div class="back">${pic(s)}<b class="f" style="font-size:18px">${SP[s].mv}</b><span>${SP[s].about}</span><span>${badge(el)} ${({leaf:'Adding',water:'Taking away',spark:'Mixed + and −',fire:'Times',ice:'Dividing'})[el]} problems</span><span>Super strong against: ${strong}</span><span style="opacity:.7">Tap to turn back</span></div></div></div>`:`<div class="no">${pic(s)}<b class="f" style="font-size:18px">${o?nm(s):seen?SP[s].n:'???'}</b>${o&&S.nick[s]?`<span>${SP[s].n}</span>`:''}${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span>${S.ghosts[s]?'<span class="gtag">Ghost card</span>':''}${o?`<button class="rn" data-rn="${s}">Rename</button>`:''}</div>`}).join('')}</div>
  <button id="closeB">Close</button>`,()=>{$('closeB').onclick=closeDialog;$('overC').querySelectorAll('[data-rn]').forEach(b=>b.onclick=e=>{e.stopPropagation();nameDialog(b.dataset.rn,()=>$('cardsB').onclick())});$('overC').querySelectorAll('[data-fc]').forEach(c=>c.onclick=()=>{c.classList.toggle('flip');sTap()})});
 $('grownB').onclick=()=>{
   const fs=Object.entries(S.facts),n=fs.reduce((s,[,f])=>s+f.n,0),ok=fs.reduce((s,[,f])=>s+f.ok,0);
