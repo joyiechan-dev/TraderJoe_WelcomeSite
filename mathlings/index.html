@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mathlings</title>
-<meta name="claude:search" content="A cute monster-battle math game for kids aged 6 to 10. Kids pick a buddy critter, travel a map of Canadian places, and battle wild critters by solving quick math problems: Leaf critters attack with addition, Water with subtraction, Fire with multiplication and Ice with division. Fast answers land critical hits, opposite elements are super strong, and won battles befriend new critters for a card collection. Bright, Pokémon-style creature-collecting RPG with a sky-blue look.">
+<meta name="claude:search" content="A cute monster-battle math game for kids. Kids pick a buddy critter, travel nine levels across Canadian places, and battle wild critters by solving math: Leaf adds, Water takes away, Spark solves mixed columns of numbers, Fire multiplies up to 2-digit by 2-digit, Ice divides up to 4-digit by 1-digit, plus invisible-abacus flash columns and decimals. Fast answers land critical hits and won battles befriend new critters. Bright, Pokémon-style creature-collecting RPG for abacus and mental math practice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -87,8 +87,8 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .panel{display:grid;gap:12px}
 #msg{min-height:52px;font-size:17px}
 #tip{background:#fff4c2;color:#3b2a00;border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-size:16px}
-.prob{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font:700 clamp(42px,8vw,64px)/1 Fredoka,sans-serif}
-.prob output{min-width:2.4ch;text-align:center;border:3px solid var(--line);border-radius:16px;background:var(--well);padding:2px 10px}
+.prob{display:flex;align-items:flex-end;justify-content:center;gap:12px;flex-wrap:wrap;font:700 clamp(42px,8vw,64px)/1 Fredoka,sans-serif}
+.prob output{min-width:2.4ch;max-width:100%;text-align:center;border:3px solid var(--line);border-radius:16px;background:var(--well);padding:2px 10px}
 .pow{position:relative;height:16px;border:3px solid var(--line);border-radius:10px;background:var(--well);overflow:hidden}
 .pow i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--sun)}
 .pow i.slow{background:#8fb3d4}
@@ -96,7 +96,11 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .powl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:-6px}
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .keys button{font:700 28px/1 Fredoka,sans-serif;min-height:56px}
-.keys .go{font-size:24px}
+.keys .go{font-size:24px;grid-column:1/-1}
+.vert{display:inline-grid;justify-items:end;font-size:.78em;line-height:1.05;padding:0 6px 6px;border-bottom:4px solid var(--ink)}
+.flash{font-size:1.35em}
+.ghost{opacity:.72;filter:drop-shadow(0 0 10px #fff)}
+#againB{min-height:44px}
 .swap{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
 .swap button{flex:none;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;font-size:15px;text-align:left;line-height:1.15}
 .swap button svg{width:42px;height:42px}
@@ -159,11 +163,13 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
       <h3>Each element has a math power</h3>
       <div class="rule"><span class="el" style="--c:#1e8a3c"><b>+</b>Leaf</span> adds</div>
       <div class="rule"><span class="el" style="--c:#2f6fe0"><b>−</b>Water</span> takes away</div>
+      <div class="rule"><span class="el" style="--c:#b26a00"><b>±</b>Spark</span> mixes + and − in a column</div>
       <div class="rule"><span class="el" style="--c:#e8590c"><b>×</b>Fire</span> multiplies</div>
       <div class="rule"><span class="el" style="--c:#0e8fc0"><b>÷</b>Ice</span> divides</div>
       <h3 style="margin-top:12px">Opposites are super strong</h3>
       <div class="rule"><span class="el" style="--c:#1e8a3c"><b>+</b>Leaf</span> and <span class="el" style="--c:#2f6fe0"><b>−</b>Water</span> beat each other.</div>
       <div class="rule"><span class="el" style="--c:#e8590c"><b>×</b>Fire</span> and <span class="el" style="--c:#0e8fc0"><b>÷</b>Ice</span> beat each other.</div>
+      <div class="rule"><span class="el" style="--c:#b26a00"><b>±</b>Spark</span> is strong against every other element.</div>
       <p style="margin:8px 0 0;color:var(--soft)">The same element is only half as strong. Answer fast for a critical hit!</p>
     </div>
   </section>
@@ -181,6 +187,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
     <div id="msg" aria-live="polite"></div>
     <div id="tip" hidden></div>
     <div class="prob"><span id="pq">1 + 1 =</span><output id="pa" aria-live="polite">?</output></div>
+    <div style="text-align:center"><button id="againB" hidden>See the numbers again</button></div>
     <div><div class="pow"><i id="pow"></i><em></em></div></div>
     <div class="powl"><span>Critical hit zone</span><span>Take your time</span></div>
     <div class="keys" id="keys"></div>
@@ -200,6 +207,9 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
   <radialGradient id="gBear" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ea9656"/><stop offset="1" stop-color="#963f14"/></radialGradient>
   <radialGradient id="gPorc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9c7a60"/><stop offset="1" stop-color="#4f3626"/></radialGradient>
   <radialGradient id="gSnow" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b6ddef"/></radialGradient>
+  <radialGradient id="gHog" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d9ab6a"/><stop offset="1" stop-color="#7a5022"/></radialGradient>
+  <radialGradient id="gCoon" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d3d9e2"/><stop offset="1" stop-color="#626b7a"/></radialGradient>
+  <linearGradient id="gSpark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff27a"/><stop offset="1" stop-color="#ffb800"/></linearGradient>
   <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ce68a"/><stop offset="1" stop-color="#25913d"/></linearGradient>
   <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad6ff"/><stop offset="1" stop-color="#2a72dc"/></linearGradient>
   <linearGradient id="gFire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf4a"/><stop offset="1" stop-color="#ff4a1c"/></linearGradient>
@@ -265,6 +275,19 @@ flurrbit:()=>`${shadow}<ellipse cx="46" cy="28" rx="9" ry="24" transform="rotate
 <ellipse cx="60" cy="74" rx="30" ry="30" fill="url(#gSnow)" ${O}/>
 <g stroke="#1ea7e0" stroke-width="2.5" stroke-linecap="round"><path d="M60 47V61M54 50.5L66 57.5M66 50.5L54 57.5"/></g>
 ${eyes(47,73,69)}${cheeks(38,82,81)}<path d="M57 78H63L60 81Z" fill="#ff8fa3"/>${mouth(60,84)}<rect x="57.5" y="86" width="5" height="5" rx="1" fill="#fff" stroke="#13233a" stroke-width="1.5"/>`,
+zapchuck:()=>`${shadow}<path d="M84 84L106 58H96L112 34L86 62H96L80 86Z" fill="url(#gSpark)" ${O}/>
+<circle cx="40" cy="44" r="8" fill="#9c6c34" ${O}/><circle cx="80" cy="44" r="8" fill="#9c6c34" ${O}/>
+<ellipse cx="45" cy="107" rx="11" ry="5.5" fill="#5e3c18" ${O}/><ellipse cx="75" cy="107" rx="11" ry="5.5" fill="#5e3c18" ${O}/>
+<ellipse cx="60" cy="72" rx="30" ry="34" fill="url(#gHog)" ${O}/>${shine(47,50)}<ellipse cx="60" cy="88" rx="17" ry="17" fill="#f4dfba"/>
+<path d="M56 29L63 29L58 37H65L54 49L57 41H51Z" fill="url(#gSpark)" stroke="#13233a" stroke-width="1.8" stroke-linejoin="round"/>
+<ellipse cx="60" cy="72" rx="13" ry="9" fill="#f4dfba" ${O}/><ellipse cx="60" cy="68" rx="4.5" ry="3.2" fill="#13233a"/>${eyes(48,72,58)}${cheeks(37,83,70)}${mouth(60,75)}
+<rect x="56" y="78" width="8" height="6" rx="1.5" fill="#fff" stroke="#13233a" stroke-width="1.5"/><path d="M60 78V84" stroke="#13233a" stroke-width="1.2"/>`,
+voltcoon:()=>`${shadow}${[[88,96,'#626b7a'],[96,84,'url(#gSpark)'],[102,71,'#626b7a'],[105,58,'url(#gSpark)'],[104,46,'#3a404b']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="10" fill="${c}" ${O}/>`).join('')}
+<path d="M34 52L32 24L54 40Z" fill="url(#gCoon)" ${O}/><path d="M36 45L35 31L46 40Z" fill="#3a404b"/><path d="M86 52L88 24L66 40Z" fill="url(#gCoon)" ${O}/><path d="M84 45L85 31L74 40Z" fill="#3a404b"/>
+<ellipse cx="46" cy="106" rx="10" ry="6" fill="#3a404b" ${O}/><ellipse cx="74" cy="106" rx="10" ry="6" fill="#3a404b" ${O}/>
+<ellipse cx="60" cy="73" rx="31" ry="30" fill="url(#gCoon)" ${O}/>${shine(46,54)}
+<path d="M29 64Q60 50 91 64Q88 79 74 75Q60 70 46 75Q32 79 29 64Z" fill="#2a2f38"/>
+<path d="M38 84Q60 96 82 84Q78 101 60 102Q42 101 38 84Z" fill="#f1f3f7"/><ellipse cx="60" cy="84" rx="4.5" ry="3.2" fill="#13233a"/>${eyes(47,73,65)}${cheeks(36,84,82)}${mouth(60,90)}`,
 polapup:()=>`${shadow}<path d="M42 46L46 22L54 38L60 12L66 38L74 22L78 46Z" fill="url(#gIce)" ${O}/>
 <circle cx="35" cy="50" r="11" fill="#f4fbff" ${O}/><circle cx="35" cy="50" r="5" fill="#bfe3f2"/><circle cx="85" cy="50" r="11" fill="#f4fbff" ${O}/><circle cx="85" cy="50" r="5" fill="#bfe3f2"/>
 <rect x="40" y="94" width="15" height="16" rx="7" fill="#e6f4fb" ${O}/><rect x="65" y="94" width="15" height="16" rx="7" fill="#e6f4fb" ${O}/>
@@ -279,37 +302,38 @@ const SP={
   embear:{n:'Embear',el:'fire',mv:'Ember Hug',about:'A bear cub with a cozy flame.'},
   torchupine:{n:'Torchupine',el:'fire',mv:'Spark Quills',about:'A porcupine with glowing quills.'},
   flurrbit:{n:'Flurrbit',el:'ice',mv:'Snow Hop',about:'An arctic hare who leaves snowflakes.'},
-  polapup:{n:'Polapup',el:'ice',mv:'Ice Pounce',about:'A polar cub with an icy crown.'}
+  polapup:{n:'Polapup',el:'ice',mv:'Ice Pounce',about:'A polar cub with an icy crown.'},
+  zapchuck:{n:'Zapchuck',el:'spark',mv:'Bolt Burrow',about:'A groundhog with a lightning tail.'},
+  voltcoon:{n:'Voltcoon',el:'spark',mv:'Static Swipe',about:'A raccoon with a crackly striped tail.'}
 };
-const EL={leaf:{n:'Leaf',op:'+',c:'#1e8a3c'},water:{n:'Water',op:'−',c:'#2f6fe0'},fire:{n:'Fire',op:'×',c:'#e8590c'},ice:{n:'Ice',op:'÷',c:'#0e8fc0'}};
+const EL={leaf:{n:'Leaf',op:'+',c:'#1e8a3c'},spark:{n:'Spark',op:'±',c:'#b26a00'},water:{n:'Water',op:'−',c:'#2f6fe0'},fire:{n:'Fire',op:'×',c:'#e8590c'},ice:{n:'Ice',op:'÷',c:'#0e8fc0'}};
 const OPP={leaf:'water',water:'leaf',fire:'ice',ice:'fire'};
-const eff=(a,d)=>d===OPP[a]?2:d===a?.5:1;
+const eff=(a,d)=>a===d?.5:a==='spark'?1.5:d===OPP[a]?2:1;
 const art=(sp,cls='')=>`<svg viewBox="0 0 120 120" class="crit ${cls}" aria-hidden="true">${ART[sp]()}</svg>`;
 const badge=el=>`<span class="el" style="--c:${EL[el].c}"><b>${EL[el].op}</b>${EL[el].n}</span>`;
 
 /* ---------- places ---------- */
-const LW=['sprig','maplit','puddle','loonie'];
+const LW=['sprig','maplit','puddle','loonie'],ALL=['sprig','maplit','puddle','loonie','zapchuck','voltcoon','embear','torchupine','flurrbit','polapup'];
 const REG=[
- {n:'Maple Meadow',lv:[1,3],pool:LW,learn:'Adding and taking away up to 10',x:12,y:74,
-  sky:['#7fd6ff','#e3f8ff'],far:'#8fd18a',near:'#69bf4a',deco:'tree'},
- {n:'Sparkle Lake',lv:[4,7],pool:LW,learn:'Adding and taking away up to 20',x:31,y:84,
-  sky:['#6cc9ff','#d8f3ff'],far:'#7da9c9',near:'#f1d7a2',deco:'lake'},
- {n:'Misty Rainforest',lv:[8,11],pool:LW,learn:'Two-digit adding and taking away',x:50,y:70,
-  sky:['#8fd8f0','#e0f7f2'],far:'#2f7d4a',near:'#4a9f5a',deco:'pines'},
- {n:'Snowy Prairie',lv:[12,15],pool:['flurrbit','polapup','flurrbit','polapup','maplit','loonie'],learn:'Times tables',gift:'embear',x:70,y:80,
-  sky:['#a9dcff','#f2fbff'],far:'#d0e6f3',near:'#ffffff',deco:'snow'},
- {n:'Northern Lights',lv:[15,18],pool:['embear','torchupine','embear','torchupine','sprig','puddle'],learn:'Dividing two-digit numbers by one-digit numbers',gift:'flurrbit',x:89,y:68,
-  sky:['#0f1a44','#2e4a92'],far:'#3b4f8f',near:'#dbeaf5',deco:'aurora'}
+ {n:'Maple Meadow',lv:[1,3],pool:LW,learn:'Adding and taking away up to 10',x:8,y:82,sky:['#7fd6ff','#e3f8ff'],far:'#8fd18a',near:'#69bf4a',deco:'tree'},
+ {n:'Sparkle Lake',lv:[4,7],pool:LW,learn:'Adding and taking away up to 20',x:25,y:87.5,sky:['#6cc9ff','#d8f3ff'],far:'#7da9c9',near:'#f1d7a2',deco:'lake'},
+ {n:'Misty Rainforest',lv:[8,11],pool:LW,learn:'Two-digit adding and taking away',x:42,y:76,sky:['#8fd8f0','#e0f7f2'],far:'#2f7d4a',near:'#4a9f5a',deco:'pines'},
+ {n:'Thunder Bay',lv:[10,13],pool:['zapchuck','voltcoon',...LW],learn:'Columns of three 2-digit numbers mixing + and −',gift:'zapchuck',x:58,y:86,sky:['#5b6fa8','#b9c6e8'],far:'#4a5f86',near:'#7fa05a',deco:'storm'},
+ {n:'Snowy Prairie',lv:[12,15],pool:['flurrbit','polapup','flurrbit','polapup','maplit','loonie','voltcoon'],learn:'Times tables, then 3-digit × 1-digit',gift:'embear',x:76,y:82,sky:['#a9dcff','#f2fbff'],far:'#d0e6f3',near:'#ffffff',deco:'snow'},
+ {n:'Northern Lights',lv:[15,18],pool:['embear','torchupine','embear','torchupine','sprig','puddle','zapchuck'],learn:'Dividing 2, 3 and 4-digit numbers by a 1-digit number',gift:'flurrbit',x:90,y:52,sky:['#0f1a44','#2e4a92'],far:'#3b4f8f',near:'#dbeaf5',deco:'aurora'},
+ {n:'Rocky Peaks',lv:[18,22],pool:ALL,learn:'2-digit × 2-digit, bigger division and four-number columns',x:68,y:40,sky:['#7fcfff','#e6f7ff'],far:'#8a8fa3',near:'#9a8a74',deco:'peaks'},
+ {n:'Foggy Harbour',lv:[22,26],pool:ALL,learn:'Invisible abacus: the numbers flash and disappear, so you work them out in your head',x:44,y:44,sky:['#9fb3c4','#e3ebf1'],far:'#7b8fa3',near:'#5d7a96',deco:'fog'},
+ {n:'Maple Market',lv:[24,28],pool:ALL,learn:'Adding and taking away decimals',x:20,y:44,sky:['#ffcf8a','#fff1d6'],far:'#d98f4e',near:'#c98b4e',deco:'market'}
 ];
 
 /* ---------- state ---------- */
-const fresh=()=>({starter:null,team:[],seen:{},wins:[0,0,0,0,0],unlocked:1,facts:{},day:{date:'',wins:0},streak:0,last:'',muted:false,battles:0,sel:0});
+const fresh=()=>({starter:null,team:[],seen:{},wins:[0,0,0,0,0,0,0,0,0],unlocked:1,listen:false,facts:{},day:{date:'',wins:0},streak:0,last:'',muted:false,battles:0,sel:0});
 let S=fresh(),B=null;
-function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(fresh(),v)}catch(e){}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(fresh(),v);while(S.wins.length<REG.length)S.wins.push(0)}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function ensureDay(){if(S.day.date!==today())S.day={date:today(),wins:0}}
 const owned=sp=>S.team.some(t=>t.sp===sp);
-const elOpen=el=>el==='fire'?S.unlocked>=4:el==='ice'?S.unlocked>=5:true;
+const elOpen=el=>el==='spark'?S.unlocked>=4:el==='fire'?S.unlocked>=5:el==='ice'?S.unlocked>=6:true;
 const need=l=>20+l*10;
 const maxP=l=>40+l*8,maxW=l=>30+l*8;
 function addCritter(sp,lvl){if(owned(sp))return false;S.team.push({sp,lvl:Math.max(1,lvl),xp:0});S.seen[sp]=1;return true}
@@ -326,12 +350,19 @@ const sWin=()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'triangle',.11,i
 
 /* ---------- problems ---------- */
 function skill(el,r){
-  if(el==='leaf'||el==='water')return{op:el==='leaf'?'+':'−',lvl:r===0?'s10':r===1?'s20':(r===2&&S.wins[2]<3?'d0':'d1')};
-  if(el==='fire')return{op:'×',lvl:Math.min(2,Math.floor(S.wins[3]/3))};
-  return{op:'÷',lvl:Math.min(2,Math.floor(S.wins[4]/3))};
+  const w=S.wins;
+  if(el==='leaf'||el==='water'){const op=el==='leaf'?'+':'−';
+    if(r===8)return{op,lvl:'dec'};
+    return{op,lvl:r===0?'s10':r===1?'s20':(r===2&&w[2]<3?'d0':'d1')}}
+  if(el==='spark')return{op:'±',lvl:r===7?pick([3,4]):r>=6?4:3};
+  if(el==='fire')return{op:'×',lvl:r>=6?pick(['3x1','2x2']):r===4&&w[4]<2?pick(['t1','t2']):pick(['t3','3x1'])};
+  return{op:'÷',lvl:r>=6?pick(['3d','4d']):w[5]<2?'2d':pick(['2d','3d','4d','3d'])};
 }
+const money=c=>(c/100).toFixed(2);
 function gen({op,lvl}){
   let a,b,ans,f,g=0;
+  if(lvl==='dec'){const r=c=>Math.random()<.5?c-c%10:c;a=r(rand(100,9999));b=r(op==='+'?rand(10,a<1000?99:999):rand(10,a-1));
+    const c=op==='+'?a+b:a-b,A=money(a),Bs=money(b);return{op,dec:true,rows:[A,(op==='−'?'−':'')+Bs],ans:c/100,fast:10000,k:`${A}${op}${Bs}`}}
   if(op==='+'){
     if(lvl==='s10'){a=rand(1,9);b=rand(1,10-a);f=4000}
     else if(lvl==='s20'){a=rand(2,10);b=rand(Math.max(1,11-a),10);f=6000;if(Math.random()<.5)[a,b]=[b,a]}
@@ -342,8 +373,15 @@ function gen({op,lvl}){
     else if(lvl==='s20'){a=rand(11,20);b=rand(2,Math.min(10,a-1));f=6500}
     else{do{a=rand(20,99);b=rand(10,a-1)}while(lvl==='d0'&&b%10>a%10&&g++<50);f=lvl==='d0'?9000:14000}
     ans=a-b}
-  else if(op==='×'){const T=[[2,5,10],[2,3,4,5,10],[1,2,3,4,5,6,7,8,9,10]][lvl];a=pick(T);b=rand(1,10);if(Math.random()<.5)[a,b]=[b,a];ans=a*b;f=lvl?6000:5000}
-  else{const D=lvl?[2,3,4,5,6,7,8,9]:[2,5];b=pick(D);const q=lvl<2?rand(Math.ceil(10/b),10):rand(Math.max(11,Math.ceil(10/b)),Math.floor(99/b));a=b*q;ans=q;f=lvl<2?7000:20000}
+  else if(op==='×'){
+    if(lvl==='3x1'){a=rand(101,999);b=rand(2,9);f=10000}
+    else if(lvl==='2x2'){a=rand(12,99);b=rand(12,99);f=25000}
+    else{const T={t1:[2,5,10],t2:[2,3,4,5,10],t3:[1,2,3,4,5,6,7,8,9,10]}[lvl];a=pick(T);b=rand(1,10);if(Math.random()<.5)[a,b]=[b,a];f=lvl==='t1'?5000:6000}
+    ans=a*b}
+  else if(op==='÷'){b=rand(2,9);const lo={'2d':10,'3d':100,'4d':1000}[lvl],q=rand(Math.ceil(lo/b),Math.floor((lo*10-1)/b));a=b*q;ans=q;f={'2d':7000,'3d':12000,'4d':18000}[lvl]}
+  else if(op==='±'){let t=rand(10,99);const rows=[String(t)];
+    for(let i=1;i<lvl;i++){if(t>=10&&Math.random()<.4){const x=rand(10,Math.min(99,t));t-=x;rows.push('−'+x)}else{const x=rand(10,99);t+=x;rows.push(String(x))}}
+    return{op,rows,ans:t,fast:lvl===3?10000:14000,k:rows.join(',')}}
   return{op,a,b,ans,fast:f,k:op==='×'?`${Math.min(a,b)}×${Math.max(a,b)}`:`${a}${op}${b}`};
 }
 function choose(sk){
@@ -360,6 +398,13 @@ function choose(sk){
 function record(p,ok,ms){const f=S.facts[p.k]||{n:0,ok:0,t:0};f.n++;if(ok){f.ok++;f.t=f.t?Math.round(f.t*.7+ms*.3):Math.round(ms)}S.facts[p.k]=f}
 function tip(p){
   const{a,b,ans,op}=p;
+  if(op==='±'){let t=+p.rows[0];const s=[];for(const r of p.rows.slice(1)){const v=+r.replace('−','-'),n=t+v;s.push(`${t} ${v<0?'−':'+'} ${Math.abs(v)} = ${n}`);t=n}return`One row at a time: ${s.join(', then ')}.`}
+  if(p.dec)return`Line up the decimal points and work like whole numbers: ${p.rows[0]} ${op} ${p.rows[1].replace('−','')} = ${ans.toFixed(2)}.`;
+  const parts=n=>String(n).split('').map((d,i,arr)=>+d*10**(arr.length-1-i)).filter(x=>x);
+  if(op==='×'&&Math.max(a,b)>10){const big=Math.max(a,b),sm=Math.min(a,b);
+    if(sm<10)return`Break it apart: ${parts(big).map(x=>`${x} × ${sm} = ${x*sm}`).join(', ')}. Add them up: ${ans}.`;
+    const t=sm-sm%10,o=sm%10;return`Break it apart: ${big} × ${t} = ${big*t}${o?` and ${big} × ${o} = ${big*o}`:''}. Add them up: ${ans}.`}
+  if(op==='÷'&&ans>10){const q=parts(ans);return`Split ${a} into ${q.map(x=>x*b).join(' + ')}. Divide each part by ${b}: ${q.join(' + ')} = ${ans}.`}
   if(op==='+'){
     if(a<=10&&b<=10&&ans>10){const big=Math.max(a,b),sm=Math.min(a,b),nd=10-big;return`Make a ten: ${big} + ${nd} = 10, then ${sm-nd} more makes ${ans}.`}
     if(a>=10&&b>=10){const t=a-a%10+(b-b%10),o=a%10+b%10;return`Tens first: ${a-a%10} + ${b-b%10} = ${t}. Then ones: ${a%10} + ${b%10} = ${o}. ${t} + ${o} = ${ans}.`}
@@ -368,35 +413,39 @@ function tip(p){
     if(b>=10){const m=a-(b-b%10);return`Take away the tens: ${a} − ${b-b%10} = ${m}. Then the ones: ${m} − ${b%10} = ${ans}.`}
     return`Count up from ${b} to ${a}. That's ${ans} steps, so ${a} − ${b} = ${ans}.`}
   if(op==='×'){const s=Math.min(a,b),n=Math.max(a,b),k=s<=5?s:n,m=s<=5?n:s;
-    return m<=10?`Skip count by ${m}, ${k} times: ${Array.from({length:k},(_,i)=>m*(i+1)).join(', ')}.`:`${a} groups of ${b} make ${ans}.`}
-  if(ans>=10&&ans>10){const tp=Math.floor(ans/10)*10*b,rest=a-tp;return`Split ${a} into ${tp} + ${rest}. ${tp} ÷ ${b} = ${tp/b} and ${rest} ÷ ${b} = ${rest/b}. Together that's ${ans}.`}
+    return m<=10?`Skip count by ${m}, ${k} time${k>1?'s':''}: ${Array.from({length:k},(_,i)=>m*(i+1)).join(', ')}.`:`${a} groups of ${b} make ${ans}.`}
   return`Think times: ${b} × ? = ${a}. ${b} × ${ans} = ${a}, so the answer is ${ans}.`;
 }
 
 /* ---------- home ---------- */
 function mapArt(){
-  const stars=Array.from({length:22},(_,i)=>`<circle cx="${820+((i*53)%175)}" cy="${20+((i*37)%170)}" r="${i%3?1.6:2.6}" fill="#fff" opacity=".85"/>`).join('');
-  const pines=(x0,n,y,h,c)=>Array.from({length:n},(_,i)=>{const x=x0+i*26+(i%2)*6,hh=h+(i%3)*14;return`<path d="M${x} ${y-hh}L${x+16} ${y}H${x-16}Z" fill="${c}" stroke="#13233a" stroke-width="2.5" stroke-linejoin="round"/>`}).join('');
+  const K='stroke="#13233a" stroke-width="3" stroke-linejoin="round"';
+  const stars=Array.from({length:22},(_,i)=>`<circle cx="${820+((i*53)%175)}" cy="${20+((i*37)%150)}" r="${i%3?1.6:2.6}" fill="#fff" opacity=".85"/>`).join('');
+  const pines=(x0,n,y,h,c)=>Array.from({length:n},(_,i)=>{const x=x0+i*26+(i%2)*6,hh=h+(i%3)*14;return`<path d="M${x} ${y-hh}L${x+16} ${y}H${x-16}Z" fill="${c}" ${K}/>`}).join('');
+  const stall=(x,c)=>`<rect x="${x}" y="232" width="54" height="30" fill="#fff3dc" ${K}/><path d="M${x-6} 232L${x+4} 212H${x+50}L${x+60} 232Z" fill="${c}" ${K}/><path d="M${x+14} 212L${x+10} 232M${x+27} 212V232M${x+40} 212L${x+44} 232" stroke="#fff" stroke-width="4"/>`;
   return`<svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-<linearGradient id="msky" x1="0" x2="1"><stop offset="0" stop-color="#8fdcff"/><stop offset=".6" stop-color="#b6e9ff"/><stop offset=".76" stop-color="#e3f5ff"/><stop offset=".84" stop-color="#2a3778"/><stop offset="1" stop-color="#121a45"/></linearGradient>
+<linearGradient id="msky" x1="0" x2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".3" stop-color="#9fe0ff"/><stop offset=".72" stop-color="#d8f2ff"/><stop offset=".84" stop-color="#2a3778"/><stop offset="1" stop-color="#121a45"/></linearGradient>
 <linearGradient id="aur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dffb2" stop-opacity="0"/><stop offset=".5" stop-color="#7dffb2" stop-opacity=".85"/><stop offset="1" stop-color="#ff7ad9" stop-opacity="0"/></linearGradient>
 <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fc0ff"/><stop offset="1" stop-color="#2a72dc"/></linearGradient></defs>
 <rect width="1000" height="560" fill="url(#msky)"/>${stars}
-<path d="M830 40Q880 120 860 220M880 30Q940 110 930 230M930 50Q985 120 975 210" stroke="url(#aur)" stroke-width="26" fill="none" stroke-linecap="round" opacity=".8"/>
-<circle cx="120" cy="80" r="40" fill="#ffd23f" stroke="#13233a" stroke-width="3"/>
-<path d="M0 300L80 230L150 270L230 190L320 260L420 150L520 240L600 170L690 250L780 180L860 240L940 170L1000 220V560H0Z" fill="#b9d3ea" stroke="#13233a" stroke-width="3" stroke-linejoin="round"/>
-<path d="M420 150L450 178L432 176L420 188L406 172L392 174Z M600 170L622 190L604 190Z M780 180L804 202L786 200Z M940 170L962 192L944 190Z" fill="#fff"/>
-<path d="M0 340Q100 300 200 330T420 330T640 340T820 320T1000 330V560H0Z" fill="#7ccf5b" stroke="#13233a" stroke-width="3"/>
-<path d="M600 336Q700 320 820 322T1000 330V560H600Z" fill="#f4fbff"/>
-<path d="M820 322Q910 312 1000 330V560H820Z" fill="#dbeaf5"/>
+<path d="M840 30Q890 100 870 190M890 22Q950 95 940 200M940 40Q990 105 982 185" stroke="url(#aur)" stroke-width="24" fill="none" stroke-linecap="round" opacity=".8"/>
+<circle cx="70" cy="70" r="36" fill="#ffd23f" ${K}/>
+<path d="M0 290L70 200L130 240L230 170L330 236L420 160L520 230L600 120L680 190L760 150L860 230L940 170L1000 210V560H0Z" fill="#b9d3ea" ${K}/>
+<path d="M600 120L628 154L610 150L600 162L588 150L574 154Z M760 150L782 176L764 174Z M420 160L444 186L426 184Z M230 170L252 194L236 192Z" fill="#fff"/>
+<ellipse cx="440" cy="276" rx="110" ry="30" fill="url(#lake)" ${K}/><rect x="492" y="196" width="18" height="64" fill="#fff" ${K}/><path d="M492 214H510M492 236H510" stroke="#e8553d" stroke-width="8"/><path d="M488 196H514L501 180Z" fill="#e8553d" ${K}/>
+<path d="M340 244Q440 228 540 246" stroke="#fff" stroke-width="12" fill="none" opacity=".55" stroke-linecap="round"/>
+${stall(140,'#e8553d')}${stall(212,'#2f6fe0')}
+<path d="M0 340Q100 300 200 330T420 330T640 340T820 320T1000 330V560H0Z" fill="#7ccf5b" ${K}/>
+<path d="M500 336Q560 330 640 340V560H500Z" fill="#6f9a52"/>
+<path d="M640 340Q720 326 820 322T1000 330V560H640Z" fill="#f4fbff"/>
 <path d="M200 330Q300 346 400 334V560H200Z" fill="#f1d7a2"/>
-<ellipse cx="305" cy="470" rx="105" ry="44" fill="url(#lake)" stroke="#13233a" stroke-width="3"/><ellipse cx="290" cy="458" rx="50" ry="6" fill="#fff" opacity=".45"/>
-<path d="M400 334Q500 322 600 336V560H400Z" fill="#3f9a55"/>
-${pines(418,7,350,70,'#24683c')}${pines(430,6,420,60,'#2f7d4a')}
-<rect x="62" y="300" width="14" height="60" fill="#8a5530" stroke="#13233a" stroke-width="3"/><circle cx="69" cy="290" r="38" fill="#e8553d" stroke="#13233a" stroke-width="3"/><circle cx="52" cy="276" r="12" fill="#ff8a5c" opacity=".7"/>
-<rect x="180" y="380" width="10" height="34" fill="#8a5530" stroke="#13233a" stroke-width="2.5"/><circle cx="185" cy="374" r="22" fill="#ff9f1c" stroke="#13233a" stroke-width="2.5"/>
-<path d="M640 410H780M650 392V430M690 392V430M730 392V430M770 392V430" stroke="#8a5530" stroke-width="5" stroke-linecap="round"/>
-<path d="M120 414C200 470 250 520 310 470S420 360 500 392S620 470 700 448S820 360 890 380" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round"/>
+<ellipse cx="255" cy="470" rx="95" ry="40" fill="url(#lake)" ${K}/><ellipse cx="240" cy="458" rx="46" ry="6" fill="#fff" opacity=".45"/>
+<path d="M330 336Q410 326 500 336V560H330Z" fill="#3f9a55"/>
+${pines(350,6,350,70,'#24683c')}${pines(360,5,410,56,'#2f7d4a')}
+<path d="M548 396a22 22 0 0 1 30-26a26 26 0 0 1 48 6a18 18 0 0 1 4 36H556a18 18 0 0 1-8-16z" fill="#5b6478" ${K}/><path d="M590 412L578 440H592L582 468L612 430H596L606 412Z" fill="#ffd23f" ${K}/>
+<rect x="50" y="300" width="14" height="60" fill="#8a5530" ${K}/><circle cx="57" cy="290" r="36" fill="#e8553d" ${K}/>
+<path d="M700 410H820M710 392V430M750 392V430M790 392V430" stroke="#8a5530" stroke-width="5" stroke-linecap="round"/>
+<path d="M80 460C160 520 200 520 250 490S360 410 420 425S520 500 580 480S700 440 760 460S890 380 900 290S760 200 680 225S520 270 440 245S280 230 200 250" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round"/>
 </svg>`;
 }
 function renderHome(){
@@ -405,7 +454,7 @@ function renderHome(){
   $('streak').textContent=(S.last===today()||S.last===dayOff(-1))?S.streak:0;
   const m=$('map');
   m.innerHTML=mapArt()+REG.map((r,i)=>{const lock=i>=S.unlocked;
-    return`<button class="node${lock?' lock':''}" style="left:${r.x}%;top:${r.y}%" data-r="${i}" aria-pressed="${i===S.sel}" aria-label="${r.n}${lock?', locked':''}">${lock?'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="#13233a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#13233a" stroke-width="2.5"/></svg>':i+1}</button><span class="tag" style="left:${r.x}%;top:calc(${r.y}% + clamp(26px,4vw,36px))">${r.n}</span>`}).join('');
+    return`<button class="node${lock?' lock':''}" style="left:${r.x}%;top:${r.y}%" data-r="${i}" aria-pressed="${i===S.sel}" aria-label="Level ${i+1}, ${r.n}${lock?', locked':''}">${lock?'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="#13233a"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#13233a" stroke-width="2.5"/></svg>':i+1}</button><span class="tag" style="left:${r.x}%;top:calc(${r.y}% + clamp(26px,4vw,36px))">${r.n}</span>`}).join('');
   renderRegion();
   $('team').innerHTML=S.team.map(t=>`<div class="mate">${art(t.sp)}<span class="nm">${SP[t.sp].n}</span>${badge(SP[t.sp].el)}<span style="font-size:14px">Level ${t.lvl}</span><div class="xp" title="XP to next level"><i style="width:${t.xp/need(t.lvl)*100}%"></i></div></div>`).join('');
   $('teamNote').textContent=`${S.team.length} of ${Object.keys(SP).length} critters befriended`;
@@ -414,10 +463,10 @@ function renderRegion(){
   const i=S.sel,r=REG[i],lock=i>=S.unlocked,w=S.wins[i];
   const els=[...new Set(r.pool.map(s=>SP[s].el))];
   const nx=REG[i+1];
-  $('region').innerHTML=`<h2>${r.n}</h2><p>${r.learn}. Wild critters here are level ${r.lv[0]} to ${r.lv[1]}.</p>
+  $('region').innerHTML=`<div style="color:var(--soft)">Level ${i+1}</div><h2>${r.n}</h2><p>${r.learn}. Wild critters grow with your team.</p>
    <div class="els">${els.map(badge).join('')}</div>
-   ${lock?`<p style="margin-top:12px">Win ${TO_UNLOCK} battles in ${REG[i-1].n} to open this place.</p>`:
-   nx?`<div style="margin-top:14px;font-size:15px">${Math.min(w,TO_UNLOCK)} of ${TO_UNLOCK} wins to open ${nx.n}</div><div class="prog"><i style="width:${Math.min(100,w/TO_UNLOCK*100)}%"></i></div>`:`<div style="margin-top:14px;font-size:15px">${w} wins here so far</div>`}
+   ${lock?`<p style="margin-top:12px">Win ${TO_UNLOCK} battles on Level ${i} to open this level.</p>`:
+   nx?`<div style="margin-top:14px;font-size:15px">${Math.min(w,TO_UNLOCK)} of ${TO_UNLOCK} wins to open Level ${i+2}</div><div class="prog"><i style="width:${Math.min(100,w/TO_UNLOCK*100)}%"></i></div>`:`<div style="margin-top:14px;font-size:15px">${w} wins here so far</div>`}
    ${r.gift&&!lock&&!owned(r.gift)?`<p>A ${EL[SP[r.gift].el].n} critter is waiting here to join you!</p>`:''}
    <button class="go" id="goB" ${lock?'disabled':''}>Find a wild critter</button>`;
   $('goB').onclick=()=>startBattle(i);
@@ -427,9 +476,9 @@ $('map').addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)re
 /* ---------- battle ---------- */
 function startBattle(r){
   ensureDay();const R=REG[r],intro=[];
-  if(R.gift&&addCritter(R.gift,Math.max(avgLvl(),R.lv[0]-3)))intro.push(`${SP[R.gift].n} joined your team! It uses ${EL[SP[R.gift].el].n} power: ${EL[SP[R.gift].el].op} problems.`);
+  if(R.gift&&addCritter(R.gift,avgLvl()))intro.push(`${SP[R.gift].n} joined your team! It uses ${EL[SP[R.gift].el].n} power: ${EL[SP[R.gift].el].op} problems.`);
   let sp=S.battles===0?(SP[S.starter].el==='leaf'?'puddle':'sprig'):pick(R.pool);
-  const top=Math.max(...S.team.map(t=>t.lvl)),lvl=S.battles===0?1:Math.max(1,Math.min(R.lv[1],Math.max(R.lv[0]-4,top+rand(-2,1))));
+  const top=Math.max(...S.team.map(t=>t.lvl)),lvl=S.battles===0?1:Math.max(1,Math.min(R.lv[1],top+rand(-2,1)));
   B={r,w:{sp,lvl,hp:maxW(lvl),max:maxW(lvl)},act:0,hp:S.team.map(t=>maxP(t.lvl)),turn:0,retry:[],p:null,inp:'',busy:false,start:Date.now()};
   if(R.gift){const gi=S.team.findIndex(t=>t.sp===R.gift);if(gi>=0)B.act=gi}
   save();$('home').hidden=true;$('battle').hidden=false;scrollTo(0,0);
@@ -447,6 +496,10 @@ function drawArena(){
   if(R.deco==='lake')deco=`<path d="M0 150Q200 136 400 150V275H0Z" fill="url(#gWater)"/><path d="M60 170H120M250 190H330M160 230H230" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>`;
   if(R.deco==='pines')deco=[20,60,330,370,395].map((x,i)=>`<path d="M${x} ${60+i%2*14}L${x+22} 150H${x-22}Z" fill="#24683c" stroke="#13233a" stroke-width="2.5"/>`).join('');
   if(R.deco==='snow')deco=Array.from({length:18},(_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%140}" r="${2+i%3}" fill="#fff"/>`).join('');
+  if(R.deco==='storm')deco=`<path d="M40 70a20 20 0 0 1 28-22a24 24 0 0 1 44 6a16 16 0 0 1 4 32H50a16 16 0 0 1-10-16z" fill="#5b6478" stroke="#13233a" stroke-width="2.5"/><path d="M80 86L70 110H82L74 134L100 102H86L94 86Z" fill="#ffd23f" stroke="#13233a" stroke-width="2"/><path d="M290 40a16 16 0 0 1 24-18a20 20 0 0 1 36 6a14 14 0 0 1 2 26H298a14 14 0 0 1-8-14z" fill="#6b748a" stroke="#13233a" stroke-width="2.5"/>`;
+  if(R.deco==='peaks')deco=`<path d="M0 150L70 40L140 150Z M250 150L330 30L400 150Z" fill="#7d8296" stroke="#13233a" stroke-width="2.5" stroke-linejoin="round"/><path d="M70 40L88 68L70 62L54 68Z M330 30L350 62L330 56L312 62Z" fill="#fff"/>`;
+  if(R.deco==='fog')deco=`<rect x="330" y="70" width="18" height="80" fill="#fff" stroke="#13233a" stroke-width="2.5"/><path d="M330 92H348M330 116H348" stroke="#e8553d" stroke-width="8"/><path d="M326 70H352L339 54Z" fill="#e8553d" stroke="#13233a" stroke-width="2.5"/><path d="M0 120Q100 100 200 120T400 115M0 200Q120 180 240 200T400 195" stroke="#fff" stroke-width="22" fill="none" opacity=".6" stroke-linecap="round"/>`;
+  if(R.deco==='market')deco=[30,110,290].map((x,i)=>`<rect x="${x}" y="110" width="70" height="40" fill="#fff3dc" stroke="#13233a" stroke-width="2.5"/><path d="M${x-8} 110L${x+6} 84H${x+64}L${x+78} 110Z" fill="${['#e8553d','#2f6fe0','#1e8a3c'][i]}" stroke="#13233a" stroke-width="2.5"/>`).join('');
   if(R.deco==='aurora')deco=`<path d="M0 60Q100 10 200 50T400 30" stroke="#7dffb2" stroke-width="22" fill="none" opacity=".55"/><path d="M0 90Q120 50 220 80T400 60" stroke="#ff7ad9" stroke-width="14" fill="none" opacity=".4"/>`+Array.from({length:16},(_,i)=>`<circle cx="${(i*71)%400}" cy="${(i*29)%60}" r="1.6" fill="#fff"/>`).join('');
   $('bg').innerHTML=`<defs><linearGradient id="asky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${R.sky[0]}"/><stop offset="1" stop-color="${R.sky[1]}"/></linearGradient></defs>
   <rect width="400" height="275" fill="url(#asky)"/><path d="M0 140L60 100L120 130L190 80L260 125L330 90L400 120V275H0Z" fill="${R.far}" stroke="#13233a" stroke-width="2.5" stroke-linejoin="round"/>
@@ -456,7 +509,7 @@ function drawArena(){
 function hpCls(h,m){const r=h/m;return r<=.25?'low':r<=.5?'mid':''}
 function renderBattle(){
   const w=B.w,t=S.team[B.act];
-  $('wildS').innerHTML=art(w.sp);$('mineS').innerHTML=art(t.sp);
+  $('wildS').innerHTML=art(w.sp,B.r===7?'ghost':'');$('mineS').innerHTML=art(t.sp);
   infos();
   $('swap').innerHTML=S.team.map((m,i)=>{const e=eff(SP[m.sp].el,SP[w.sp].el),out=B.hp[i]<=0;
     return`<button data-i="${i}" aria-pressed="${i===B.act}" id="sw${i}" class="${e>1?'strong':''}" ${out?'disabled':''}>${art(m.sp,out?'sleep':'')}<span>${SP[m.sp].n}<br>${badge(SP[m.sp].el)}</span></button>`}).join('');
@@ -469,20 +522,44 @@ function infos(){
 }
 function say(t){$('msg').textContent=t}
 let powT=null;
-function newProb(){
-  const t=S.team[B.act];B.p=choose(skill(SP[t.sp].el,B.r));B.inp='';B.busy=false;B.t0=performance.now();
-  const p=B.p;$('pq').textContent=`${p.a} ${p.op} ${p.b} =`;$('pa').textContent='?';
-  const bar=$('pow'),dur=p.fast/.4;
+function show(p){
+  if(p.rows)$('pq').innerHTML=`<span class="vert">${p.rows.map(r=>`<span>${r}</span>`).join('')}</span> =`;
+  else $('pq').textContent=`${p.a} ${p.op} ${p.b} =`;
+}
+function runBar(p){
+  const bar=$('pow'),dur=p.fast/.4;B.t0=performance.now();
   bar.className='';bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;
   bar.style.transition=`width ${dur}ms linear`;bar.style.width='0%';
   clearTimeout(powT);powT=setTimeout(()=>bar.classList.add('slow'),p.fast);
+}
+function speak(t,cb){let done=false;const fin=()=>{if(!done){done=true;cb()}};
+  try{const u=new SpeechSynthesisUtterance(t);u.rate=.95;u.lang='en-US';u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}
+  setTimeout(fin,3000)}
+function flash(p,done){
+  B.flashing=true;$('againB').hidden=true;const el=$('pq'),listen=S.listen&&'speechSynthesis'in window,ms=p.dec?1600:1100;let i=0;
+  const bar=$('pow');bar.style.transition='none';bar.style.width='100%';
+  const step=()=>{if(!B||B.p!==p)return;
+    if(i>=p.rows.length){el.innerHTML='Total =';B.flashing=false;$('againB').hidden=false;return done()}
+    const r=p.rows[i++];
+    if(listen){el.innerHTML='<span class="flash">Listen</span>';speak(r.replace('−','minus '),()=>setTimeout(step,250))}
+    else{el.innerHTML=`<span class="flash">${r}</span>`;setTimeout(()=>{if(B&&B.p===p){el.innerHTML='&nbsp;';setTimeout(step,200)}},ms)}};
+  step();
+}
+function newProb(){
+  const t=S.team[B.act];let p=choose(skill(SP[t.sp].el,B.r));
+  if(B.r===7&&!p.rows&&(p.op==='+'||p.op==='−'))p=Object.assign({},p,{rows:[String(p.a),(p.op==='−'?'−':p.op==='+'?'':p.op+' ')+p.b]});
+  B.p=p;B.inp='';B.busy=false;B.peeked=false;B.flashing=false;$('pa').textContent='?';$('againB').hidden=true;
+  if(B.r===7&&(p.op==='±'||p.op==='+'||p.op==='−'))flash(p,()=>runBar(p));
+  else{show(p);runBar(p)}
 }
 function boom(spot,text){const a=$('arena'),r=$(spot).getBoundingClientRect(),ar=a.getBoundingClientRect(),d=document.createElement('div');
   d.className='boom';d.textContent=text;d.style.left=(r.left-ar.left+r.width*.3)+'px';d.style.top=(r.top-ar.top)+'px';a.appendChild(d);setTimeout(()=>d.remove(),900)}
 function anim(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),500)}
 function answer(){
-  if(!B||B.busy||!B.inp)return;B.busy=true;clearTimeout(powT);
-  const p=B.p,ms=performance.now()-B.t0,ok=+B.inp===p.ans,fast=ms<=p.fast,slow=ms>p.fast/.4;
+  if(!B||B.busy||!B.inp||B.flashing||B.inp==='.')return;B.busy=true;clearTimeout(powT);
+  if(B.flashing)return;
+  const p=B.p,ms=performance.now()-B.t0,ok=Math.abs(parseFloat(B.inp)-p.ans)<1e-6,fast=ms<=p.fast&&!B.peeked,slow=ms>p.fast/.4;
+  const fmt=v=>p.dec?v.toFixed(2):v;
   record(p,ok,ms);B.turn++;
   const t=S.team[B.act],me=SP[t.sp],e=eff(me.el,SP[B.w.sp].el);
   $('pow').style.transition='none';
@@ -490,13 +567,13 @@ function answer(){
     $('tip').hidden=true;
     const d=Math.max(1,Math.round((8+t.lvl*2)*e*(fast?1.5:1)));
     B.w.hp=Math.max(0,B.w.hp-d);giveXP(t,fast?9:6);
-    $('pa').textContent=p.ans;anim($('mineS'),'lungeR');setTimeout(()=>{anim($('wildS'),'hit');boom('wildS',fast?`Critical! −${d}`:`−${d}`);sHit(fast);infos()},220);
+    $('pa').textContent=fmt(p.ans);if(p.rows)show(p);anim($('mineS'),'lungeR');setTimeout(()=>{anim($('wildS'),'hit');boom('wildS',fast?`Critical! −${d}`:`−${d}`);sHit(fast);infos()},220);
     say(`${me.n} used ${me.mv}! ${fast?'Lightning fast, critical hit! ':''}${e>1?'Super strong!':e<1?'Not very strong. Try an opposite element!':''}${slow?'':` Wild ${SP[B.w.sp].n} couldn't hit back!`}`);
     setTimeout(()=>{if(B.w.hp<=0)return win();if(slow)wildTurn('That took a while, so the wild critter attacks too.');else newProb()},1300);
   }else{
     B.retry.push({p,due:B.turn+2});
     $('pa').textContent=B.inp;
-    $('tip').hidden=false;$('tip').textContent=`${p.a} ${p.op} ${p.b} = ${p.ans}. ${tip(p)}`;
+    if(p.rows)show(p);$('tip').hidden=false;$('tip').textContent=`The answer is ${fmt(p.ans)}. ${tip(p)}`;
     say(`Oops, ${me.n}'s attack missed.`);sOuch();
     setTimeout(()=>wildTurn(''),1100);
   }
@@ -528,9 +605,9 @@ function win(){
   giveXP(t,20,news);S.team.forEach((m,i)=>{if(i!==B.act&&B.hp[i]>0)giveXP(m,6,news)});
   S.wins[r]++;S.battles++;S.day.wins++;
   if(S.day.wins===QUEST){S.streak=S.last===dayOff(-1)?S.streak+1:(S.last===today()?S.streak:1);S.last=today();news.push([null,`Daily quest done! ${S.streak} day streak.`])}
-  if(S.wins[r]>=TO_UNLOCK&&S.unlocked===r+1&&REG[r+1]){S.unlocked++;S.sel=r+1;news.push([null,`New place unlocked: ${REG[r+1].n}!`])}
+  if(S.wins[r]>=TO_UNLOCK&&S.unlocked===r+1&&REG[r+1]){S.unlocked++;S.sel=r+1;news.push([null,`Level ${r+2} unlocked: ${REG[r+1].n}!`])}
   const el=SP[w.sp].el;let friend=false;
-  if(!owned(w.sp)){if(elOpen(el)){addCritter(w.sp,Math.max(1,w.lvl-1));friend=true}else news.push([w.sp,`${SP[w.sp].n} waved goodbye. You can befriend ${EL[el].n} critters once you reach ${el==='ice'?REG[4].n:REG[3].n}.`])}
+  if(!owned(w.sp)){if(elOpen(el)){addCritter(w.sp,Math.max(1,w.lvl-1));friend=true}else news.push([w.sp,`${SP[w.sp].n} waved goodbye. You can befriend ${EL[el].n} critters once you reach Level ${el==='ice'?6:el==='fire'?5:4}.`])}
   else S.seen[w.sp]=1;
   save();
   const mins=Math.round((Date.now()-(window.__play0||Date.now()))/60000);
@@ -548,13 +625,14 @@ function lose(){
   <div class="row"><button class="go" id="againB">Try again</button><button id="mapB">Back to map</button></div>`,()=>{$('againB').onclick=()=>{closeDialog();startBattle(B.r)};$('mapB').onclick=()=>{closeDialog();goHome()}});
 }
 function goHome(){clearTimeout(powT);B=null;$('battle').hidden=true;$('home').hidden=false;$('tip').hidden=true;renderHome();scrollTo(0,0)}
+$('againB').onclick=()=>{if(!B||B.busy||B.flashing)return;B.peeked=true;flash(B.p,()=>{})};
 $('runB').onclick=()=>{if(B&&!B.busy)goHome()};
 $('swap').addEventListener('click',e=>{const b=e.target.closest('button');if(b)swapTo(+b.dataset.i)});
-$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','Del','0','Go'].map(k=>`<button data-k="${k}" class="${k==='Go'?'go':''}" aria-label="${k==='Del'?'Delete':k==='Go'?'Attack':k}">${k==='Go'?'Attack':k}</button>`).join('');
-function key(k){if(!B||B.busy)return;if(k==='Go')return answer();if(k==='Del')B.inp=B.inp.slice(0,-1);else if(B.inp.length<3)B.inp+=k;$('pa').textContent=B.inp||'?';sTap()}
+$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','.','0','Del','Go'].map(k=>`<button data-k="${k}" class="${k==='Go'?'go':''}" aria-label="${k==='Del'?'Delete':k==='Go'?'Attack':k==='.'?'Decimal point':k}">${k==='Go'?'Attack':k}</button>`).join('');
+function key(k){if(!B||B.busy||B.flashing)return;if(k==='Go')return answer();if(k==='Del')B.inp=B.inp.slice(0,-1);else if(k==='.'){if(!B.inp.includes('.'))B.inp+='.'}else if(B.inp.length<7)B.inp+=k;$('pa').textContent=B.inp||'?';sTap()}
 $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)});
 document.addEventListener('keydown',e=>{if($('battle').hidden||!$('over').hidden)return;
-  if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('Del');else if(e.key==='Enter'){e.preventDefault();key('Go')}});
+  if(/^[0-9.]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('Del');else if(e.key==='Enter'){e.preventDefault();key('Go')}});
 
 /* ---------- dialogs ---------- */
 function dialog(html,bind){$('overC').innerHTML=html;$('over').hidden=false;bind&&bind();$('overC').querySelector('button')?.focus()}
@@ -562,7 +640,13 @@ function closeDialog(){$('over').hidden=true}
 function starterPick(){
   dialog(`<h2>Choose your first buddy</h2><p style="margin:0">Your buddy battles wild critters with math power. You can befriend more along the way.</p>
   <div class="picks">${['sprig','puddle'].map(s=>`<button data-s="${s}">${art(s)}<span class="nm">${SP[s].n}</span>${badge(SP[s].el)}<span>${SP[s].about} Attacks with ${SP[s].el==='leaf'?'adding':'taking away'} problems.</span></button>`).join('')}</div>`,
-  ()=>$('overC').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.starter=b.dataset.s;addCritter(S.starter,1);save();closeDialog();renderHome();sWin()}));
+  ()=>$('overC').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.starter=b.dataset.s;addCritter(S.starter,1);save();sWin();startPick()}));
+}
+function startPick(){
+  dialog(`${art(S.starter,'hop')}<h2>Where do you want to start?</h2>
+  <div class="picks"><button data-o="1"><span class="nm">Level 1</span><span>Start at Maple Meadow and open each level by winning battles.</span></button>
+  <button data-o="all"><span class="nm">All levels</span><span>I already know my abacus math. Open all 9 levels now.</span></button></div>`,
+  ()=>$('overC').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(b.dataset.o==='all')S.unlocked=REG.length;save();closeDialog();renderHome()}));
 }
 $('cardsB').onclick=()=>dialog(`<h2>Critter cards</h2><p style="margin:0">${S.team.length} of ${Object.keys(SP).length} befriended</p>
  <div class="cards">${Object.keys(SP).map(s=>{const o=owned(s),seen=S.seen[s];return`<div class="${o?'':'no'}">${art(s)}<b class="f" style="font-size:18px">${o||seen?SP[s].n:'???'}</b>${o||seen?badge(SP[s].el):''}<span>${o?`Level ${S.team.find(t=>t.sp===s).lvl}`:'Not met yet'}</span></div>`}).join('')}</div>
@@ -575,10 +659,11 @@ $('grownB').onclick=()=>{
    <div><b>${n}</b> problems answered, <b>${n?Math.round(ok/n*100):0}%</b> right. ${S.battles} battles, ${S.wins.reduce((a,b)=>a+b,0)} wins.</div>
    <div>Facts to practise most (missed / tries):</div><div class="facts">${hard.length?hard.map(([k,f])=>`<span>${k.replace(/([+−×÷])/,' $1 ')}: ${f.n-f.ok}/${f.n}</span>`).join(''):'<span>None yet</span>'}</div>
    <div>The game repeats missed facts two turns later and picks weaker facts more often. Fast right answers count as critical hits; there is no time limit.</div>
-   <div>Places open after ${TO_UNLOCK} wins each. Times tables start at Snowy Prairie, division at Northern Lights.</div></div>
-   <div class="row"><button id="unlockB">Open all places</button><button id="resetB">Erase progress</button><button class="go" id="closeB">Close</button></div>`,
+   <div>Each level opens after ${TO_UNLOCK} wins on the one before. Level 4 adds mixed columns, Level 5 multiplication up to 3×1, Level 6 division up to 4÷1, Level 7 2×2 and four-number columns, Level 8 invisible (flashed) columns, Level 9 decimals.</div></div>
+   <div class="row"><button id="listenB" aria-pressed="${S.listen}">${S.listen?'Level 8 reads numbers aloud':'Level 8 flashes numbers'}</button><button id="unlockB">Open all levels</button><button id="resetB">Erase progress</button><button class="go" id="closeB">Close</button></div>`,
   ()=>{$('closeB').onclick=closeDialog;
-   $('unlockB').onclick=()=>{S.unlocked=REG.length;save();renderHome();$('unlockB').textContent='All places open'};
+   $('unlockB').onclick=()=>{S.unlocked=REG.length;save();renderHome();$('unlockB').textContent='All levels open'};
+   $('listenB').onclick=()=>{S.listen=!S.listen;save();$('listenB').textContent=S.listen?'Level 8 reads numbers aloud':'Level 8 flashes numbers';$('listenB').setAttribute('aria-pressed',S.listen)};
    $('resetB').onclick=()=>{if(!armed){armed=true;$('resetB').textContent='Tap again to erase';return}
      const m=S.muted;S=fresh();S.muted=m;save();closeDialog();renderHome();starterPick()}});
 };
