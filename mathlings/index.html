@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mathlings</title>
-<meta name="claude:search" content="A cute 3D creature-battle math game for kids learning abacus and mental math. Kids name a buddy critter, travel nine Canadian-themed levels and battle wild critters in a 3D arena by solving problems: adding, taking away, mixed columns, times, division and decimals, plus an invisible-abacus mode where numbers flash and vanish. Fast answers land critical hits and beaten critters join the team. Bright, toy-like, Pokémon-style creature-collecting RPG.">
+<meta name="claude:search" content="A cute 3D creature-catching and battle math game for kids learning abacus and mental math. Kids walk their buddy around nine Canadian-themed 3D worlds, find wild critters, and catch them by solving a problem to charge an abacus bead and swiping to throw it, or battle them in a 3D arena. Includes adding, taking away, mixed columns, times, division, decimals and an invisible-abacus mode. A toy-like, Pokémon Go-style collecting game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -160,6 +160,14 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .team>*{transition:transform .15s}.team>*:active{transform:scale(.95) rotate(-2deg)}
 .fc{perspective:700px;cursor:pointer}.fc .in{display:grid;transition:transform .55s;transform-style:preserve-3d}.fc.flip .in{transform:rotateY(180deg)}
 .fc .in>*{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;justify-items:center;align-content:start;gap:2px}.fc .back{transform:rotateY(180deg);align-content:center;gap:6px;text-align:center}
+.world{aspect-ratio:4/3;max-height:72vh}@media(min-width:900px){.world{aspect-ratio:16/9}}
+.exhead{margin:8px 0 12px}.exhead h2{margin:0;font-size:clamp(22px,4vw,30px)}.exmsg{font-weight:700;margin:12px 0 4px}.exnote{color:var(--soft);font-size:14px;margin:0}
+.pick3{position:absolute;inset:0;display:flex;gap:10px;align-items:center;justify-content:space-around;padding:12px}.pick3 button{display:grid;justify-items:center;gap:4px;width:30%;padding:8px}.pick3 svg{width:100%;height:auto}
+.throwb{position:absolute;left:3%;bottom:5%;z-index:3;font-size:20px;min-height:52px;padding:6px 22px}
+.go.alt{background:var(--sun);color:#13233a}
+.beads{display:flex;gap:5px;margin-top:4px}.beads i{width:16px;height:12px;border-radius:50%;background:#e8553d;border:2px solid #13233a}.beads i.u{background:#c9d6e2;opacity:.6}
+#battle.catching .swap,#battle.catching .swap+.brow>span{display:none}
+.arena{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -198,6 +206,13 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
   </section>
 </div></main>
 
+<main id="explore" class="band" hidden><div class="wrap">
+  <div class="brow exhead"><h2 id="exT"></h2><div class="row"><button id="photoB">Use a photo</button><button id="exHome">Back to map</button></div></div>
+  <section class="arena world" id="world"></section>
+  <p id="exMsg" class="exmsg"></p>
+  <p class="exnote">Use a photo: take or choose a picture (like your room), and the critters you try to catch will appear on it. The photo stays on this device.</p>
+  <input type="file" id="photoI" accept="image/*" capture="environment" hidden>
+</div></main>
 <main id="battle" class="band" hidden><div class="wrap bwrap">
   <section class="arena" id="arena">
     <svg class="bg" id="bg" viewBox="0 0 400 275" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -205,6 +220,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
     <div class="spot" id="mineS"></div>
     <div class="info" id="winfo"></div>
     <div class="info" id="minfo"></div>
+    <button class="go throwb" id="throwB" hidden>Throw!</button>
   </section>
   <section class="card panel">
     <div id="msg" aria-live="polite"></div>
@@ -445,6 +461,11 @@ function tip(p){
 }
 
 /* ---------- home ---------- */
+$('exHome').onclick=()=>goHome();
+$('photoB').onclick=()=>{if(A3.hasPhoto){A3.setPhoto(null);$('photoB').textContent='Use a photo'}else $('photoI').click()};
+$('photoI').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{if(A3.setPhoto(im))$('photoB').textContent='Photo on: tap to remove';URL.revokeObjectURL(u)};im.src=u;e.target.value=''};
+$('throwB').onclick=()=>doThrow(0);
 {const m=$('map');m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;m.style.setProperty('--ry',(x*8).toFixed(2)+'deg');m.style.setProperty('--rx',(9+y*-6).toFixed(2)+'deg')});m.addEventListener('pointerleave',()=>{m.style.setProperty('--ry','0deg');m.style.setProperty('--rx','9deg')})}
 function mapArt(){
   const K='stroke="#13233a" stroke-width="3" stroke-linejoin="round"';
@@ -498,8 +519,8 @@ function renderRegion(){
    ${r.gift&&!lock&&!owned(r.gift)?`<p>A ${EL[SP[r.gift].el].n} critter is waiting here to join you!</p>`:''}
    <button class="inv" id="invB" aria-pressed="${i===7||S.inv}" ${i===7?'disabled':''}><span>Invisible mode</span><b>${i===7?'Always on here':S.inv?'On':'Off'}</b></button>
    <p class="invnote">Numbers flash, then vanish, so you work them out on the abacus in your head. Double XP and ghost cards. Flash speed: ${(S.fms/1000).toFixed(2)} s per number.</p>
-   <button class="go" id="goB" ${lock?'disabled':''}>Find a wild critter</button>`;
-  $('goB').onclick=()=>startBattle(i);
+   <div class="row"><button class="go" id="goB" ${lock?'disabled':''}>Battle a wild critter</button><button class="go alt" id="exB" ${lock?'disabled':''}>Go exploring</button></div>`;
+  $('goB').onclick=()=>startBattle(i);$('exB').onclick=()=>startExplore(i);
   $('invB').onclick=()=>{S.inv=!S.inv;save();sTap();renderRegion()};
 }
 $('map').addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)return;S.sel=+b.dataset.r;save();sTap();renderHome()});
@@ -521,10 +542,10 @@ const A3=(()=>{
     OL=new T.MeshBasicMaterial({color:0x13233a,side:T.BackSide});
     scn.add(new T.HemisphereLight(0xffffff,0x6b7d99,.75));const sun=new T.DirectionalLight(0xffffff,.65);sun.position.set(-4,9,7);scn.add(sun);
     cv.addEventListener('pointerdown',down);addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);
-    new ResizeObserver(size).observe($('arena'));
+    const ro3=new ResizeObserver(size);ro3.observe($('arena'));ro3.observe($('world'));
     return true;
   }
-  function size(){if(!ren)return;const a=$('arena'),w=a.clientWidth,h=a.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  function size(){if(!ren)return;const a=cv.parentNode||$('arena'),w=a.clientWidth,h=a.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fitPhoto()}
   const M=(c,o)=>new T.MeshToonMaterial(Object.assign({color:c,gradientMap:grad},o||{}));
   const SPH=()=>SPH.g||(SPH.g=new T.SphereGeometry(1,28,18));
   function mesh(geo,mat,par,p,s,ol){const m=new T.Mesh(geo,mat);if(p)m.position.set(...p);if(s)typeof s==='number'?m.scale.setScalar(s):m.scale.set(...s);
@@ -536,7 +557,7 @@ const A3=(()=>{
     return new T.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:1})}
   /* ---- critter builder ---- */
   function critter(sp){
-    const g=new T.Group(),inner=new T.Group();g.add(inner);
+    const g=new T.Group(),bob=new T.Group(),inner=new T.Group();g.add(bob);bob.add(inner);
     let bd={sx:1,sy:1,sz:1,cy:1};
     const at=(u,v,out=0)=>{const w=Math.sqrt(Math.max(0,1-u*u-v*v)),n=new T.Vector3(u/bd.sx,v/bd.sy,w/bd.sz).normalize();
       return{p:new T.Vector3(u*bd.sx,v*bd.sy+bd.cy,w*bd.sz).addScaledVector(n,out),n}};
@@ -599,19 +620,19 @@ const A3=(()=>{
     };
     D[sp]();
     inner.traverse(o=>{if(o.isMesh)o.userData.base=o.material});
-    return{g,inner,eyes,shut,flames,sp,base:0,state:'',blink:2+Math.random()*3};
+    return{g,bob,inner,eyes,shut,flames,sp,base:0,state:'',blink:2+Math.random()*3};
   }
   /* ---- scenes ---- */
   function skyTex(a,b){const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,a);g.addColorStop(.75,b);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,4,256);return new T.CanvasTexture(c)}
   function pts(n,col,sz,box,op=1){const g=new T.BufferGeometry(),p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*box[0];p[i*3+1]=Math.random()*box[1];p[i*3+2]=(Math.random()-.5)*box[2]-4}
     g.setAttribute('position',new T.BufferAttribute(p,3));const m=new T.Points(g,new T.PointsMaterial({color:col,size:sz,transparent:true,opacity:op,depthWrite:false}));return m}
-  function build(R){
+  function build(R,plat){
     if(world){scn.remove(world);world.traverse(o=>{o.geometry&&o.geometry!==SPH.g&&o.geometry.dispose()})}
     world=new T.Group();scn.add(world);amb=[];
     scn.background=skyTex(R.sky[0],R.sky[1]);scn.fog=new T.Fog(R.sky[1],R.deco==='fog'?7:16,R.deco==='fog'?24:40);
     const gnd=new T.Mesh(new T.CircleGeometry(40,48),M(R.near));gnd.rotation.x=-Math.PI/2;world.add(gnd);
     [[-14,-16,7,4],[-4,-19,8,5.5],[7,-17,7,4.5],[16,-15,6,3.5]].forEach(([x,z,s,h])=>ball(world,R.far,[s,h,3.5],[x,0,z],.12));
-    Object.values(POS).forEach(p=>{const d=mesh(new T.CylinderGeometry(1.35,1.45,.22,32),M(new T.Color(R.near).multiplyScalar(.85)),world,[p[0],.05,p[2]],null,.05)});
+    if(plat)Object.values(POS).forEach(p=>{const d=mesh(new T.CylinderGeometry(1.35,1.45,.22,32),M(new T.Color(R.near).multiplyScalar(.85)),world,[p[0],.05,p[2]],null,.05)});
     const W=(f)=>f(world);
     ({tree:()=>{const t=mesh(new T.CylinderGeometry(.35,.45,3,10),M(0x8a5530),world,[-7.5,1.5,-9],null,.05);[[-7.5,3.6,-9,1.7],[-8.6,3,-8.6,1.1],[-6.4,3.1,-9.1,1.2]].forEach(([x,y,z,s])=>ball(world,0xe8553d,s,[x,y,z]));
           ball(world,0xffd23f,1.1,[7,7.5,-14],.1,{emissive:0xffc400,emissiveIntensity:.5});amb.push({o:pts(40,0xe8553d,.16,[18,7,10]),k:'fall'})},
@@ -662,10 +683,11 @@ const A3=(()=>{
       m.visible=false;scn.add(m);
       tween(RM.matches?1:240,k=>{m.visible=true;const e=ease(k);m.position.lerpVectors(a,b,e);m.position.y+=Math.sin(Math.PI*e)*1.1;m.rotation.z+=.4;m.rotation.y+=.3},()=>{scn.remove(m);if(i===n-1)burst(b,col,big?26:14,big?4.5:3)},60+i*70)}
   }
-  function hearts(who){const c=C[who];if(!c)return;const g=new T.Group();scn.add(g);const p=c.g.position;
+  function hearts(who){hearts2(C[who])}
+  function hearts2(c){if(!c)return;const g=new T.Group();scn.add(g);const p=c.g.position;
     for(let i=0;i<5;i++){const h=ball(g,0xff5c8a,.12,[p.x+(Math.random()-.5)*.8,p.y+1.8,p.z],0,{emissive:0xff3d7f,emissiveIntensity:.5});h.scale.setScalar(.2);h.userData.dx=(Math.random()-.5)*.6;h.userData.d=i*80}
     tween(1100,k=>g.children.forEach(h=>{const kk=Math.max(0,k-h.userData.d/1100);h.position.y=p.y+1.8+kk*1.6;h.position.x+=h.userData.dx*.01;h.scale.setScalar(.22*(1-kk)+.03)}),()=>scn.remove(g))}
-  function hop(who,n=1){const c=C[who];if(!c)return;tween(420*n,k=>{c.inner.position.y=Math.abs(Math.sin(k*Math.PI*n))*.55;const s=1+Math.sin(k*Math.PI*n*2)*.06;c.inner.scale.set(s,2-s,s)},()=>{c.inner.position.y=0;c.inner.scale.set(1,1,1)})}
+  function hop(who,n=1){hopC(C[who],n)}
   function pop(who){const c=C[who];if(!c)return;c.state='';c.eyes.visible=true;c.shut.visible=false;c.inner.rotation.z=0;
     tween(450,k=>{const s=k<.7?k/.7*1.12:1.12-(k-.7)/.3*.12;c.g.scale.setScalar(Math.max(.01,s))})}
   function sleep(who){const c=C[who];if(!c)return;c.state='sleep';c.eyes.visible=false;c.shut.visible=true;
@@ -673,42 +695,118 @@ const A3=(()=>{
   function screen(who){const c=C[who];if(!c||!cv)return null;const v=c.g.position.clone().add(new T.Vector3(0,2.3,0)).project(cam);return{x:(v.x+1)/2*cv.clientWidth,y:(1-v.y)/2*cv.clientHeight}}
   /* ---- input ---- */
   function down(e){drag={x:e.clientX,y:e.clientY,y0:tyaw,p0:pitch,moved:false,id:e.pointerId}}
-  function move(e){if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;
+  function move(e){if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;if(mode!=='battle')return;
     tyaw=Math.max(-.6,Math.min(.6,drag.y0-dx*.006));pitch=Math.max(-.15,Math.min(.3,drag.p0+dy*.003))}
-  function up(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(d.moved)return;
+  function up(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
+    if(mode==='catch'){const dy=d.y-e.clientY,dx=e.clientX-d.x;if(dy>35&&B&&B.ready)doThrow(dx/dy);return}
+    if(d.moved)return;
+    if(mode==='explore'&&EXP){const r=cv.getBoundingClientRect(),m=new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),ray=new T.Raycaster();ray.setFromCamera(m,cam);
+      for(const c of EXP.wild)if(ray.intersectObject(c.g,true).length){EXP.target=c.g.position.clone();return}
+      if(ray.intersectObject(EXP.p.g,true).length){hopC(EXP.p);hearts2(EXP.p);return}
+      const h=ray.intersectObject(world.children[0]);if(h.length){EXP.target=h[0].point.clone();EXP.mk.position.set(h[0].point.x,.06,h[0].point.z);EXP.mk.material.opacity=.9;tone(700,.05,'triangle',.05)}return}
     const r=cv.getBoundingClientRect(),m=new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),ray=new T.Raycaster();ray.setFromCamera(m,cam);
     for(const who of['mine','wild']){const c=C[who];if(c&&ray.intersectObject(c.g,true).length){tap(who);return}}}
   function tap(who){const c=C[who];if(!c||c.state)return;
     if(who==='mine'){hop('mine');hearts('mine');tone(988,.08,'triangle',.08);tone(1318,.12,'triangle',.08,.08)}
     else{const p=c.inner;tween(500,k=>{p.rotation.z=Math.sin(k*Math.PI*4)*.25*(1-k)});tone(520,.1,'square',.05)}}
+  /* ---- modes: explore & catch ---- */
+  let mode='battle',EXP=null,CAT=null,photo=null,lastT=0;
+  function clear(){[C.mine,C.wild].forEach(c=>c&&scn.remove(c.g));C.mine=C.wild=null;
+    if(EXP){scn.remove(EXP.p.g);EXP.wild.forEach(c=>scn.remove(c.g));EXP.mk&&scn.remove(EXP.mk);EXP=null}
+    if(CAT){scn.remove(CAT.g,CAT.bead,CAT.sh);CAT=null}tw=[]}
+  function idle(c,t,ph){
+    if(!RM.matches)c.bob.position.y=c.walk?Math.abs(Math.sin(t*11))*.22:c.state?0:(Math.sin(t*2.6+ph)+1)*.03;
+    if(!c.state){const bl=(t+ph)%4.2<.12;c.eyes.scale.y=bl?.15:1;c.eyes.position.y=bl?.88*.15:0}
+    if(!RM.matches)c.flames.forEach(f=>{const m=f.m;m.userData.s0=m.userData.s0||m.scale.clone();const s0=m.userData.s0;
+      if(f.k==='flame')m.scale.set(s0.x,s0.y*(1+Math.sin(t*14+f.ph)*.18),s0.z);if(f.k==='sway'||f.k==='ear')m.rotation.x=Math.sin(t*2+f.ph)*.12;if(f.k==='spin')m.rotation.y=t*1.2+f.ph;if(f.k==='zap')m.rotation.z=-.3+Math.sin(t*9)*.08})}
+  function hopC(c,n=1){if(!c)return;tween(420*n,k=>{c.inner.position.y=Math.abs(Math.sin(k*Math.PI*n))*.55;const s=1+Math.sin(k*Math.PI*n*2)*.06;c.inner.scale.set(s,2-s,s)},()=>{c.inner.position.y=0;c.inner.scale.set(1,1,1)})}
+  function explore(R,buddy,gen,meet){
+    if(!init())return false;const box=$('world');if(cv.parentNode!==box)box.prepend(cv);
+    clear();mode='explore';cv.style.touchAction='pan-y';build(R,false);size();
+    const tg=new T.ConeGeometry(.12,.45,5),tm=M(new T.Color(R.near).multiplyScalar(.72));
+    for(let i=0;i<80;i++){const a=Math.random()*6.283,r=1.5+Math.random()*13.5;mesh(tg,tm,world,[Math.cos(a)*r,.2,Math.sin(a)*r])}
+    const fl=[0xff8fa3,0xffd23f,0xffffff];for(let i=0;i<30;i++){const a=Math.random()*6.283,r=2+Math.random()*12;ball(world,fl[i%3],.11,[Math.cos(a)*r,.12,Math.sin(a)*r],0)}
+    const p=critter(buddy);p.g.position.set(0,0,3);scn.add(p.g);
+    const mk=new T.Mesh(new T.TorusGeometry(.45,.05,6,24),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));mk.rotation.x=Math.PI/2;mk.position.y=.06;scn.add(mk);
+    EXP={p,target:null,wild:[],gen,meet,met:false,mk};for(let i=0;i<3;i++)spawn();
+    cam.position.set(0,12,16);on=true;if(!raf)raf=requestAnimationFrame(frame);return true}
+  function spawn(){const w=EXP.gen(),c=critter(w.sp);c.w=w;let x,z,k=0;
+    do{const a=Math.random()*6.283,r=5+Math.random()*8;x=Math.cos(a)*r;z=Math.sin(a)*r}while(k++<30&&(EXP.p.g.position.distanceTo(new T.Vector3(x,0,z))<4||EXP.wild.some(o=>o.g.position.distanceTo(new T.Vector3(x,0,z))<3)));
+    c.g.position.set(x,0,z);const ring=new T.Mesh(new T.TorusGeometry(1,.06,6,32),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85}));ring.rotation.x=Math.PI/2;ring.position.y=.05;c.g.add(ring);c.ring=ring;
+    scn.add(c.g);EXP.wild.push(c);tween(450,k=>c.g.scale.setScalar(Math.max(.01,(k<.7?k/.7*1.1:1.1-(k-.7)/.3*.1)*.85)))}
+  function exFrame(t,dt){const E=EXP,p=E.p,pos=p.g.position;
+    if(E.target){const d=E.target.clone().sub(pos);d.y=0;const L=d.length();
+      if(L<.08){E.target=null;p.walk=false}else{p.walk=true;pos.addScaledVector(d.normalize(),Math.min(L,dt*3.4));p.g.rotation.y=Math.atan2(d.x,d.z)}}
+    const r=Math.hypot(pos.x,pos.z);if(r>14){pos.x*=14/r;pos.z*=14/r}
+    idle(p,t,0);E.mk.material.opacity=Math.max(0,E.mk.material.opacity-dt*1.2);
+    E.wild.forEach((c,i)=>{idle(c,t,i+1);c.g.rotation.y=Math.atan2(pos.x-c.g.position.x,pos.z-c.g.position.z);const s=1+Math.sin(t*3+i)*.12;c.ring.scale.set(s,s,s);
+      if(!E.met&&c.g.position.distanceTo(pos)<1.9){E.met=true;p.walk=false;E.target=null;hopC(c);tone(660,.1,'triangle',.08);tone(990,.14,'triangle',.08,.1);setTimeout(()=>E.meet(c.w.sp,c.w.lvl),550)}});
+    cam.position.lerp(new T.Vector3(pos.x,9.6,pos.z+9.6),.08);cam.lookAt(pos.x,.6,pos.z-1.4)}
+  function catchView(R,sp,ghost){
+    if(!init())return false;const a=$('arena');if(cv.parentNode!==a)a.prepend(cv);
+    clear();mode='catch';cv.style.touchAction='none';build(R,false);size();
+    mesh(new T.CylinderGeometry(1.4,1.5,.16,32),M(new T.Color(R.near).multiplyScalar(.85)),world,[0,.05,0],null,.05);
+    POS.wild=[0,0,0];set('wild',sp,ghost);C.wild.g.rotation.y=0;
+    const g=new T.Group();g.position.set(0,1.1,0);scn.add(g);
+    const om=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthTest:false}),im=new T.MeshBasicMaterial({color:ELC[SP[sp].el],transparent:true,opacity:.9,depthTest:false});
+    const outer=new T.Mesh(new T.TorusGeometry(1.3,.035,6,48),om),inner=new T.Mesh(new T.TorusGeometry(1.25,.08,8,48),im);outer.renderOrder=inner.renderOrder=5;g.add(outer,inner);
+    const bead=ball(null,0xe8553d,[.17,.125,.17],null,.03,{emissive:0xffc400,emissiveIntensity:0});ball(bead,0xffd23f,[1.02,.25,1.02],[0,0,0],0);
+    const hole=new T.Mesh(new T.CylinderGeometry(.18,.18,1.02,12),new T.MeshBasicMaterial({color:0x3b2a24}));bead.add(hole);scn.add(bead);
+    const sh=new T.Mesh(new T.CircleGeometry(1.1,32),new T.MeshBasicMaterial({color:0,transparent:true,opacity:.22,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.02;scn.add(sh);
+    CAT={g,ring:inner,om,im,bead,sh,base:new T.Vector3(0,1.3,4.2),q:0,ready:false};bead.position.copy(CAT.base);
+    applyPhoto();introT=0;on=true;if(!raf)raf=requestAnimationFrame(frame);return true}
+  function applyPhoto(){if(!CAT)return;const on=!!photo;world.visible=!on;CAT.sh.visible=on;
+    if(on){scn.background=photo;scn.fog=null;fitPhoto()}}
+  function fitPhoto(){if(!photo||!cv)return;const ca=cv.clientWidth/Math.max(1,cv.clientHeight),im=photo.image,ia=im.width/im.height;
+    photo.repeat.set(1,1);photo.offset.set(0,0);if(ia>ca){photo.repeat.x=ca/ia;photo.offset.x=(1-photo.repeat.x)/2}else{photo.repeat.y=ia/ca;photo.offset.y=(1-photo.repeat.y)/2}}
+  function catFrame(t){const c=CAT;c.q=.5+.5*Math.cos(t*3.3);const s=.3+.7*c.q;c.ring.scale.set(s,s,1);c.q=1-c.q;
+    c.im.opacity=c.ready?.95:.3;c.om.opacity=c.ready?.9:.3;
+    if(c.ready&&!c.flying){c.bead.material.emissiveIntensity=.35+Math.sin(t*7)*.25;c.bead.rotation.y=t*2}else if(!c.flying)c.bead.material.emissiveIntensity=0;
+    cam.position.set(Math.sin(t*.4)*.15,2.3,6.6);cam.lookAt(0,1.15,0)}
+  function throwBead(aim,hit,caught,wob,done){const c=CAT,b=c.bead,a=c.base.clone(),tgt=new T.Vector3(aim*2.2,1.15,.3);c.ready=false;c.flying=true;tone(520,.12,'triangle',.07);
+    if(!hit){const far=new T.Vector3(aim*6,.1,-5);tween(800,k=>{b.position.lerpVectors(a,far,k);b.position.y+=Math.sin(Math.PI*k)*2.2;b.rotation.x-=.3},()=>{b.position.copy(a);c.flying=false;done()});return}
+    const w=C.wild;
+    tween(520,k=>{b.position.lerpVectors(a,tgt,k);b.position.y+=Math.sin(Math.PI*k)*1.6;b.rotation.x-=.35},()=>{
+      burst(tgt,0xffffff,16,2.5);tone(880,.12,'triangle',.08);b.rotation.set(0,0,0);
+      tween(260,k=>w.g.scale.setScalar(Math.max(.01,1-k)));
+      const land=new T.Vector3(0,.24,.3);
+      tween(420,k=>{b.position.lerpVectors(tgt,land,k);b.position.y=land.y+(tgt.y-land.y)*(1-k)*(1-k)+Math.abs(Math.sin(k*Math.PI*2))*.25*(1-k)},()=>{
+        let i=0;const wobble=()=>{if(i++>=wob)return end();tone(300,.08,'square',.05);tween(440,k=>{b.rotation.z=Math.sin(k*Math.PI*2)*.5},()=>setTimeout(wobble,280))};setTimeout(wobble,250)},250)});
+    function end(){if(caught){burst(land2(),0xffd23f,30,3.5);[784,988,1175,1568].forEach((f,i)=>tone(f,.18,'triangle',.09,i*.09));c.flying=false;done();return}
+      burst(b.position.clone(),0xffffff,18,3);b.visible=false;tween(400,k=>w.g.scale.setScalar(Math.max(.01,k<.7?k/.7*1.1:1.1-(k-.7)/.3*.1)),()=>{b.position.copy(a);b.rotation.set(0,0,0);b.visible=true;c.flying=false;done()})}
+    function land2(){return b.position.clone().add(new T.Vector3(0,.3,0))}}
+  function flee(done){const w=C.wild;if(!w)return done();hopC(w,2);tween(900,k=>{w.g.position.z=-k*9;w.g.scale.setScalar(Math.max(.01,1-k*.7))},done,400)}
+  function setPhoto(img){if(!init())return false;if(photo){photo.dispose();photo=null}if(img){photo=new T.Texture(img);photo.needsUpdate=true}applyPhoto();if(!img&&CAT){world.visible=true;build(REG[B.r],false);mesh(new T.CylinderGeometry(1.4,1.5,.16,32),M(new T.Color(REG[B.r].near).multiplyScalar(.85)),world,[0,.05,0],null,.05);CAT.sh.visible=false}return true}
   /* ---- loop ---- */
   function frame(){
     raf=on?requestAnimationFrame(frame):0;if(!on)return;
-    const t=clk.getElapsedTime(),n=now();
+    const t=clk.getElapsedTime(),n=now(),dt=Math.min(.05,Math.max(0,t-lastT));lastT=t;
     for(let i=tw.length-1;i>=0;i--){const w=tw[i];if(n<w.t0)continue;const k=Math.min(1,(n-w.t0)/w.dur);w.fn(k);if(k>=1){tw.splice(i,1);w.done&&w.done()}}
-    for(const who of['mine','wild']){const c=C[who];if(!c)continue;
-      if(!c.state&&!RM.matches){const b=Math.sin(t*2.6+(who==='mine'?0:1.3));c.g.position.y=POS[who][1]+(b+1)*.03;}
-      if(!c.state){const bl=(t+(who==='wild'?1.7:0))%4.2<.12;c.eyes.scale.y=bl?.15:1;c.eyes.position.y=bl?.88*.15:0}
-      c.flames.forEach(f=>{if(RM.matches)return;const m=f.m;m.userData.s0=m.userData.s0||m.scale.clone();const s0=m.userData.s0;
-        if(f.k==='flame')m.scale.set(s0.x,s0.y*(1+Math.sin(t*14+f.ph)*.18),s0.z);if(f.k==='sway'||f.k==='ear')m.rotation.x=Math.sin(t*2+f.ph)*.12;if(f.k==='spin')m.rotation.y=t*1.2+f.ph;if(f.k==='zap')m.rotation.z=-.3+Math.sin(t*9)*.08})}
-    if(!RM.matches)amb.forEach(a=>{const o=a.o;
+    if(mode==='explore'&&EXP)exFrame(t,dt);
+    else if(mode==='catch'&&CAT){C.wild&&idle(C.wild,t,1.3);catFrame(t)}
+    else{for(const who of['mine','wild'])C[who]&&idle(C[who],t,who==='mine'?0:1.3);
+      const k=introT?Math.max(0,1-(n-introT)/1400):0;yaw+=(tyaw-yaw)*.12;if(!drag){tyaw*=.985;pitch*=.97}
+      const ya=yaw+ease(k)*.9,r=10.2+ease(k)*3,h=5.3+pitch*6+ease(k)*1.5;
+      cam.position.set(Math.sin(ya)*r+TGT[0],h,Math.cos(ya)*r+TGT[2]);cam.lookAt(...TGT)}
+    if(!RM.matches&&world&&world.visible)amb.forEach(a=>{const o=a.o;
       if(a.k==='snow'||a.k==='fall'||a.k==='rain'){const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-(a.k==='rain'?.25:a.k==='snow'?.02:.015);if(y<0)y+=a.k==='rain'?10:7;p.setY(i,y);if(a.k!=='rain')p.setX(i,p.getX(i)+Math.sin(t+i)*.004)}p.needsUpdate=true}
       if(a.k==='twinkle')o.material.opacity=.6+Math.sin(t*3)*.3;
       if(a.k==='wave'){const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,Math.sin(x*.25+t*.8+a.ph)*1.6)}p.needsUpdate=true;o.material.opacity=.35+Math.sin(t*.7+a.ph)*.15}
       if(a.k==='spin')o.rotation.y=t*.9;if(a.k==='drift')o.position.x=((o.position.x+.01+12)%24)-12;
-      if(a.k==='bolt'){const f=(t%3.6)<.18;o.visible=f}});
-    const k=introT?Math.max(0,1-(n-introT)/1400):0;yaw+=(tyaw-yaw)*.12;if(!drag){tyaw*=.985;pitch*=.97}
-    const ya=yaw+ease(k)*.9,r=10.2+ease(k)*3,h=5.3+pitch*6+ease(k)*1.5;
-    cam.position.set(Math.sin(ya)*r+TGT[0],h,Math.cos(ya)*r+TGT[2]);cam.lookAt(...TGT);
+      if(a.k==='bolt')o.visible=(t%3.6)<.18});
     if(shake>.005){cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake;shake*=.88}
     ren.render(scn,cam);
   }
   return{
     get on(){return on},
-    start(R){if(!init())return false;const a=$('arena');if(cv.parentNode!==a)a.prepend(cv);size();build(R);C.mine&&scn.remove(C.mine.g);C.wild&&scn.remove(C.wild.g);C.mine=C.wild=null;tw=[];
+    start(R){if(!init())return false;const a=$('arena');if(cv.parentNode!==a)a.prepend(cv);clear();mode='battle';cv.style.touchAction='pan-y';POS.mine=[-2.3,0,1.5];POS.wild=[2.2,0,-2.2];size();build(R,true);
       introT=RM.matches?0:now();on=true;if(!raf)raf=requestAnimationFrame(frame);return true},
     stop(){on=false},
-    set,sleep,pop,hearts,
+    set,sleep,pop,hearts,explore,catchView,throwBead,flee,setPhoto,
+    get ringQ(){return CAT?CAT.q:Math.random()},
+    ready(v){if(CAT)CAT.ready=v},
+    get hasPhoto(){return !!photo},
+    wildSpots(){return EXP?EXP.wild.map(c=>{const v=c.g.position.clone().add(new T.Vector3(0,.8,0)).project(cam);return{x:(v.x+1)/2*cv.clientWidth,y:(1-v.y)/2*cv.clientHeight}}):[]},
     fx(who,c){if(c==='lungeR'||c==='lungeL'){lunge(who);shot(who,B&&B.big)}else if(c==='hit')hit(who,B&&B.big&&who==='wild');else if(c==='popin')pop(who);else if(c==='hop')hop(who,2)},
     win(){hop('mine',2);hearts('mine')},
     screen
@@ -722,7 +820,7 @@ function startBattle(r){
   const top=Math.max(...S.team.map(t=>t.lvl)),lvl=S.battles===0?1:Math.max(1,Math.min(R.lv[1],top+rand(-2,1)));
   B={r,w:{sp,lvl,hp:maxW(lvl),max:maxW(lvl)},act:0,hp:S.team.map(t=>maxP(t.lvl)),turn:0,retry:[],p:null,inp:'',busy:false,start:Date.now(),inv:r===7||S.inv,run:0};
   if(R.gift){const gi=S.team.findIndex(t=>t.sp===R.gift);if(gi>=0)B.act=gi}
-  save();$('home').hidden=true;$('battle').hidden=false;scrollTo(0,0);
+  save();screenTo('battle');$('battle').classList.remove('catching');
   drawArena();renderBattle();
   const we=SP[sp].el,me=SP[S.team[B.act].sp].el;
   intro.push(`A wild ${SP[sp].n} appeared! It is a ${EL[we].n} critter.`);
@@ -747,7 +845,7 @@ function drawArena(){
   <rect width="400" height="275" fill="url(#asky)"/><path d="M0 140L60 100L120 130L190 80L260 125L330 90L400 120V275H0Z" fill="${R.far}" stroke="#13233a" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M0 150Q200 130 400 150V275H0Z" fill="${R.near}" stroke="#13233a" stroke-width="2.5"/>${deco}
   <ellipse cx="300" cy="128" rx="78" ry="16" fill="#000" opacity=".12"/><ellipse cx="96" cy="262" rx="96" ry="18" fill="#000" opacity=".12"/>`;
-  let ok3=false;try{ok3=A3.start(R)}catch(e){ok3=false}
+  let ok3=false;try{ok3=B.mode==='catch'?A3.catchView(R,B.w.sp,B.inv):A3.start(R)}catch(e){ok3=false}
   $('arena').classList.toggle('three',ok3);
 }
 function hpCls(h,m){const r=h/m;return r<=.25?'low':r<=.5?'mid':''}
@@ -761,6 +859,8 @@ function renderBattle(){
   $('sw'+B.act)?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function infos(){
+  if(B.mode==='catch'){const w=B.w;$('winfo').innerHTML=`<div class="nm"><span>Wild ${SP[w.sp].n}</span><span>Lv ${w.lvl}</span></div>${badge(SP[w.sp].el)}`;
+    $('minfo').innerHTML=`<div class="nm"><span>Abacus beads</span><span>${B.beads} left</span></div><div class="beads">${'<i></i>'.repeat(Math.max(0,B.beads))}${'<i class="u"></i>'.repeat(5-Math.max(0,B.beads))}</div>`;return}
   const w=B.w,t=S.team[B.act],h=Math.max(0,B.hp[B.act]),m=maxP(t.lvl);
   $('winfo').innerHTML=`<div class="nm"><span>Wild ${SP[w.sp].n}</span><span>Lv ${w.lvl}</span></div>${badge(SP[w.sp].el)}<div class="hp"><i class="${hpCls(w.hp,w.max)}" style="width:${w.hp/w.max*100}%"></i></div>`;
   $('minfo').innerHTML=`<div class="nm"><span>${nm(t.sp)}</span><span>Lv ${t.lvl}</span></div>${badge(SP[t.sp].el)}<div class="hp"><i class="${hpCls(h,m)}" style="width:${h/m*100}%"></i></div><div style="font-size:13px;margin-top:2px">${h} / ${m} HP</div>`;
@@ -795,7 +895,7 @@ function flash(p,done){
   step();
 }
 function newProb(){
-  const t=S.team[B.act];let p=choose(skill(SP[t.sp].el,B.r));
+  const t=S.team[B.act];let p=choose(skill(B.mode==='catch'?catchEl():SP[t.sp].el,B.r));B.ready=false;A3.ready(false);$('throwB').hidden=true;goKey('Attack');if(B.mode==='catch'&&B.turn)setTimeout(()=>$('pq').scrollIntoView({behavior:RMQ.matches?'auto':'smooth',block:'nearest'}),50);
   if(B.inv&&!p.rows&&(p.op==='+'||p.op==='−'))p=Object.assign({},p,{rows:[String(p.a),(p.op==='−'?'−':'')+p.b]});
   B.p=p;B.inp='';B.busy=false;B.peeked=false;B.flashing=false;$('pa').textContent='?';$('peekB').hidden=true;
   $('fsp').hidden=!B.inv;$('fsp').textContent=`Flash speed: ${(S.fms/1000).toFixed(2)} s per number`;
@@ -808,6 +908,7 @@ function boom(spot,text){const a=$('arena'),r=$(spot).getBoundingClientRect(),ar
 function banner(text,cls){const a=$('arena'),d=document.createElement('div');d.className='banner '+(cls||'');d.textContent=text;a.appendChild(d);setTimeout(()=>d.remove(),1300)}
 function anim(el,c){if(A3.on&&(el.id==='wildS'||el.id==='mineS'))return A3.fx(el.id==='wildS'?'wild':'mine',c);el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),500)}
 function answer(){
+  if(B&&B.mode==='catch'&&B.ready)return doThrow(0);
   if(!B||B.busy||!B.inp||B.flashing||B.inp==='.')return;B.busy=true;clearTimeout(powT);
   if(B.flashing)return;
   const p=B.p,ms=performance.now()-B.t0,ok=Math.abs(parseFloat(B.inp)-p.ans)<1e-6,fast=ms<=p.fast&&!B.peeked,slow=ms>p.fast/.4;
@@ -816,6 +917,7 @@ function answer(){
   let sp='';
   if(B.inv&&!B.peeked){if(ok){if(++B.run>=3){B.run=0;S.fms=Math.max(250,Math.round(S.fms*.88));sp=' Flash speed up!'}}else{B.run=0;S.fms=Math.min(2500,Math.round(S.fms*1.15))}}
   else if(!ok)B.run=0;
+  if(B.mode==='catch')return catchAns(ok,fast,slow,p,fmt,sp);
   const t=S.team[B.act],me=SP[t.sp],e=eff(me.el,SP[B.w.sp].el);
   $('pow').style.transition='none';
   if(ok){
@@ -860,9 +962,7 @@ function win(){
   const news=[],w=B.w,r=B.r,t=S.team[B.act];
   $('wildS').firstElementChild.classList.add('sleep');A3.on&&(A3.sleep('wild'),A3.win());sWin();
   giveXP(t,B.inv?40:20,news);S.team.forEach((m,i)=>{if(i!==B.act&&B.hp[i]>0)giveXP(m,6,news)});
-  S.wins[r]++;S.battles++;S.day.wins++;
-  if(S.day.wins===QUEST){S.streak=S.last===dayOff(-1)?S.streak+1:(S.last===today()?S.streak:1);S.last=today();news.push([null,`Daily quest done! ${S.streak} day streak.`])}
-  if(S.wins[r]>=TO_UNLOCK&&S.unlocked===r+1&&REG[r+1]){S.unlocked++;S.sel=r+1;news.push([null,`Level ${r+2} unlocked: ${REG[r+1].n}!`])}
+  progress(r,news);
   const el=SP[w.sp].el;let friend=false;
   if(!owned(w.sp)){if(elOpen(el)){addCritter(w.sp,Math.max(1,w.lvl-1));friend=true}else news.push([w.sp,`${SP[w.sp].n} waved goodbye. You can befriend ${EL[el].n} critters once you reach Level ${el==='ice'?6:el==='fire'?5:4}.`])}
   else S.seen[w.sp]=1;
@@ -883,12 +983,92 @@ function lose(){
   <h2>Nap time!</h2><p style="margin:0">Your team is sleepy. They keep all the XP from your right answers, so they're stronger already.</p>
   <div class="row"><button class="go" id="moreB">Try again</button><button id="mapB">Back to map</button></div>`,()=>{$('moreB').onclick=()=>{closeDialog();startBattle(B.r)};$('mapB').onclick=()=>{closeDialog();goHome()}});
 }
-function goHome(){clearTimeout(powT);A3.stop();B=null;$('battle').hidden=true;$('home').hidden=false;$('tip').hidden=true;renderHome();scrollTo(0,0)}
+/* ---------- explore & catch ---------- */
+const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
+function goKey(t){const k=document.querySelector('[data-k="Go"]');if(k){k.textContent=t;k.setAttribute('aria-label',t==='…'?'Throwing':t)}}
+function screenTo(id){['home','battle','explore'].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)}
+function wildFor(r){const R=REG[r],pool=R.pool.filter(sp=>elOpen(SP[sp].el)),top=Math.max(...S.team.map(t=>t.lvl));
+  return{sp:pick(pool.length?pool:R.pool),lvl:Math.max(1,Math.min(R.lv[1],top+rand(-2,1)))}}
+function startExplore(r){
+  ensureDay();clearTimeout(powT);B=null;$('battle').classList.remove('catching');screenTo('explore');
+  $('exT').textContent=`Level ${r+1}: ${REG[r].n}`;$('photoB').textContent=A3.hasPhoto?'Photo on: tap to remove':'Use a photo';
+  $('world').querySelectorAll('.pick3').forEach(x=>x.remove());
+  let ok3=false;try{ok3=A3.explore(REG[r],S.team[0].sp,()=>wildFor(r),(sp,lvl)=>startCatch(r,sp,lvl))}catch(e){ok3=false}
+  $('world').classList.toggle('three',ok3);$('photoB').hidden=!ok3;
+  if(ok3)$('exMsg').textContent=`Tap the ground to walk with ${nm(S.team[0].sp)}. Walk up to a wild critter to try to catch it!`;
+  else{const ws=[0,1,2].map(()=>wildFor(r));$('exMsg').textContent='Tap a wild critter to try to catch it!';
+    $('world').insertAdjacentHTML('beforeend',`<div class="pick3">${ws.map(w=>`<button data-sp="${w.sp}" data-l="${w.lvl}">${art(w.sp)}<span>Wild ${SP[w.sp].n}</span></button>`).join('')}</div>`);
+    $('world').querySelectorAll('.pick3 button').forEach(b=>b.onclick=()=>startCatch(r,b.dataset.sp,+b.dataset.l))}
+}
+function catchEl(){const r=B.r,el=SP[B.w.sp].el,lv=r<3?['leaf','water']:r===3?['leaf','water','spark']:r===4?['leaf','water','spark','fire']:Object.keys(EL);
+  return lv.includes(el)?el:['leaf','water','leaf','spark','fire','ice','fire','spark','leaf'][r]}
+function startCatch(r,sp,lvl){
+  ensureDay();
+  B={mode:'catch',r,w:{sp,lvl,hp:1,max:1},act:0,hp:S.team.map(t=>maxP(t.lvl)),turn:0,retry:[],p:null,inp:'',busy:false,start:Date.now(),inv:r===7||S.inv,run:0,beads:5,tries:0,ready:false,q:0};
+  S.seen[sp]=1;save();screenTo('battle');$('battle').classList.add('catching');
+  drawArena();$('wildS').innerHTML=art(sp,B.inv?'ghost':'');$('mineS').innerHTML='';infos();$('swap').innerHTML='';
+  const el=catchEl();
+  say(`A wild ${SP[sp].n} appeared! Solve the ${({leaf:'adding',water:'taking away',spark:'column',fire:'times',ice:'dividing'})[el]} problem to make your abacus bead glow, then swipe up to throw it.${B.inv?' Invisible mode: double XP!':''}`);
+  newProb();
+}
+function catchAns(ok,fast,slow,p,fmt,sp){
+  $('pow').style.transition='none';
+  if(ok){$('tip').hidden=true;$('pa').textContent=fmt(p.ans);if(p.rows)show(p);
+    B.q=fast?.3:slow?.08:.18;B.ready=true;giveXP(S.team[0],(fast?9:6)*(B.inv?2:1));
+    if(fast){const f=document.createElement('div');f.className='cflash';$('arena').appendChild(f);setTimeout(()=>f.remove(),500)}
+    A3.ready(true);$('throwB').hidden=false;sHit(fast);goKey('Throw!');setTimeout(()=>B&&B.ready&&$('arena').scrollIntoView({behavior:RMQ.matches?'auto':'smooth',block:'nearest'}),350);
+    say(`${fast?'Super fast! ':''}Your bead is glowing!${sp} Swipe up to throw it, or tap Throw. Throw when the coloured ring is small!`);
+  }else{
+    B.retry.push({p,due:B.turn+2});B.beads--;$('pa').textContent=B.inp;if(p.rows)show(p);
+    $('tip').hidden=false;$('tip').textContent=`The answer is ${fmt(p.ans)}. ${tip(p)}`;sOuch();anim($('wildS'),'hop');infos();
+    say(`The bead fizzled. ${B.beads?`${B.beads} bead${B.beads>1?'s':''} left.`:''}`);
+    setTimeout(()=>B&&(B.beads<=0?fled():newProb()),1600);
+  }
+  save();
+}
+function doThrow(aim){
+  if(!B||B.mode!=='catch'||!B.ready||B.throwing)return;aim=Math.max(-2,Math.min(2,aim||0));
+  B.throwing=true;$('throwB').hidden=true;goKey('…');
+  if(Math.abs(aim)>.6){B.ready=false;A3.on?A3.throwBead(aim,false,false,0,again):again();return}
+  function again(){B.throwing=false;B.ready=true;A3.ready(true);goKey('Throw!');$('throwB').hidden=false;say(`Whoosh, it went ${aim<0?'left':'right'}! Swipe straight up and try again.`)}
+  const rq=A3.on?A3.ringQ:Math.random(),label=rq>.75?'Excellent!':rq>.45?'Great!':'Nice!',chance=Math.min(.95,.25+B.q+.35*rq+B.tries*.12),caught=Math.random()<chance;
+  B.ready=false;banner(label);say('...');
+  const done=()=>{B.throwing=false;if(caught)return catchWin();B.tries++;B.beads--;infos();if(B.beads<=0)return fled();
+    say(`Oh no, it popped out! ${B.beads} bead${B.beads>1?'s':''} left. Solve the next one.`);setTimeout(()=>B&&newProb(),700)};
+  if(A3.on)A3.throwBead(aim,true,caught,caught?3:1+(Math.random()<.5?1:0),done);else{anim($('wildS'),'hop');setTimeout(done,1000)}
+}
+function progress(r,news){
+  S.wins[r]++;S.battles++;S.day.wins++;
+  if(S.day.wins===QUEST){S.streak=S.last===dayOff(-1)?S.streak+1:(S.last===today()?S.streak:1);S.last=today();news.push([null,`Daily quest done! ${S.streak} day streak.`])}
+  if(S.wins[r]>=TO_UNLOCK&&S.unlocked===r+1&&REG[r+1]){S.unlocked++;S.sel=r+1;news.push([null,`Level ${r+2} unlocked: ${REG[r+1].n}!`])}
+}
+function catchWin(){
+  const news=[],w=B.w,r=B.r;sWin();S.catches=(S.catches||0)+1;progress(r,news);
+  let friend=false;
+  if(!owned(w.sp)){addCritter(w.sp,Math.max(1,w.lvl-1));friend=true}
+  else{S.team.forEach(m=>giveXP(m,10*(B.inv?2:1),news));news.push([w.sp,`You already have ${SP[w.sp].n}, so your whole team got bonus XP.`])}
+  if(B.inv&&!S.ghosts[w.sp]){S.ghosts[w.sp]=1;news.push([w.sp,`Ghost card collected: ${SP[w.sp].n}!`])}
+  save();
+  const end=()=>dialog(`<svg viewBox="0 0 120 120" style="width:120px" class="hop">${ART[w.sp]()}</svg>
+   <h2>${friend?`You caught ${SP[w.sp].n}!`:`Caught ${SP[w.sp].n}!`}</h2>${friend?`<p style="margin:0">${SP[w.sp].about} It joined your team.</p>`:''}
+   ${news.length?`<ul class="news">${news.map(([sp,txt])=>`<li>${sp?art(sp):''}<span>${txt}</span></li>`).join('')}</ul>`:''}
+   <div class="row">${friend?'<button class="go" id="nameB">Give it a name</button>':''}<button class="${friend?'':'go'}" id="moreB">Keep exploring</button><button id="mapB">Back to map</button></div>`,bind);
+  function bind(){$('moreB').onclick=()=>{closeDialog();startExplore(r)};$('mapB').onclick=()=>{closeDialog();goHome()};
+    if(friend)$('nameB').onclick=()=>nameDialog(w.sp,()=>dialog(`${art(w.sp,'hop')}<h2>Welcome to the team, ${nm(w.sp)}!</h2><div class="row"><button class="go" id="moreB">Keep exploring</button><button id="mapB">Back to map</button></div>`,bind))}
+  setTimeout(end,700);
+}
+function fled(){
+  const w=B.w,r=B.r;B.busy=true;say(`${SP[w.sp].n} ran away!`);
+  const end=()=>dialog(`${art(w.sp)}<h2>It got away!</h2><p style="margin:0">Wild critters sometimes run off. Lots more are waiting out there.</p>
+   <div class="row"><button class="go" id="moreB">Keep exploring</button><button id="mapB">Back to map</button></div>`,()=>{$('moreB').onclick=()=>{closeDialog();startExplore(r)};$('mapB').onclick=()=>{closeDialog();goHome()}});
+  A3.on?A3.flee(end):end();
+}
+function goHome(){clearTimeout(powT);A3.stop();B=null;$('battle').hidden=true;$('explore').hidden=true;$('battle').classList.remove('catching');$('home').hidden=false;$('tip').hidden=true;renderHome();scrollTo(0,0)}
 $('peekB').onclick=()=>{if(!B||B.busy||B.flashing)return;B.peeked=true;flash(B.p,()=>{})};
-$('runB').onclick=()=>{if(B&&!B.busy)goHome()};
+$('runB').onclick=()=>{if(B&&B.mode==='catch'){if(!B.throwing)startExplore(B.r)}else if(B&&!B.busy)goHome()};
 $('swap').addEventListener('click',e=>{const b=e.target.closest('button');if(b)swapTo(+b.dataset.i)});
 $('keys').innerHTML=['1','2','3','4','5','6','7','8','9','.','0','Del','Go'].map(k=>`<button data-k="${k}" class="${k==='Go'?'go':''}" aria-label="${k==='Del'?'Delete':k==='Go'?'Attack':k==='.'?'Decimal point':k}">${k==='Go'?'Attack':k}</button>`).join('');
-function key(k){if(!B||B.busy||B.flashing)return;if(k==='Go')return answer();if(k==='Del')B.inp=B.inp.slice(0,-1);else if(k==='.'){if(!B.inp.includes('.'))B.inp+='.'}else if(B.inp.length<7)B.inp+=k;$('pa').textContent=B.inp||'?';sTap()}
+function key(k){if(k==='Go'&&B&&B.mode==='catch'&&B.ready)return doThrow(0);if(!B||B.busy||B.flashing)return;if(k==='Go')return answer();if(k==='Del')B.inp=B.inp.slice(0,-1);else if(k==='.'){if(!B.inp.includes('.'))B.inp+='.'}else if(B.inp.length<7)B.inp+=k;$('pa').textContent=B.inp||'?';sTap()}
 $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)});
 document.addEventListener('keydown',e=>{if($('battle').hidden||!$('over').hidden)return;
   if(/^[0-9.]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('Del');else if(e.key==='Enter'){e.preventDefault();key('Go')}});
@@ -943,10 +1123,12 @@ $('over').addEventListener('click',e=>{if(e.target===$('over')&&!$('overC').quer
 
 /* ---------- boot ---------- */
 function start(data){
+  if(location.hash==='#test')window.__A3=A3;
   load();ensureDay();window.__play0=Date.now();
   $('logoArt').innerHTML=ART.sprig();
   muteUI();renderHome();
   if(!S.starter)starterPick();
+  else if(data&&data.B&&data.B.w&&data.B.mode==='catch')startExplore(data.B.r);
   else if(data&&data.B&&data.B.w){B=data.B;B.busy=false;$('home').hidden=true;$('battle').hidden=false;drawArena();renderBattle();say(`Back in battle with wild ${SP[B.w.sp].n}!`);newProb()}
 }
 window.claude?.hot?.snapshot?.(()=>({B}));

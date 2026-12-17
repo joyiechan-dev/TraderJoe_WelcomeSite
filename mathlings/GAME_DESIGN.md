@@ -298,6 +298,22 @@ Other 3D touches:
 - The world map tilts like a board on a table and leans toward the pointer; open level buttons gently bob.
 - Critter cards flip over in 3D to show the signature move, description, math type and what it's super strong against.
 
+### Explore and catch (Pokémon Go-style mode)
+Every open level has two buttons: **Battle a wild critter** and **Go exploring**.
+
+| Part | How it works |
+|---|---|
+| Exploring | A 3D version of the level with grass and flowers. The first critter on the team walks wherever the child taps; the camera follows from above. Tapping the buddy makes it hop with hearts. |
+| Wild critters | Three wait in the world at a time, each standing on a glowing ring. They watch the buddy. Walking up to one (or tapping it) starts a catch. They come from the level's critter list, only from elements already open. |
+| Catch screen | The wild critter stands in the middle. A white target ring and a coloured ring that keeps shrinking and growing sit around it. An abacus bead waits at the bottom. |
+| Charging the bead | Solve one problem. It uses the wild critter's element if that kind of math is open on this level, otherwise the level's main math. Invisible mode works here too. |
+| Throwing | Swipe up on the scene (or tap Throw!, or press Attack/Enter again). Swiping far left or right misses but doesn't use a bead. The page scrolls up to the critter when the bead is ready. |
+| Catch chance | 25% + answer speed (fast 30%, normal 18%, slow 8%) + ring timing (up to 35%, best when the coloured ring is smallest) + 12% for each earlier failed throw, at most 95%. "Nice!", "Great!" or "Excellent!" shows the timing. |
+| Beads | 5 per catch. A wrong answer or a critter popping out uses one. With none left, the critter runs away. |
+| Caught | The critter is pulled into the bead, which wobbles 3 times and bursts into gold stars. A new critter joins the team (and can be named); one you already have gives the whole team bonus XP. Ghost cards work as in battles. A catch counts as a win for the daily quest and for opening the next level. |
+| Photo mode | "Use a photo" opens the camera or photo picker. On the catch screen the critter then appears on that picture, like it's in the room. The photo stays on the device and isn't saved. A live camera feed and GPS aren't possible inside the game page, so this replaces them. |
+| Without 3D | The world shows three wild critters to tap, and catching uses the Throw button. |
+
 ## 10. Art direction and asset list
 
 ### Style
