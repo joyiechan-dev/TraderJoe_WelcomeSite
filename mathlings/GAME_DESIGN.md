@@ -28,6 +28,45 @@
 
 ---
 
+## 1b. Story mode (the main way to play)
+
+Kids found the helper arena hard to follow (elements, energy, a speed bar, team switching, bead tossing). Story mode is now the big **Play: help a friend** button. The arena and explore modes stay as extra games.
+
+- A critter (never your own buddy) has an everyday problem, shown as one or two short sentences in a speech bubble, for example "Sprig baked 9 cookies. The family ate 4. How many cookies are left?"
+- **🔊 Read it to me** reads the problem aloud, for kids who are still learning to read.
+- Small numbers come with pictures to count: two piles for adding, crossed-out items for taking away, boxes of items for times, a row of items for sharing.
+- Three big answer buttons. No timer, no energy, no elements.
+- Wrong answer: that button greys out. First miss gives a clue ("Take some away: 9 − 4 = ?"). Second miss shows the full working (the same tips as the arena). The problem stays until the child picks the right answer.
+- Solve 3 problems and the critter becomes your friend (card added). Counts toward the daily quest and opening the next level.
+- Everyday themes: apples, school bus, hockey goals, stickers, reading pages, fish at the dock, cookies, pancakes with maple syrup, balloons, ducks, crayons, snowballs, egg boxes, cupcakes, oranges, tulips, sharing cookies, soccer teams, strawberries, class-trip vans, trading cards (Level 4 columns) and shopping with dollars (Level 9 decimals).
+
+## 1c. The Calgary map and secret missions
+
+The map is a cartoon map of Calgary, north at the top: the Rocky Mountains in the west, the Bow River running from the mountains through downtown, the Elbow River and Glenmore Reservoir, Nose Hill, Fish Creek's forest along the south, the downtown skyline with Calgary Tower, the Peace Bridge, a ski jump, the Stampede tent, Deerfoot Trail and the ring road.
+
+| Level | Place |
+|---|---|
+| 1 | Nose Hill Park |
+| 2 | Prince's Island Park |
+| 3 | Fish Creek Park |
+| 4 | Calgary Tower |
+| 5 | Olympic Ski Hill |
+| 6 | Glenmore Reservoir |
+| 7 | Rocky Mountains |
+| 8 | Bow River Mist |
+| 9 | Kensington Shops |
+
+**Secret missions:** faint twinkles (✨) hide on the map. Tapping one reveals a themed 3-problem mission. Each new level reveals one more. Winning gives a sticker, shown under "Your team" (found ones show their sticker on the map), plus team XP and a daily-quest point. Problems use the child's highest open level.
+
+| Sticker | Mission | Appears at |
+|---|---|---|
+| 🥞 | Stampede Pancake Breakfast | Level 1 |
+| 🚋 | C-Train Ride | Level 2 |
+| ⛄ | Chinook Wind (melting snowmen) | Level 3 |
+| 🎈 | Hot Air Balloons | Level 4 |
+| 🦕 | Dinosaur Dig | Level 5 |
+| 🏒 | Pond Hockey | Level 6 |
+
 ## 2. How a child plays (core loops)
 
 ### Daily loop
@@ -59,15 +98,15 @@ Levels follow the abacus worksheets (2 Digit 3/4 Teams Invisible, 3×1, 2×2, 1-
 
 | Level | Place | What kids solve | Problem rules |
 |---|---|---|---|
-| 1 | Maple Meadow | Adding and taking away up to 10 | + : sum ≤ 10. − : start ≤ 10. |
-| 2 | Sparkle Lake | Up to 20 | + : sums 11–20 (crosses ten). − : 11–20 minus 2–10. |
-| 3 | Misty Rainforest | Two-digit + and − | First 3 critters helped: no carrying or borrowing. Then any 2-digit, answers 0–99. |
-| 4 | Thunder Bay | Columns of three 2-digit numbers mixing + and − ("3 Teams") | Each row 10–99. Running total never goes below 0. About 40% of rows are minus. |
-| 5 | Snowy Prairie | Times tables, then 3-digit × 1-digit | First 2 critters helped: ×2, ×5, ×10 and ×2–5. Then all tables to 10×10 and 101–999 × 2–9. |
-| 6 | Northern Lights | Division by a 1-digit number | First 2 critters helped: 2-digit ÷ 1-digit. Then 2÷1, 3÷1 and 4÷1 digits. Always divides evenly. Divisor 2–9. |
-| 7 | Rocky Peaks | 2-digit × 2-digit, 3÷1 and 4÷1, four-number columns ("4 Teams") | 12–99 × 12–99; 101–999 × 2–9. |
-| 8 | Foggy Harbour | Invisible abacus, always on | Same problems as Level 7, plus 2-digit + and −. Columns of 3 or 4 rows. |
-| 9 | Maple Market | Decimals | Amounts 1.00–99.99 with 2 decimal places, + and −, answer never below 0. About half end in 0 (like 96.30). |
+| 1 | Nose Hill Park | Adding and taking away up to 10 | + : sum ≤ 10. − : start ≤ 10. |
+| 2 | Prince's Island Park | Up to 20 | + : sums 11–20 (crosses ten). − : 11–20 minus 2–10. |
+| 3 | Fish Creek Park | Two-digit + and − | First 3 critters helped: no carrying or borrowing. Then any 2-digit, answers 0–99. |
+| 4 | Calgary Tower | Columns of three 2-digit numbers mixing + and − ("3 Teams") | Each row 10–99. Running total never goes below 0. About 40% of rows are minus. |
+| 5 | Olympic Ski Hill | Times tables, then 3-digit × 1-digit | First 2 critters helped: ×2, ×5, ×10 and ×2–5. Then all tables to 10×10 and 101–999 × 2–9. |
+| 6 | Glenmore Reservoir | Division by a 1-digit number | First 2 critters helped: 2-digit ÷ 1-digit. Then 2÷1, 3÷1 and 4÷1 digits. Always divides evenly. Divisor 2–9. |
+| 7 | Rocky Mountains | 2-digit × 2-digit, 3÷1 and 4÷1, four-number columns ("4 Teams") | 12–99 × 12–99; 101–999 × 2–9. |
+| 8 | Bow River Mist | Invisible abacus, always on | Same problems as Level 7, plus 2-digit + and −. Columns of 3 or 4 rows. |
+| 9 | Kensington Shops | Decimals | Amounts 1.00–99.99 with 2 decimal places, + and −, answer never below 0. About half end in 0 (like 96.30). |
 
 **Unlocking:** each level opens after **helping 4 critters** on the level before. At the start, a child can instead choose **All levels**, which opens everything and turns invisible mode on.
 
@@ -341,15 +380,15 @@ Every open level has two buttons: **Help a wild critter** and **Go exploring**.
 
 | Level | Arena scene |
 |---|---|
-| 1 Maple Meadow | Sunny meadow, a red maple tree, rolling green hills |
-| 2 Sparkle Lake | Blue lake with sparkles, sandy shore, distant blue mountains |
-| 3 Misty Rainforest | Tall dark-green conifers, mist, mossy ground |
-| 4 Thunder Bay | Stormy purple-blue sky, grey clouds with a lightning bolt, green shore |
-| 5 Snowy Prairie | Flat snowy plain, wooden fence, light snowfall, pale sky |
-| 6 Northern Lights | Night sky with green and pink aurora, stars, snowy ground |
-| 7 Rocky Peaks | Grey mountains with snow caps, rocky ground |
-| 8 Foggy Harbour | Red-and-white lighthouse, fog bands, grey-blue harbour water |
-| 9 Maple Market | Warm sunset, market stalls with striped red, blue and green awnings, wooden boardwalk |
+| 1 Nose Hill Park | Sunny meadow, a red maple tree, rolling green hills |
+| 2 Prince's Island Park | Blue lake with sparkles, sandy shore, distant blue mountains |
+| 3 Fish Creek Park | Tall dark-green conifers, mist, mossy ground |
+| 4 Calgary Tower | Stormy purple-blue sky, grey clouds with a lightning bolt, green shore |
+| 5 Olympic Ski Hill | Flat snowy plain, wooden fence, light snowfall, pale sky |
+| 6 Glenmore Reservoir | Night sky with green and pink aurora, stars, snowy ground |
+| 7 Rocky Mountains | Grey mountains with snow caps, rocky ground |
+| 8 Bow River Mist | Red-and-white lighthouse, fog bands, grey-blue harbour water |
+| 9 Kensington Shops | Warm sunset, market stalls with striped red, blue and green awnings, wooden boardwalk |
 
 Each arena needs two flat ground spots for critters: upper right (wild critter) and lower left (your critter).
 
@@ -397,7 +436,7 @@ Use the same style block at the start of every prompt so all art matches:
 | Flurrbit | a baby arctic hare standing on big feet, white body with icy blue shading, very long ears with pale blue insides, a necklace of small blue ice crystals, a blue snowflake mark on its forehead, buck tooth, fluffy tail |
 | Polapup | a sturdy four-legged polar bear cub, white body with icy blue shading, black nose, round ears, a crown of pale blue ice crystals and a few crystals along its back |
 | Ghost variant | same character, semi-transparent with a pale glowing outline, floating slightly, magical and friendly, not scary |
-| Arena (example) | *(no style block)* cute flat cartoon game background, Level 4 Thunder Bay: stormy purple-blue sky, rounded grey clouds with a yellow lightning bolt, rolling green shore, two flat clear ground areas (upper right and lower left) for characters, thick dark outlines, no characters, no text, 16:11 |
+| Arena (example) | *(no style block)* cute flat cartoon game background, Level 4 Calgary Tower: stormy purple-blue sky, rounded grey clouds with a yellow lightning bolt, rolling green shore, two flat clear ground areas (upper right and lower left) for characters, thick dark outlines, no characters, no text, 16:11 |
 | World map | *(no style block)* cute illustrated game world map, flat cartoon style with thick dark outlines, a dotted path winding through: sunny meadow with red maple tree, blue lake, dark green rainforest, storm cloud with lightning, snowy prairie with fence, night sky with green and pink northern lights in the top right corner, snowy mountain peaks, foggy harbour with red-and-white lighthouse, market stalls with striped awnings, no text, 16:9 |
 
 **Tips for consistency:**
