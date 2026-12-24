@@ -86,7 +86,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .hp i.mid{background:#ffb020}.hp i.low{background:#ff9e4f}.hp.joy i{background:linear-gradient(90deg,#ff8fb1,#ffd23f)}.mlab{font-size:12px;margin-top:2px;color:var(--soft)}.boom.joy{color:#ffd23f}.boom.tired{color:#cfe3ff;font-size:clamp(16px,3vw,24px)}
 .panel{display:grid;gap:12px}
 #msg{min-height:52px;font-size:17px}
-#tip{background:#fff4c2;color:#3b2a00;border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-size:16px}
+#tip{background:#fff4c2;color:#3b2a00;border:3px solid var(--line);border-radius:16px;padding:8px 12px;font-size:16px}#tip b{font-size:22px}#tip .go{margin-top:8px;padding:6px 18px}#pa.fix{background:#d6f5dd;color:#16692e}
 .prob{display:flex;align-items:flex-end;justify-content:center;gap:12px;flex-wrap:wrap;font:700 clamp(42px,8vw,64px)/1 Fredoka,sans-serif}
 .prob output{min-width:2.4ch;max-width:100%;text-align:center;border:3px solid var(--line);border-radius:16px;background:var(--well);padding:2px 10px}
 .pow{position:relative;height:16px;border:3px solid var(--line);border-radius:10px;background:var(--well);overflow:hidden}
@@ -1005,26 +1005,30 @@ function answer(){
     setTimeout(()=>{if(B.w.hp<=0)return win();if(slow)wildTurn(`That took a while, so wild ${SP[B.w.sp].n} got a bit more worried.`);else newProb()},1300);
   }else{
     B.retry.push({p,due:B.turn+2});B.combo=0;
-    $('pa').textContent=B.inp;
-    if(p.rows)show(p);$('tip').hidden=false;$('tip').textContent=`The answer is ${fmt(p.ans)}. ${tip(p)}`;
+    showTip(p,fmt);
     say(`Oops, not quite! ${nm(t.sp)} will try again.${B.inv&&!B.peeked?' The numbers will flash a little slower.':''}`);sOuch();
     setTimeout(()=>wildTurn(''),1100);
   }
   save();
 }
+function showTip(p,fmt){B.tipOpen=true;B.after=null;$('pa').textContent=fmt(p.ans);$('pa').classList.add('fix');if(p.rows)show(p);
+  $('tip').hidden=false;$('tip').innerHTML=`<b>${p.rows?p.rows.join(' + ').replace('+ −','− '):`${p.a} ${p.op} ${p.b}`} = ${fmt(p.ans)}</b><br>${tip(p)}<br><button class="go" id="gotB">Got it!</button>`;
+  $('gotB').onclick=gotIt;goKey('Got it!')}
+function gotIt(){if(!B||!B.tipOpen)return;B.tipOpen=false;$('tip').hidden=true;$('pa').classList.remove('fix');sTap();const f=B.after;B.after=null;f&&f()}
+function afterTip(f){if(B&&B.tipOpen)B.after=f;else f()}
 function wildTurn(pre){
   const w=B.w,t=S.team[B.act],d=Math.round(7+w.lvl*1.6);
   B.hp[B.act]=Math.max(0,B.hp[B.act]-d);B.big=false;
   anim($('wildS'),'worry');setTimeout(()=>{anim($('mineS'),'tired');sOuch();infos()},220);
   say(`${pre} ${nm(t.sp)} is getting a little tired.`.trim());
-  setTimeout(()=>{
+  setTimeout(()=>afterTip(()=>{
     if(B.hp[B.act]>0)return newProb();
     const nx=B.hp.findIndex(h=>h>0);
     $('mineS').firstElementChild.classList.add('sleep');A3.on&&A3.sleep('mine');
     if(nx<0)return lose();
     say(`${nm(t.sp)} needs a nap. Go, ${nm(S.team[nx].sp)}!`);
     setTimeout(()=>{B.act=nx;renderBattle();anim($('mineS'),'popin');newProb()},1200);
-  },1300);
+  }),1300);
 }
 function swapTo(i){
   if(!B||B.busy||i===B.act||B.hp[i]<=0)return;B.act=i;renderBattle();anim($('mineS'),'popin');sTap();
@@ -1094,10 +1098,9 @@ function catchAns(ok,fast,slow,p,fmt,sp){
     A3.ready(true);$('throwB').hidden=false;sHit(fast);goKey('Toss!');setTimeout(()=>B&&B.ready&&$('arena').scrollIntoView({behavior:RMQ.matches?'auto':'smooth',block:'nearest'}),350);
     say(`${fast?'Super fast! ':''}Your friendship bead is glowing!${sp} Swipe up to toss it, or tap Toss. Toss when the coloured ring is small!`);
   }else{
-    B.retry.push({p,due:B.turn+2});B.beads--;$('pa').textContent=B.inp;if(p.rows)show(p);
-    $('tip').hidden=false;$('tip').textContent=`The answer is ${fmt(p.ans)}. ${tip(p)}`;sOuch();anim($('wildS'),'hop');infos();
+    B.retry.push({p,due:B.turn+2});B.beads--;showTip(p,fmt);sOuch();anim($('wildS'),'hop');infos();
     say(`Not quite, the bead stopped glowing. ${B.beads?`${B.beads} bead${B.beads>1?'s':''} left.`:''}`);
-    setTimeout(()=>B&&(B.beads<=0?fled():newProb()),1600);
+    setTimeout(()=>afterTip(()=>B&&(B.beads<=0?fled():newProb())),1600);
   }
   save();
 }
@@ -1138,12 +1141,12 @@ function fled(){
    <div class="row"><button class="go" id="moreB">Keep exploring</button><button id="mapB">Back to map</button></div>`,()=>{$('moreB').onclick=()=>{closeDialog();startExplore(r)};$('mapB').onclick=()=>{closeDialog();goHome()}});
   A3.on?A3.flee(end):end();
 }
-function goHome(){clearTimeout(powT);A3.stop();B=null;$('battle').hidden=true;$('explore').hidden=true;$('battle').classList.remove('catching');$('home').hidden=false;$('tip').hidden=true;renderHome();scrollTo(0,0)}
+function goHome(){clearTimeout(powT);A3.stop();B=null;$('battle').hidden=true;$('explore').hidden=true;$('battle').classList.remove('catching');$('home').hidden=false;$('tip').hidden=true;$('pa').classList.remove('fix');renderHome();scrollTo(0,0)}
 $('peekB').onclick=()=>{if(!B||B.busy||B.flashing)return;B.peeked=true;flash(B.p,()=>{})};
 $('runB').onclick=()=>{if(B&&B.mode==='catch'){if(!B.throwing)startExplore(B.r)}else if(B&&!B.busy)goHome()};
 $('swap').addEventListener('click',e=>{const b=e.target.closest('button');if(b)swapTo(+b.dataset.i)});
 $('keys').innerHTML=['1','2','3','4','5','6','7','8','9','.','0','Del','Go'].map(k=>`<button data-k="${k}" class="${k==='Go'?'go':''}" aria-label="${k==='Del'?'Delete':k==='Go'?'Help':k==='.'?'Decimal point':k}">${k==='Go'?'Help!':k}</button>`).join('');
-function key(k){if(k==='Go'&&B&&B.mode==='catch'&&B.ready)return doThrow(0);if(!B||B.busy||B.flashing)return;if(k==='Go')return answer();if(k==='Del')B.inp=B.inp.slice(0,-1);else if(k==='.'){if(!B.inp.includes('.'))B.inp+='.'}else if(B.inp.length<7)B.inp+=k;$('pa').textContent=B.inp||'?';sTap()}
+function key(k){if(B&&B.tipOpen){if(k==='Go')gotIt();return}if(k==='Go'&&B&&B.mode==='catch'&&B.ready)return doThrow(0);if(!B||B.busy||B.flashing)return;if(k==='Go')return answer();if(k==='Del')B.inp=B.inp.slice(0,-1);else if(k==='.'){if(!B.inp.includes('.'))B.inp+='.'}else if(B.inp.length<7)B.inp+=k;$('pa').textContent=B.inp||'?';sTap()}
 $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)});
 document.addEventListener('keydown',e=>{if($('battle').hidden||!$('over').hidden)return;
   if(/^[0-9.]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('Del');else if(e.key==='Enter'){e.preventDefault();key('Go')}});
