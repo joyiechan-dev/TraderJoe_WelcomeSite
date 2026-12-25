@@ -42,6 +42,21 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
 .qbar i{display:block;height:100%;background:var(--sun)}
 /* map */
 .home{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding-bottom:30px}
+.farmw{max-width:1180px}.farmgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.farmgrid{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start}}
+.farmbox{position:relative;aspect-ratio:1000/620;border:3px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 6px 0 var(--line);-webkit-user-select:none;user-select:none}.farmbox>svg{position:absolute;inset:0;width:100%;height:100%}
+.plot{position:absolute;transform:translate(-50%,-50%);width:12.5%;aspect-ratio:1.25;min-height:0;padding:0;border-radius:18px;background:#8a5a34;border:3px solid var(--line);box-shadow:inset 0 -6px 0 rgb(0 0 0/.18);display:grid;place-items:center;font-size:clamp(22px,4.4vw,44px);line-height:1}
+.plot.empty{background:#a8754a repeating-linear-gradient(0deg,transparent 0 10px,rgb(0 0 0/.12) 10px 13px)}.plot .tm{position:absolute;bottom:-4px;left:50%;transform:translate(-50%,50%);background:#fff;color:#13233a;border:2px solid var(--line);border-radius:10px;padding:0 6px;font:600 clamp(10px,1.4vw,13px) Fredoka,sans-serif;white-space:nowrap}
+.plot.ready{animation:bob 1.6s ease-in-out infinite;background:#7a4d2a;outline:4px solid var(--sun)}.plot .plus{font-size:.6em;color:#ffe9c9;font-weight:800}
+.fspot{position:absolute;transform:translate(-50%,-50%);min-height:0;padding:2px 10px;border-radius:14px;font:700 clamp(11px,1.6vw,15px) Fredoka,sans-serif;background:#fff}
+.deco{position:absolute;transform:translate(-50%,-50%);font-size:clamp(24px,4.6vw,46px);pointer-events:none;filter:drop-shadow(0 3px 0 rgb(0 0 0/.15))}
+.fcrit{position:absolute;width:11%;transform:translate(-50%,-50%);padding:0;min-height:0;border:none;background:none;box-shadow:none;animation:bob 2.2s ease-in-out infinite}.fcrit .crit{width:100%;height:auto}
+.fside h3{margin:6px 0}.job{display:flex;gap:10px;align-items:center;padding:8px 10px;border:3px solid var(--line);border-radius:14px;margin-bottom:8px;font-weight:600}.job.done{background:#d6f5dd}.job b{margin-left:auto;white-space:nowrap}
+.bag{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.bag span{background:#fff;color:#13233a;border:3px solid var(--line);border-radius:14px;padding:2px 10px;font-weight:700;font-size:18px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.shop button{display:grid;justify-items:center;gap:2px;padding:6px;font-size:15px}.shop button i{font-style:normal;font-size:30px}
+.coin{background:var(--sun);color:#13233a;border:3px solid var(--line);border-radius:16px;padding:4px 12px;font-weight:800;font-size:20px}
+.seeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;width:100%}.seeds button{display:grid;justify-items:center;padding:8px;font-size:15px}.seeds button i{font-style:normal;font-size:34px}
+.qp{display:grid;gap:10px;width:100%;text-align:left}.qp .bubble p{font-size:clamp(18px,3vw,22px)}.qp .stch button{min-height:70px}
+#farmB{width:100%;margin-top:10px;font-size:20px;min-height:54px}
 #playM{width:100%;font-size:22px;min-height:60px;margin-top:14px}@media(min-width:900px){#playM{display:none}}
 @media(min-width:900px){.home{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}}
 .map{position:relative;aspect-ratio:1000/560;border:3px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 6px 0 var(--line)}
@@ -202,6 +217,7 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
   <section>
     <div class="map" id="map"></div>
     <button class="go" id="playM">Play: help a friend</button>
+    <button class="go alt" id="farmB">🌱 My Farm</button>
     <div class="teamh"><h2>Your team</h2><span id="teamNote" style="color:var(--soft)"></span></div>
     <div class="team" id="team"></div>
     <div class="stickers" id="stick"></div>
@@ -252,6 +268,19 @@ h1{font-size:clamp(34px,5vw,48px);font-weight:700;color:var(--ink)}
     <div class="swap" id="swap" aria-label="Switch critter"></div>
     <div class="brow"><span style="color:var(--soft);font-size:15px">Tap a teammate to switch. Dashed ones are extra helpful here.</span><button id="runB">Head home</button></div>
   </section>
+</div></main>
+
+<main id="farm" class="band" hidden><div class="wrap farmw">
+  <div class="brow sthead"><h2 style="margin:0;font-size:clamp(22px,4vw,30px)">🌱 <span id="fmName"></span>'s Farm</h2><div class="row" style="margin:0;align-items:center"><span class="coin" id="fmCoins"></span><button id="fmHelp">How to play</button><button id="fmHome">Back to map</button></div></div>
+  <p id="fmMsg" class="exmsg" aria-live="polite" style="margin:0 0 10px;min-height:1.4em">Tap a plot, the hen house or the market to start farming.</p>
+  <div class="farmgrid">
+    <section class="farmbox" id="farmBox"></section>
+    <section class="card fside">
+      <h3>Today's farm jobs</h3><div id="fmJobs"></div>
+      <h3>Basket</h3><div class="bag" id="fmBag"></div><button class="go" id="fmSell">Sell at the market 🪙</button>
+      <h3 style="margin-top:14px">Farm shop</h3><div class="shop" id="fmShop"></div>
+    </section>
+  </div>
 </div></main>
 
 <main id="story" class="band" hidden><div class="wrap story">
@@ -413,7 +442,7 @@ const REG=[
 ];
 
 /* ---------- state ---------- */
-const fresh=()=>({starter:null,team:[],seen:{},wins:[0,0,0,0,0,0,0,0,0],unlocked:1,listen:false,inv:false,fms:1000,ghosts:{},nick:{},facts:{},day:{date:'',wins:0},streak:0,last:'',muted:false,battles:0,sel:0,secrets:{}});
+const fresh=()=>({starter:null,team:[],seen:{},wins:[0,0,0,0,0,0,0,0,0],unlocked:1,listen:false,inv:false,fms:1000,ghosts:{},nick:{},facts:{},day:{date:'',wins:0},streak:0,last:'',muted:false,battles:0,sel:0,secrets:{},farm:null});
 let S=fresh(),B=null;
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(fresh(),v);S.secrets=S.secrets||{};while(S.wins.length<REG.length)S.wins.push(0)}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -575,6 +604,7 @@ function renderRegion(){
   $('stB').onclick=()=>startStory(i);$('goB').onclick=()=>startBattle(i);$('exB').onclick=()=>startExplore(i);
   $('invB').onclick=()=>{S.inv=!S.inv;save();sTap();renderRegion()};
 }
+$('farmB').onclick=()=>startFarm();
 $('playM').onclick=()=>{if(S.sel<S.unlocked)startStory(S.sel)};
 $('map').addEventListener('click',e=>{const sc=e.target.closest('.secret');if(sc){sTap();return secretDialog(SECRETS.find(s=>s.id===sc.dataset.sec))}const b=e.target.closest('.node');if(!b)return;S.sel=+b.dataset.r;save();sTap();renderHome()});
 
@@ -1257,10 +1287,135 @@ function secretWin(){
 $('stCh').addEventListener('click',e=>{const b=e.target.closest('button');if(b)storyPick(b)});
 $('stHome').onclick=()=>goHome();
 $('stRead').onclick=()=>{if(!Q)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`${$('stText').textContent} ${$('stQ').textContent}`.replace(/\$/g,' dollars ').replace(/−/g,' minus '));u.rate=.9;u.lang='en-US';speechSynthesis.speak(u)}catch(e){}};
+/* ---------- the farm: small jobs, each needs one quick problem ---------- */
+const CROPS={
+ carrot:{n:'Carrot',i:'🥕',cost:2,grow:45,y:[3,5],price:2},
+ corn:{n:'Corn',i:'🌽',cost:3,grow:60,y:[3,5],price:3},
+ strawberry:{n:'Strawberry',i:'🍓',cost:4,grow:75,y:[4,6],price:3},
+ sunflower:{n:'Sunflower',i:'🌻',cost:3,grow:60,y:[2,4],price:4},
+ pumpkin:{n:'Pumpkin',i:'🎃',cost:6,grow:120,y:[1,3],price:10}};
+const DECOS=[
+ {id:'flowers',n:'Flower bed',i:'🌼',cost:8,x:27,y:91},{id:'tree',n:'Apple tree',i:'🌳',cost:12,x:93,y:36},
+ {id:'bees',n:'Beehive',i:'🐝',cost:15,x:9,y:86},{id:'house',n:'Critter house',i:'🛖',cost:20,x:55,y:34},
+ {id:'scare',n:'Scarecrow',i:'🧑‍🌾',cost:10,x:73,y:91},{id:'pond',n:'Duck pond',i:'🦆',cost:25,x:88,y:84},
+ {id:'wheel',n:'Ferris wheel',i:'🎡',cost:60,x:73,y:20}];
+const PLOTS=[[36,56],[50,56],[64,56],[36,77],[50,77],[64,77]];
+const FT_={
+ plant:{i:'🌱',T:{'+':[(N,a,b)=>`You plant ${a} seeds in the morning and ${b} seeds after lunch.`,'How many seeds did you plant?'],
+  '−':[(N,a,b)=>`You have ${a} seeds in your pocket. You plant ${b} of them.`,'How many seeds are left in your pocket?'],
+  '×':[(N,a,b)=>`You dig ${a} rows and plant ${b} seeds in each row.`,'How many seeds is that?'],
+  '÷':[(N,a,b)=>`You plant ${a} seeds in ${b} rows, the same number in each row.`,'How many seeds go in each row?']}},
+ water:{i:'💧',T:{'+':[(N,a,b)=>`You pour ${a} cups of water, then ${b} more cups.`,'How many cups of water did you pour?'],
+  '−':[(N,a,b)=>`The watering can holds ${a} cups. You pour out ${b} cups.`,'How many cups are left in the can?'],
+  '×':[(N,a,b)=>`${a} little plants each need ${b} cups of water.`,'How many cups do they need?'],
+  '÷':[(N,a,b)=>`${a} cups of water are shared equally by ${b} plants.`,'How many cups does each plant get?']}},
+ feed:{i:'🥚',T:{'+':[(N,a,b)=>`The hens laid ${a} eggs yesterday and ${b} eggs today.`,'How many eggs is that?'],
+  '−':[(N,a,b)=>`There are ${a} eggs in the nest. You put ${b} in your basket.`,'How many eggs are still in the nest?'],
+  '×':[(N,a,b)=>`${a} hens each lay ${b} eggs this week.`,'How many eggs did they lay?'],
+  '÷':[(N,a,b)=>`${a} eggs go into egg cartons that hold ${b} each.`,'How many cartons do you fill?']}},
+ sell:{i:'🪙',T:{'+':[(N,a,b)=>`At the market you earn ${a} coins in the morning and ${b} coins in the afternoon.`,'How many coins did you earn?'],
+  '−':[(N,a,b)=>`You have ${a} coins. You buy a lemonade for ${b} coins.`,'How many coins do you have left?'],
+  '×':[(N,a,b)=>`You sell ${a} baskets of veggies for ${b} coins each.`,'How many coins do you get?'],
+  '÷':[(N,a,b)=>`You share ${a} coins equally with ${b} friends who helped.`,'How many coins does each friend get?']}}};
+const JOBS=[{k:'plant',n:2,t:'Plant 2 crops'},{k:'water',n:3,t:'Water your plants 3 times'},{k:'harvest',n:2,t:'Harvest 2 crops'},
+ {k:'feed',n:1,t:'Feed the hens and collect eggs'},{k:'sell',n:1,t:'Sell your basket at the market'},{k:'buy',n:1,t:'Buy something from the farm shop'}];
+let FT=0;
+function farm(){
+  if(!S.farm)S.farm={coins:15,plots:PLOTS.map(()=>({c:null,t:0})),bag:{},deco:{},fed:0,jobs:null,seen:false};
+  const F=S.farm;
+  if(!F.jobs||F.jobs.date!==today()){const pool=JOBS.slice().sort(()=>Math.random()-.5).slice(0,3);F.jobs={date:today(),list:pool.map(j=>({k:j.k,n:j.n,t:j.t,have:0})),bonus:false}}
+  return F;
+}
+const farmR=()=>S.sel<S.unlocked?S.sel:S.unlocked-1;
+function stage(p){if(!p.c)return-1;const g=CROPS[p.c].grow*1000,e=Date.now()-p.t;return e>=g?2:e>=g/2?1:0}
+function left(p){const s=Math.max(0,Math.ceil((CROPS[p.c].grow*1000-(Date.now()-p.t))/1000));return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+function fsay(t){$('fmMsg').textContent=t}
+function farmArt(){
+  const K='stroke="#13233a" stroke-width="3" stroke-linejoin="round"';
+  return`<svg viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd8ff"/><stop offset="1" stop-color="#e6f8ff"/></linearGradient></defs>
+<rect width="1000" height="620" fill="url(#fsky)"/><circle cx="880" cy="70" r="40" fill="#ffd23f" ${K}/>
+<path d="M120 80a26 26 0 0 1 44-14a30 30 0 0 1 54 10a20 20 0 0 1-4 38H130a20 20 0 0 1-10-34z" fill="#fff" ${K}/><path d="M560 60a22 22 0 0 1 38-12a26 26 0 0 1 46 8a17 17 0 0 1-4 32H570a17 17 0 0 1-10-28z" fill="#fff" ${K}/>
+<path d="M0 230L90 150L170 200L260 130L360 205L460 160L560 210L680 140L780 200L880 150L1000 210V300H0Z" fill="#9fb4cf" ${K}/>
+<path d="M0 270Q250 210 500 250T1000 240V620H0Z" fill="#8fd46a" ${K}/>
+<path d="M0 330Q300 300 600 320T1000 310V620H0Z" fill="#7cc95a"/>
+<rect x="60" y="150" width="170" height="130" fill="#e8553d" ${K}/><path d="M45 158L145 92L245 158Z" fill="#b8362a" ${K}/><rect x="118" y="200" width="56" height="80" fill="#fff3dc" ${K}/><path d="M118 200L174 280M174 200L118 280" stroke="#e8553d" stroke-width="5"/><rect x="128" y="120" width="34" height="26" fill="#fff3dc" ${K}/>
+<path d="M300 420H720V600H300Z" fill="#6f9a52" opacity=".35"/>
+<path d="M270 470H290V590H270ZM730 470H750V590H730Z" fill="#c98b4e" ${K}/><path d="M262 500H758M262 560H758" stroke="#c98b4e" stroke-width="10"/><path d="M262 500H758M262 560H758" stroke="#13233a" stroke-width="2" opacity=".4"/>
+<rect x="40" y="350" width="150" height="100" rx="8" fill="#ffe6a8" ${K}/><path d="M30 356L115 300L200 356Z" fill="#e8a33d" ${K}/><circle cx="115" cy="410" r="24" fill="#6b4a2b" ${K}/>
+<rect x="800" y="360" width="160" height="80" fill="#fff3dc" ${K}/><path d="M790 360L810 320H950L970 360Z" fill="#2f6fe0" ${K}/><path d="M835 320L828 360M870 320V360M905 320L912 360" stroke="#fff" stroke-width="6"/><path d="M820 440V470M940 440V470" stroke="#13233a" stroke-width="4"/>
+</svg>`;
+}
+function renderFarm(){
+  const F=farm(),N=nm(S.team[0].sp);
+  $('fmName').textContent=N;$('fmCoins').textContent=`🪙 ${F.coins}`;
+  $('farmBox').innerHTML=farmArt()
+   +DECOS.filter(d=>F.deco[d.id]).map(d=>`<span class="deco" style="left:${d.x}%;top:${d.y}%">${d.i}</span>`).join('')
+   +F.plots.map((p,i)=>{const s=stage(p),[x,y]=PLOTS[i],c=p.c&&CROPS[p.c];
+     return`<button class="plot ${s<0?'empty':s===2?'ready':''}" style="left:${x}%;top:${y}%" data-p="${i}" aria-label="${s<0?'Empty plot: tap to plant':s===2?`${c.n} ready: tap to harvest`:`${c.n} growing: tap to water`}">${s<0?'<span class="plus">＋</span>':s===0?'🌱':s===1?'🌿':c.i}${s>=0&&s<2?`<span class="tm">💧 ${left(p)}</span>`:s===2?'<span class="tm">Pick me!</span>':''}</button>`}).join('')
+   +`<button class="fspot" style="left:11.5%;top:79%" id="coopB">🐔 Hen house</button><button class="fspot" style="left:88%;top:80%" id="stallB">🪙 Market</button>`
+   +S.team.slice(0,F.deco.house?4:2).map((t,i)=>`<button class="fcrit" style="left:${[23,81,42,66][i]}%;top:${[91,42,36,36][i]}%;animation-delay:-${i*.6}s" data-c="${t.sp}" aria-label="${nm(t.sp)}">${pic(t.sp)}</button>`).join('');
+  $('fmJobs').innerHTML=F.jobs.list.map(j=>`<div class="job${j.have>=j.n?' done':''}"><span>${j.have>=j.n?'✅':'⬜'}</span><span>${j.t}</span><b>${Math.min(j.have,j.n)}/${j.n}</b></div>`).join('')+`<div style="font-size:14px;color:var(--soft)">Each job: +5 🪙. All three: +15 🪙 bonus!</div>`;
+  const bag=Object.entries(F.bag).filter(([,n])=>n>0);
+  $('fmBag').innerHTML=bag.length?bag.map(([k,n])=>`<span>${k==='egg'?'🥚':CROPS[k].i} ${n}</span>`).join(''):'<span style="border:none;background:none;font-weight:400;color:var(--soft)">Empty. Harvest crops or collect eggs!</span>';
+  $('fmSell').disabled=!bag.length;
+  $('fmShop').innerHTML=DECOS.map(d=>`<button data-d="${d.id}" ${F.deco[d.id]?'disabled':''}><i>${d.i}</i>${d.n}<b>${F.deco[d.id]?'On your farm':`🪙 ${d.cost}`}</b></button>`).join('');
+}
+function startFarm(){
+  ensureDay();clearTimeout(powT);A3.stop();B=null;Q=null;farm();screenTo('farm');renderFarm();fsay('Tap a plot, the hen house or the market to start farming.');
+  clearInterval(FT);FT=setInterval(()=>{if(!$('farm').hidden&&$('over').hidden)renderFarm()},1000);
+  if(!S.farm.seen){S.farm.seen=true;save();farmHelp()}
+}
+function farmHelp(){dialog(`${pic(S.team[0].sp,'hop')}<h2>Welcome to your farm!</h2>
+  <ol style="text-align:left;margin:0;padding-left:22px;line-height:1.6"><li>Tap an empty plot to <b>plant</b> a seed.</li><li>Tap a growing plant to <b>water</b> it, so it grows faster.</li><li>When it says <b>Pick me!</b>, tap to harvest.</li><li>Feed the hens for eggs, then <b>sell</b> your basket for coins.</li><li>Do <b>today's farm jobs</b> and buy fun things in the shop!</li></ol>
+  <p style="margin:0">Every job needs one quick math problem.</p><div class="row"><button class="go" id="okB">Let's farm!</button></div>`,()=>{$('okB').onclick=closeDialog})}
+function job(k){const F=S.farm;let msg='';
+  F.jobs.list.forEach(j=>{if(j.k===k&&j.have<j.n){j.have++;if(j.have===j.n){F.coins+=5;msg=`Job done: ${j.t}! +5 🪙`;S.day.wins++}}});
+  if(!F.jobs.bonus&&F.jobs.list.every(j=>j.have>=j.n)){F.jobs.bonus=true;F.coins+=15;sWin();
+    setTimeout(()=>dialog(`<div style="font-size:72px;line-height:1">🏆</div><h2>All farm jobs done!</h2><p style="margin:0">Amazing farming! You get a 15 🪙 bonus. New jobs come tomorrow.</p><div class="row"><button class="go" id="okB">Yay!</button></div>`,()=>{$('okB').onclick=closeDialog}),900)}
+  if(msg){banner2(msg)}save();
+}
+function banner2(t){fsay(t);const d=document.createElement('div');d.className='banner';d.textContent=t;$('farmBox').appendChild(d);setTimeout(()=>d.remove(),1500)}
+function askMath(kind,done){
+  const r=farmR(),th=FT_[kind],op=pick(secretOps(r)),[tt,qq]=th.T[op],N=nm(S.team[0].sp);let p;do{p=gen(skill(OPEL[op],Math.min(r,7)))}while(p.rows);
+  let miss=0;const t0=performance.now();
+  dialog(`<div class="qp"><div class="stwho">${pic(S.team[0].sp)}<div class="bubble"><p>${tt(N,p.a,p.b)}</p><p><b>${qq}</b></p><button id="qRead">🔊 Read it to me</button></div></div>
+   <div class="starts">${storyArt(op,p,th.i)}</div><div class="sttip" id="qTip" hidden></div>
+   <div class="stch" id="qCh">${storyChoices(p).map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div>
+   <div class="row" style="justify-content:center"><button id="qNo">Not now</button></div></div>`,()=>{
+    $('qNo').onclick=closeDialog;
+    $('qRead').onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`${tt(N,p.a,p.b)} ${qq}`);u.rate=.9;u.lang='en-US';speechSynthesis.speak(u)}catch(e){}};
+    $('qCh').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ok=b.dataset.v===String(p.ans);
+      if(miss===0)record(p,ok,performance.now()-t0);
+      if(ok){b.classList.add('ok');[...$('qCh').children].forEach(x=>x.disabled=true);sHit(miss===0);giveXP(S.team[0],miss?2:4);setTimeout(()=>{closeDialog();done();save();renderFarm()},650)}
+      else{miss++;b.disabled=true;b.classList.add('no');sOuch();$('qTip').hidden=false;
+        $('qTip').innerHTML=miss===1?`<b>${HINT[p.op]}: ${sentence(p)} = ?</b>`:`<b>${sentence(p)} = ${p.ans}</b><br>${tip(p)}`}}});
+}
+$('farmBox').addEventListener('click',e=>{
+  const F=farm(),pl=e.target.closest('.plot');
+  if(pl){const i=+pl.dataset.p,p=F.plots[i],s=stage(p);
+    if(s<0)return dialog(`<h2>What do you want to plant?</h2><div class="seeds">${Object.entries(CROPS).map(([k,c])=>`<button data-k="${k}" ${F.coins<c.cost?'disabled':''}><i>${c.i}</i>${c.n}<b>🪙 ${c.cost}</b></button>`).join('')}</div>
+      <p style="margin:0">You have 🪙 ${F.coins}.${F.coins<2?' Sell your basket at the market to get more coins!':''}</p><div class="row"><button id="qNo">Not now</button></div>`,()=>{$('qNo').onclick=closeDialog;
+      $('overC').querySelector('.seeds').onclick=ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k;
+        askMath('plant',()=>{F.coins-=CROPS[k].cost;F.plots[i]={c:k,t:Date.now()};fsay(`You planted ${CROPS[k].n.toLowerCase()} seeds! Tap them to water.`);job('plant')})}});
+    if(s<2)return askMath('water',()=>{p.t-=CROPS[p.c].grow*1000/2;fsay(`Splash! Your ${CROPS[p.c].n.toLowerCase()} grew a lot.`);job('water')});
+    const c=CROPS[p.c],n=rand(c.y[0],c.y[1]);F.bag[p.c]=(F.bag[p.c]||0)+n;F.plots[i]={c:null,t:0};sHit(true);fsay(`You picked ${n} ${c.i}! They are in your basket.`);job('harvest');save();renderFarm();return}
+  if(e.target.closest('#coopB')){const wait=Math.ceil((F.fed+90000-Date.now())/1000);
+    if(wait>0)return fsay(`The hens are resting. Come back in ${wait} seconds.`);
+    return askMath('feed',()=>{const n=rand(2,4);F.bag.egg=(F.bag.egg||0)+n;F.fed=Date.now();fsay(`Cluck cluck! The hens gave you ${n} 🥚.`);job('feed')})}
+  if(e.target.closest('#stallB'))return $('fmSell').click();
+  const cr=e.target.closest('.fcrit');if(cr){sTap();fsay(pick([`${nm(cr.dataset.c)} loves your farm!`,`${nm(cr.dataset.c)} is looking for bugs on the leaves.`,`${nm(cr.dataset.c)} says: let's plant pumpkins!`]))}
+});
+$('fmSell').onclick=()=>{const F=farm(),bag=Object.entries(F.bag).filter(([,n])=>n>0);if(!bag.length)return fsay('Your basket is empty. Harvest crops or collect eggs first!');
+  const earn=bag.reduce((s,[k,n])=>s+n*(k==='egg'?2:CROPS[k].price),0);
+  askMath('sell',()=>{F.coins+=earn;F.bag={};sWin();fsay(`You sold everything at the market for ${earn} 🪙!`);job('sell')})};
+$('fmShop').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const F=farm(),d=DECOS.find(x=>x.id===b.dataset.d);
+  if(F.coins<d.cost)return fsay(`You need ${d.cost-F.coins} more 🪙 for the ${d.n.toLowerCase()}. Sell crops at the market!`);
+  F.coins-=d.cost;F.deco[d.id]=1;sWin();fsay(`You bought the ${d.n.toLowerCase()}! It is on your farm now.${d.id==='house'?' More critter friends can visit!':''}`);job('buy');save();renderFarm()};
+$('fmHome').onclick=()=>goHome();$('fmHelp').onclick=farmHelp;
 /* ---------- explore & catch ---------- */
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 function goKey(t){const k=document.querySelector('[data-k="Go"]');if(k){k.textContent=t;k.setAttribute('aria-label',t==='…'?'Tossing':t)}}
-function screenTo(id){['home','battle','explore','story'].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)}
+function screenTo(id){['home','battle','explore','story','farm'].forEach(x=>$(x).hidden=x!==id);scrollTo(0,0)}
 function wildFor(r){const R=REG[r],pool=R.pool.filter(sp=>elOpen(SP[sp].el)),top=Math.max(...S.team.map(t=>t.lvl));
   return{sp:pick(pool.length?pool:R.pool),lvl:Math.max(1,Math.min(R.lv[1],top+rand(-2,1)))}}
 function startExplore(r){
@@ -1336,7 +1491,7 @@ function fled(){
    <div class="row"><button class="go" id="moreB">Keep exploring</button><button id="mapB">Back to map</button></div>`,()=>{$('moreB').onclick=()=>{closeDialog();startExplore(r)};$('mapB').onclick=()=>{closeDialog();goHome()}});
   A3.on?A3.flee(end):end();
 }
-function goHome(){clearTimeout(powT);A3.stop();B=null;Q=null;$('story').hidden=true;try{speechSynthesis.cancel()}catch(e){};$('battle').hidden=true;$('explore').hidden=true;$('battle').classList.remove('catching');$('home').hidden=false;$('tip').hidden=true;$('pa').classList.remove('fix');renderHome();scrollTo(0,0)}
+function goHome(){clearTimeout(powT);A3.stop();B=null;Q=null;$('story').hidden=true;$('farm').hidden=true;clearInterval(FT);try{speechSynthesis.cancel()}catch(e){};$('battle').hidden=true;$('explore').hidden=true;$('battle').classList.remove('catching');$('home').hidden=false;$('tip').hidden=true;$('pa').classList.remove('fix');renderHome();scrollTo(0,0)}
 $('peekB').onclick=()=>{if(!B||B.busy||B.flashing)return;B.peeked=true;flash(B.p,()=>{})};
 $('runB').onclick=()=>{if(B&&B.mode==='catch'){if(!B.throwing)startExplore(B.r)}else if(B&&!B.busy)goHome()};
 $('swap').addEventListener('click',e=>{const b=e.target.closest('button');if(b)swapTo(+b.dataset.i)});
@@ -1397,7 +1552,7 @@ $('over').addEventListener('click',e=>{if(e.target===$('over')&&!$('overC').quer
 
 /* ---------- boot ---------- */
 function start(data){
-  if(location.hash==='#test'){window.__A3=A3;window.__T={SP,art,REG,get Q(){return Q}}}
+  if(location.hash==='#test'){window.__A3=A3;window.__T={SP,art,REG,get Q(){return Q},get S(){return S}}}
   load();ensureDay();window.__play0=Date.now();
   $('logoArt').innerHTML=ART.sprig();
   muteUI();renderHome();

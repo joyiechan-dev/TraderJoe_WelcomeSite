@@ -67,6 +67,19 @@ The map is a cartoon map of Calgary, north at the top: the Rocky Mountains in th
 | 🦕 | Dinosaur Dig | Level 5 |
 | 🏒 | Pond Hockey | Level 6 |
 
+## 1d. My Farm (small daily missions)
+
+The **🌱 My Farm** button under the map opens the buddy's own farm. It is our own art: a red barn, hen house, market stall, mountains, six soil plots and the team critters wandering around. Every action takes one quick story problem in a pop-up, with pictures, read-aloud, 3 answer buttons and the same clue-then-tip help. Problems match the level picked on the map.
+
+- **Plant:** tap an empty plot and pick a seed: carrot 🥕 (2 coins), corn 🌽 (3), strawberry 🍓 (4), sunflower 🌻 (3) or pumpkin 🎃 (6). Solve a planting problem.
+- **Water:** tap a growing plant and solve a watering problem. It jumps half its grow time. Crops grow by themselves in 45 seconds to 2 minutes, with a timer on the plot.
+- **Harvest:** when a plot says "Pick me!", tap it. No problem needed, it's the reward moment. Crops go into the basket.
+- **Hen house:** solve a problem to get 2–4 eggs 🥚. The hens rest for 90 seconds after.
+- **Market:** sell the whole basket with one problem. Eggs are 2 coins each; crops 2–10 coins.
+- **Today's farm jobs:** 3 random small missions a day: plant 2 crops, water 3 times, harvest 2, feed the hens, sell at the market, buy from the shop. Each job is worth 5 coins and a daily-quest point. Finishing all three gives a 15-coin bonus and a trophy.
+- **Farm shop:** flower bed, apple tree, beehive, critter house (more team critters visit), scarecrow, duck pond and Ferris wheel (60 coins). Bought items appear on the farm.
+- A new farm starts with 15 coins. The first visit shows a 5-step "how to play".
+
 ## 2. How a child plays (core loops)
 
 ### Daily loop
