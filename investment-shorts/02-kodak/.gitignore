@@ -1,0 +1,6 @@
+lib/
+data.raw.json
+music.wav
+voice.wav
+__pycache__/
+*.mp4
